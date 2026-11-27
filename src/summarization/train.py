@@ -143,7 +143,7 @@ def run_training(
     model = setup_lora_model(model, lora_r, lora_alpha)
 
     steps_per_epoch = max(1, len(train_ds) // (per_device_batch_size * gradient_accumulation_steps))
-    args = Seq2SeqTrainingArguments(
+    arg_kwargs = dict(
         output_dir=output_dir,
         per_device_train_batch_size=per_device_batch_size,
         per_device_eval_batch_size=per_device_batch_size * 2,
@@ -151,7 +151,6 @@ def run_training(
         learning_rate=learning_rate,
         num_train_epochs=num_train_epochs,
         lr_scheduler_type="linear",
-        warmup_ratio=0.03,
         weight_decay=0.0,
         fp16=(precision == "fp16"),
         bf16=False,
@@ -167,6 +166,16 @@ def run_training(
         dataloader_num_workers=2,
         remove_unused_columns=False,  # PEFT sarmalayicisi imzayi gizler; sutunlar zaten temiz
     )
+    # transformers surumleri arasi uyumluluk: yeni surumde warmup_ratio kalktı (warmup_steps<1 = oran)
+    params = inspect.signature(Seq2SeqTrainingArguments.__init__).parameters
+    if "warmup_ratio" in params:
+        arg_kwargs["warmup_ratio"] = 0.03
+    else:
+        arg_kwargs["warmup_steps"] = 0.03
+    for k in [k for k in arg_kwargs if k not in params]:
+        print(f"[K3 UYARI] Bu transformers surumunde '{k}' yok, atlandi.")
+        arg_kwargs.pop(k)
+    args = Seq2SeqTrainingArguments(**arg_kwargs)
     collator = DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100, pad_to_multiple_of=8)
     kw = dict(model=model, args=args, train_dataset=train_ds, eval_dataset=eval_ds, data_collator=collator)
     # transformers surumune gore tokenizer / processing_class
