@@ -122,12 +122,18 @@ def run_training(
     lora_r: int = 16,
     lora_alpha: int = 32,
     resume: bool = True,
+    skip_if_done: bool = True,
     seed: int = 42,
     model_name: str = BASE_MODEL,
 ):
     """Egitimi calistirir; output_dir'de checkpoint varsa kaldigi yerden devam eder."""
     set_seed(seed)
     os.makedirs(output_dir, exist_ok=True)
+    final_dir = str(Path(output_dir) / "final_adapter")
+    if skip_if_done and (Path(final_dir) / "adapter_config.json").exists():
+        print(f"Bu egitim zaten tamamlanmis, tekrar egitilmiyor: {final_dir}\n"
+              "(Yeniden egitmek icin final_adapter klasorunu sil ya da skip_if_done=False ver.)")
+        return final_dir
     tokenizer = AutoTokenizer.from_pretrained(model_name)
 
     train_df, val_df = read_split(data_dir, "train"), read_split(data_dir, "val")
@@ -172,6 +178,8 @@ def run_training(
         arg_kwargs["warmup_ratio"] = 0.03
     else:
         arg_kwargs["warmup_steps"] = 0.03
+    if "group_by_length" not in params and "train_sampling_strategy" in params:
+        arg_kwargs["train_sampling_strategy"] = "group_by_length"  # yeni surumdeki karsiligi
     for k in [k for k in arg_kwargs if k not in params]:
         print(f"[K3 UYARI] Bu transformers surumunde '{k}' yok, atlandi.")
         arg_kwargs.pop(k)
@@ -189,9 +197,19 @@ def run_training(
     print(f"Checkpoint'ten devam: {last_ckpt}" if last_ckpt else "Sifirdan basliyor.")
     trainer.train(resume_from_checkpoint=last_ckpt)
 
-    final_dir = str(Path(output_dir) / "final_adapter")
     trainer.model.save_pretrained(final_dir)
     tokenizer.save_pretrained(final_dir)
+    # Egitim gunlugu + calisma ozeti (Drive'da kalir; rapor/grafik icin)
+    import json
+    with open(Path(output_dir) / "training_log.json", "w", encoding="utf-8") as f:
+        json.dump(trainer.state.log_history, f, ensure_ascii=False, indent=1)
+    with open(Path(output_dir) / "run_info.json", "w", encoding="utf-8") as f:
+        json.dump({"model": model_name, "train_samples": len(train_ds), "eval_samples": len(eval_ds),
+                   "max_input_length": max_input_length, "max_target_length": max_target_length,
+                   "epochs": num_train_epochs, "batch": per_device_batch_size,
+                   "grad_accum": gradient_accumulation_steps, "lr": learning_rate, "precision": precision,
+                   "lora_r": lora_r, "lora_alpha": lora_alpha, "global_step": trainer.state.global_step},
+                  f, ensure_ascii=False, indent=1)
     print(f"LoRA agirliklari kaydedildi: {final_dir}")
     return final_dir
 
