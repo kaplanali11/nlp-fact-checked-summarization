@@ -134,7 +134,10 @@ def run_training(
         print(f"Bu egitim zaten tamamlanmis, tekrar egitilmiyor: {final_dir}\n"
               "(Yeniden egitmek icin final_adapter klasorunu sil ya da skip_if_done=False ver.)")
         return final_dir
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(model_name)
+    except Exception:
+        tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
 
     train_df, val_df = read_split(data_dir, "train"), read_split(data_dir, "val")
     if max_input_length == "auto":

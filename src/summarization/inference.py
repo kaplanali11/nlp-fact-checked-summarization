@@ -75,7 +75,11 @@ class TurkishT5Summarizer:
         resolved_adapter = resolve_adapter_path(adapter_path)
 
         print(f"[K3] Baz model yukleniyor: {model_name} ({self.device})")
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        except Exception as exc:
+            print(f"[K3 UYARI] Fast tokenizer hatasi ({exc.__class__.__name__}), use_fast=False ile yukleniyor...")
+            self.tokenizer = AutoTokenizer.from_pretrained(model_name, use_fast=False)
         model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
 
         self.adapter_path = resolved_adapter
