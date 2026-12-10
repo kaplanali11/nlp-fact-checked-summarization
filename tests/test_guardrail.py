@@ -139,7 +139,7 @@ def test_retrieval_finds_relevant_window_in_long_source():
     filler = [f"Alakasız bir konu hakkında bilgi {i} verildi." for i in range(10)]
     key = "Belediye yeni metro hattını kasımda açtı."
     src = " ".join(filler[:8] + [key] + filler[8:])
-    r = make(window_size=2, top_k_windows=2).verify(src, "Belediye yeni metro hattını kasımda açtı.")
+    r = make(window_sizes=(2,), top_k_windows=2).verify(src, "Belediye yeni metro hattını kasımda açtı.")
     assert r.results[0].verdict == Verdict.ENTAILMENT
     assert "metro" in r.results[0].evidence
 
@@ -180,3 +180,106 @@ def test_factcheck_nli_verify_claim_contract():
     res = Stub().verify_claim("öncül", "hipotez")
     assert res["label"] == "contradiction" and abs(res["confidence"] - 0.7) < 1e-9
     assert set(res["probs"]) == {"entailment", "neutral", "contradiction"}
+
+
+# ----------------------------------------------- Hafta 8-10 eklemeleri
+def test_clean_summary_fixes_k3_detokenization_spacing():
+    assert clean_summary("Üniversitesi , Tınaztepe duyurdu .") == "Üniversitesi, Tınaztepe duyurdu."
+
+
+class LongPremisePenalty(NLIBackend):
+    """Uzun öncülde entailment'ı seyrelten gerçek NLI davranışını taklit eder."""
+
+    def predict_proba(self, pairs):
+        return [(0.92, 0.06, 0.02) if len(p.split()) <= len(h.split()) + 3 else (0.57, 0.42, 0.01)
+                for p, h in pairs]
+
+
+def test_multiscale_windows_avoid_dilution_false_alarm():
+    src = "Birinci cümle burada geçiyor. İkinci cümle başka bir şeyden söz eder. Üçüncü cümle de vardır."
+    hyp = "Birinci cümle burada geçiyor."
+    only3 = GuardrailVerifier(GuardrailConfig(window_sizes=(3,), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
+    multi = GuardrailVerifier(GuardrailConfig(window_sizes=(1, 3), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
+    assert only3.verify(src, hyp).results[0].is_hallucination      # eski davranış: yanlış alarm
+    assert not multi.verify(src, hyp).results[0].is_hallucination  # düzeltildi
+
+
+def test_retrievers_rank_relevant_window_first():
+    from src.guardrail.retrieval import LexicalRetriever
+    wins = ["Hava bugün çok güzel.", "Belediye yeni metro hattını açtı.", "Maç akşam oynanacak."]
+    assert LexicalRetriever().rank(["Metro hattı açıldı."], wins, 1) == [[1]]
+
+
+def test_metrics_binary_and_calibration():
+    from src.guardrail.metrics import binary_halluc, calibration
+    b = binary_halluc(["entailment", "neutral", "contradiction", "neutral"],
+                      ["entailment", "neutral", "entailment", "contradiction"])
+    assert (b["tp"], b["fp"], b["fn"], b["tn"]) == (2, 0, 1, 1)
+    rows, ece = calibration([0.9, 0.9, 0.5], [True, False, True])
+    assert 0 <= ece <= 1 and sum(r["n"] for r in rows) == 3
+
+
+def test_summarize_and_verify_forwards_length_mode():
+    seen = {}
+
+    class K3:
+        def summarize(self, text, length_mode="orta", **kw):
+            seen["mode"] = length_mode
+            return "Merkezin inşaatı 2027 yılı sonunda tamamlanacak."
+
+    out = summarize_and_verify(K3(), SAMPLE, verifier=make(), length_mode="uzun")
+    assert seen["mode"] == "uzun" and out.report.faithfulness_score == 1.0
+
+
+# ---------------------------------------------------------------- varlık koruması
+def test_missing_entities_basic():
+    from src.guardrail.text_utils import missing_entities
+    src = "Esenler'de elektrik kesintisi yapılacak. BEDAŞ açıklama yaptı."
+    assert missing_entities("Kocaeli’nin Kemer ilçesinde kaza oldu.", src) == {"kocaeli", "kemer"}
+    assert missing_entities("BEDAŞ, Esenler’deki kesintiyi duyurdu.", src) == set()
+    assert missing_entities("ATV ekranlarında yayınlanacak.", src) == {"atv"}
+
+
+def test_missing_entities_tolerates_suffixes_and_sentence_start():
+    from src.guardrail.text_utils import missing_entities
+    src = "Rusya Dostluk ve Kültür Derneği, Gaziantepspor maçını izledi."
+    assert missing_entities("Rusya Dostluk Derneği'nin etkinliği.", src) == set()
+    # cümle başındaki sıradan büyük harfli sözcük isim sayılmaz
+    assert missing_entities("Bugün dernek toplandı.", src) == set()
+    # "Gaziantep" ile "gazından" gibi kısa önek çakışması eşleşme sayılmaz
+    assert missing_entities("Gaziantep'te kaza.", "Sobadan sızan gazından etkilendi.") == {"gaziantep"}
+
+
+class _ConstNLI(NLIBackend):
+    def __init__(self, e):
+        self.e = e
+
+    def predict_proba(self, pairs):
+        return [(self.e, 1 - self.e, 0.0) for _ in pairs]
+
+
+def test_entity_guard_downgrades_entailment():
+    v = GuardrailVerifier(GuardrailConfig(), backend=_ConstNLI(0.95))
+    rep = v.verify("Esenler'de kesinti yapılacak.", "Bayrampaşa'da kesinti yapılacak.")
+    r = rep.results[0]
+    assert r.verdict == Verdict.NEUTRAL and r.reason.startswith("entity_mismatch")
+    v2 = GuardrailVerifier(GuardrailConfig(check_entities=False), backend=_ConstNLI(0.95))
+    assert v2.verify("Esenler'de kesinti yapılacak.", "Bayrampaşa'da kesinti yapılacak.").results[0].verdict == Verdict.ENTAILMENT
+
+
+def test_concat_window_joins_top_sentences_in_source_order():
+    src = "Ali dün İzmir'e gitti. Hava çok güzeldi. Ali orada bir ev satın aldı."
+    m = split_and_match(src, "Ali İzmir'de ev satın aldı.", (1,), 1, 6, concat_top_k=2)[0]
+    assert m["window_ids"][-1] == -1
+    assert m["premises"][-1] == "Ali dün İzmir'e gitti. Ali orada bir ev satın aldı."
+    assert split_and_match(src, "Ali gitti.", (1,), 1, 6)[0]["window_ids"].count(-1) == 0
+
+
+def test_eval_calibration_metrics():
+    from src.guardrail.eval_calibration import fer, prf
+    rows = [dict(summ="a", label="uydurma", flag=True), dict(summ="a", label="sadik", flag=False),
+            dict(summ="b", label="uydurma", flag=False), dict(summ="b", label="sadik", flag=True),
+            dict(summ="b", label="", flag=True)]
+    assert prf(rows)[:3] == (0.5, 0.5, 0.5)
+    f = fer(rows)
+    assert f["fer0"] == 0.5 and f["fer1"] == 0.5 and f["sfer0"] == 1.0 and f["sfer1"] == 0.5 and f["lost"] == 0.5

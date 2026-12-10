@@ -45,4 +45,60 @@ def extract_numbers(text: str) -> Set[str]:
 
 def clean_summary(text: str) -> str:
     """K3'ün ürettiği özetten sentinel token artıklarını temizler, boşlukları toplar."""
-    return re.sub(r"\s+", " ", _SPECIAL.sub(" ", text or "")).strip()
+    text = re.sub(r"\s+", " ", _SPECIAL.sub(" ", text or "")).strip()
+    # K3 çıktısındaki detokenizasyon artığı: "Üniversitesi , Tınaztepe ... duyurdu ."
+    return re.sub(r"\s+([,.;:!?…])", r"\1", text)
+
+
+# --------------------------------------------------------------- varlık koruması
+# NLI modelleri "Esenler" yerine "Kocaeli" gibi kaynakta HİÇ geçmeyen özel isimleri
+# sık kaçırıyor (yüksek entailment veriyor). Özetteki özel isim adayları kaynakta
+# (kesme işaretinden önceki kök, Türkçe eklere toleranslı önek eşleşmesiyle) aranır.
+_TOK = re.compile(r"[\w’']+", re.UNICODE)
+_APOS = re.compile(r"[’']")
+_QSTART = re.compile(r"(``|[\"“‘(:])\s*$")
+
+
+def _ent_base(token: str) -> str:
+    return fold_diacritics(_APOS.split(token)[0])
+
+
+def extract_entities(text: str) -> Set[str]:
+    """Özel isim adayları (aksansız, küçük harf, kesme işaretinden önceki kök).
+
+    Büyük harfle başlayan sözcükler alınır. Cümle başındaki (veya alıntı/iki nokta
+    sonrasındaki) sözcük yalnızca kesme işareti taşıyorsa ("Kocaeli’nin") ya da
+    tamamı büyük harfse ("ATV") alınır; aksi halde sıradan bir sözcük olabilir.
+    """
+    out: Set[str] = set()
+    for i, m in enumerate(_TOK.finditer(text or "")):
+        tok = m.group(0)
+        core = _APOS.split(tok)[0]
+        if len(core) < 2 or core.isdigit() or not core[0].isupper():
+            continue
+        starts = i == 0 or bool(_QSTART.search(text[:m.start()]))
+        if starts and not (_APOS.search(tok) or core.isupper()):
+            continue
+        out.add(_ent_base(tok))
+    return out
+
+
+def _lcp(a: str, b: str) -> int:
+    n = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        n += 1
+    return n
+
+
+def _required_prefix(e: str) -> int:
+    # Eklere tolerans: kısa isimde tam eşleşme, uzunda ilk 4-6 harf yeterli.
+    return min(len(e), max(4, min(6, len(e) - 2)))
+
+
+def missing_entities(hypothesis: str, source: str) -> Set[str]:
+    """Özetteki, kaynakta karşılığı olmayan özel isim adayları."""
+    src = {_ent_base(t) for t in _TOK.findall(source or "")}
+    return {e for e in extract_entities(hypothesis)
+            if not any(_lcp(s, e) >= _required_prefix(e) for s in src)}

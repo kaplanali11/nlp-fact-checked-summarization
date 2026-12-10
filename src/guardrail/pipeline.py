@@ -30,7 +30,7 @@ def summarize_and_verify(
 ) -> FactCheckedSummary:
     """Örn: summarize_and_verify(summarizer, text, max_length=128, min_length=25)
 
-    NOT: K3 girdiyi 512 token'da kesiyor; özet yalnızca metnin başını görür.
+    NOT: K3 girdiyi 1024 token'da kesiyor (MAX_INPUT_TOKENS); özet yalnızca metnin başını görür.
     Denetim ise TAM kaynak metne karşı yapılır (özetin kapsamadığı kısım hatalı
     şekilde 'uydurma' sayılmaz, çünkü kontrol yönü özet -> kaynak).
     """

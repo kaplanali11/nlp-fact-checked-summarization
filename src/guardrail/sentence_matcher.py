@@ -8,9 +8,10 @@ kesebilir; NLI öncülü için uygun değil, bu yüzden burada cümle bazlı pen
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Set
+from typing import Dict, List, Optional, Sequence, Union
 
-from .text_utils import content_stems, tr_lower
+from .retrieval import Retriever, LexicalRetriever
+from .text_utils import tr_lower
 
 # Küçük harfe çevrilmiş, noktalı kısaltmalar. Gerekirse genişlet.
 _ABBREV = {
@@ -56,49 +57,66 @@ def split_sentences(text: str) -> List[str]:
     return sentences
 
 
-def build_windows(sentences: List[str], size: int, stride: int) -> List[str]:
-    """Kaynak cümlelerinden `size` cümlelik kayan pencereler üretir (son pencere dahil)."""
-    if not sentences:
+def window_spans(n: int, size: int, stride: int) -> List[tuple]:
+    """Pencerelerin kapsadığı cümle aralıkları [(başla, bitir_hariç), ...]."""
+    if n == 0:
         return []
-    n = len(sentences)
     if n <= size:
-        return [" ".join(sentences)]
+        return [(0, n)]
     starts = list(range(0, n - size + 1, max(stride, 1)))
     if starts[-1] != n - size:
         starts.append(n - size)
-    return [" ".join(sentences[i:i + size]) for i in starts]
+    return [(i, i + size) for i in starts]
 
 
-def rank_windows(hyp: str, windows: List[str], stems: List[Set[str]], top_k: int) -> List[str]:
-    """Hipotezle sözcük örtüşmesi en yüksek `top_k` pencereyi döndürür."""
-    if len(windows) <= top_k:
-        return list(windows)
-    h = content_stems(hyp)
-    if not h:
-        return list(windows[:top_k])
-    scores = [len(h & s) / len(h) for s in stems]
-    order = sorted(range(len(windows)), key=lambda j: scores[j], reverse=True)
-    return [windows[j] for j in order[:top_k]]
+def build_windows(sentences: List[str], size: int, stride: int) -> List[str]:
+    """Kaynak cümlelerinden `size` cümlelik kayan pencereler üretir (son pencere dahil)."""
+    return [" ".join(sentences[a:b]) for a, b in window_spans(len(sentences), size, stride)]
 
 
 def split_and_match(
     premise: str,
     hypothesis: str,
-    window_size: int = 3,
+    window_size: Union[int, Sequence[int]] = (1, 3),
     stride: int = 1,
-    top_k: int = 5,
+    top_k: int = 6,
+    retriever: Optional[Retriever] = None,
+    concat_top_k: int = 0,
 ) -> List[Dict]:
     """Özeti (hipotez) cümlelere, kaynağı (öncül) pencerelere böl; eşleştir.
 
-    Dönüş: [{"index": i, "hypothesis": <özet cümlesi>, "premises": [<en alakalı pencereler>]}, ...]
+    `retriever` verilmezse sözcük (lexical) eşleştirme kullanılır; anlamsal/hibrit için
+    retrieval.make_retriever("semantic"|"hybrid") ver.
+
+    `concat_top_k` > 0 ise ek bir "birleşik pencere" eklenir: hipoteze en alakalı
+    `concat_top_k` TEK kaynak cümlesi, kaynaktaki sırasıyla birleştirilir (window_id = -1).
+    Bitişik olmayan cümlelere dağılmış bilgiyi ("X kupayı kazanan takımdaydı" + "X öldü")
+    tek öncülde toplar; kalibrasyon setinde yanlış alarmları yarıya indirdi.
+
+    Dönüş: [{"index": i, "hypothesis": <özet cümlesi>, "premises": [<en alakalı pencereler>],
+             "window_ids": [<pencere indeksleri>]}, ...]
     Kaynak ya da özet boşsa boş liste döner.
     """
     hyps = split_sentences(hypothesis)
-    windows = build_windows(split_sentences(premise), window_size, stride)
+    sents = split_sentences(premise)
+    sizes = [window_size] if isinstance(window_size, int) else list(window_size)
+    # Çok ölçekli pencereler: uzun öncül NLI'yı seyreltir (birebir kopya cümle bile 3 cümlelik
+    # pencerede entailment eşiğinin altına düşebiliyor), tek cümlelik pencere bunu önler.
+    windows: List[str] = []
+    for sz in sizes:
+        for w in build_windows(sents, sz, stride):
+            if w not in windows:
+                windows.append(w)
     if not hyps or not windows:
         return []
-    stems = [content_stems(w) for w in windows]
-    return [
-        {"index": i, "hypothesis": h, "premises": rank_windows(h, windows, stems, top_k)}
-        for i, h in enumerate(hyps)
+    retriever = retriever or LexicalRetriever()
+    ranked = retriever.rank(hyps, windows, top_k)
+    out = [
+        {"index": i, "hypothesis": h, "premises": [windows[j] for j in ids], "window_ids": list(ids)}
+        for i, (h, ids) in enumerate(zip(hyps, ranked))
     ]
+    if concat_top_k > 0 and len(sents) > 1:
+        for m, ids in zip(out, retriever.rank(hyps, sents, concat_top_k)):
+            m["premises"].append(" ".join(sents[j] for j in sorted(ids)))
+            m["window_ids"].append(-1)
+    return out

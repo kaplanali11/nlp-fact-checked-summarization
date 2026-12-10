@@ -1,0 +1,38 @@
+{
+ "zero_shot_uzun": {
+  "mean_faithfulness": 0.8927083333333334,
+  "ci95": [
+   0.8375,
+   0.940625
+  ],
+  "n": 80,
+  "sent": 151,
+  "red": 15,
+  "num": 1,
+  "empty": 0
+ },
+ "lora_uzun": {
+  "mean_faithfulness": 0.91875,
+  "ci95": [
+   0.8625,
+   0.9625
+  ],
+  "n": 80,
+  "sent": 157,
+  "red": 10,
+  "num": 0,
+  "empty": 0
+ },
+ "clean_summary": {
+  "mean_faithfulness": 0.4929166666666666,
+  "ci95": [
+   0.38916666666666666,
+   0.5983333333333334
+  ],
+  "n": 80,
+  "sent": 117,
+  "red": 57,
+  "num": 4,
+  "empty": 0
+ }
+}

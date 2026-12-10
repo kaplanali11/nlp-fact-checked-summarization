@@ -6,7 +6,7 @@ varsayılan bırakma: validation setinde (K1'in verdiği) kalibre etmen gerekir.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Sequence
+from typing import Optional, Sequence, Tuple
 
 
 @dataclass(frozen=True)
@@ -16,7 +16,10 @@ class GuardrailConfig:
     # İNCE AYARLI DEĞİL; sınıflandırma kafası rastgele başlar ve çıktısı anlamsızdır.
     # NLI (entailment/neutral/contradiction) için ince ayarlı bir model gerekir.
     # Adı HF Hub'da doğrula; erişemiyorsan buradan değiştir.
-    model_name: str = "emrecan/convbert-base-turkish-mc4-cased-allnli_tr"
+    # Hafta 11 karşılaştırması (reports/model_comparison.md): 348 etiketli K3 cümlesinde,
+    # gruplu 5-katlı CV ile mDeBERTa F1=0.80; ConvBERT 0.62, BERTurk-NLI 0.52, XLM-R-large 0.54.
+    # Önceki varsayılan: "emrecan/convbert-base-turkish-mc4-cased-allnli_tr" (eşik 0.60).
+    model_name: str = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
     # Modelin config.id2label'ı "LABEL_0" gibi anlamsızsa, indeks sırasına göre
     # etiket isimlerini ver. Örn: ("entailment", "neutral", "contradiction")
     label_order: Optional[Sequence[str]] = None
@@ -27,15 +30,27 @@ class GuardrailConfig:
     # --- Öncül (kaynak metin) pencereleme ------------------------------
     # Kaynak metin 512 token'a sığmaz. Cümle pencerelerine bölüp her özet
     # cümlesini en alakalı top_k pencereyle eşleştiriyoruz.
-    window_size: int = 3
+    window_sizes: Tuple[int, ...] = (1, 3)  # çok ölçekli pencereler (bkz. sentence_matcher)
     window_stride: int = 1
-    top_k_windows: int = 5
+    top_k_windows: int = 6
+    # Birleşik pencere: en alakalı N tek cümle, kaynak sırasıyla tek öncül (0 = kapalı)
+    concat_top_k: int = 3
+    # Pencere seçimi (Hafta 9): "lexical" | "semantic" | "hybrid"
+    retriever: str = "lexical"
+    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
     # --- Karar eşikleri -------------------------------------------------
-    entailment_threshold: float = 0.60
+    # mDeBERTa'ya özgü: CV'nin 5 katında da 0.20 seçildi. Model değiştirirsen yeniden kalibre et
+    # (ConvBERT için 0.60). `python -m src.guardrail.eval_calibration` ile ölç.
+    entailment_threshold: float = 0.20
     contradiction_threshold: float = 0.50
 
     # --- Ek kural: sayı koruması ---------------------------------------
     # NLI modelleri "500" -> "900" gibi sayı halüsinasyonlarını sık kaçırır.
     # Özetteki bir sayı kaynakta hiç geçmiyorsa entailment'ı düşürür.
     check_numbers: bool = True
+
+    # --- Ek kural: varlık (özel isim) koruması --------------------------
+    # Özetteki özel isim kaynakta hiç geçmiyorsa entailment'ı düşürür
+    # (kalibrasyon setinde 30 uydurmanın 7'sini yakaladı; bkz. README).
+    check_entities: bool = True

@@ -8,6 +8,7 @@ Akış (her özet cümlesi = hipotez):
   4. Karar: entailment >= eşik -> ENTAILMENT; aksi halde contradiction >= eşik
      ve entailment'tan büyükse -> CONTRADICTION; değilse -> NEUTRAL (dayanaksız).
   5. Sayı koruması: özetteki sayı kaynakta yoksa ENTAILMENT, NEUTRAL'e düşürülür.
+  6. Varlık koruması: özetteki özel isim kaynakta yoksa aynı şekilde düşürülür.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ from .berturk_nli import NLIBackend, Probs
 from .config import GuardrailConfig
 from .schemas import SentenceResult, Verdict, VerificationReport
 from .sentence_matcher import split_and_match
-from .text_utils import clean_summary, extract_numbers
+from .text_utils import clean_summary, extract_numbers, missing_entities
 
 
 class GuardrailVerifier:
@@ -25,6 +26,7 @@ class GuardrailVerifier:
         self,
         config: Optional[GuardrailConfig] = None,
         backend: Optional[NLIBackend] = None,
+        retriever=None,
     ) -> None:
         self.config = config or GuardrailConfig()
         if backend is None:
@@ -38,6 +40,10 @@ class GuardrailVerifier:
                 label_order=self.config.label_order,
             )
         self.backend = backend
+        from .retrieval import make_retriever
+
+        kw = {} if self.config.retriever == "lexical" else {"model_name": self.config.embedding_model}
+        self.retriever = retriever or make_retriever(self.config.retriever, **kw)
 
     # ------------------------------------------------------------------ API
     def verify(self, source: str, summary: str) -> VerificationReport:
@@ -45,7 +51,8 @@ class GuardrailVerifier:
         summary = clean_summary(summary)
         cfg = self.config
         matches = split_and_match(
-            source, summary, cfg.window_size, cfg.window_stride, cfg.top_k_windows
+            source, summary, cfg.window_sizes, cfg.window_stride, cfg.top_k_windows,
+            retriever=self.retriever, concat_top_k=cfg.concat_top_k,
         )
         if not matches:
             return VerificationReport(summary=summary, results=[])
@@ -65,7 +72,7 @@ class GuardrailVerifier:
         results = []
         for m, (a, b) in zip(matches, spans):
             results.append(
-                self._decide(m["index"], m["hypothesis"], pairs[a:b], probs[a:b], source_numbers)
+                self._decide(m["index"], m["hypothesis"], pairs[a:b], probs[a:b], source_numbers, source)
             )
         return VerificationReport(summary=summary, results=results)
 
@@ -81,6 +88,7 @@ class GuardrailVerifier:
         pairs: Sequence[Tuple[str, str]],
         probs: Sequence[Probs],
         source_numbers: set,
+        source: str = "",
     ) -> SentenceResult:
         cfg = self.config
         best_e = max(range(len(probs)), key=lambda j: probs[j][0])
@@ -104,6 +112,13 @@ class GuardrailVerifier:
                 verdict = Verdict.NEUTRAL
                 confidence = 1.0  # kural tabanlı override
                 reason = "numeric_mismatch: " + ", ".join(sorted(missing))
+
+        if cfg.check_entities and verdict == Verdict.ENTAILMENT:
+            ents = missing_entities(hyp, source)
+            if ents:
+                verdict = Verdict.NEUTRAL
+                confidence = 1.0
+                reason = "entity_mismatch: " + ", ".join(sorted(ents))
 
         return SentenceResult(
             index=idx,

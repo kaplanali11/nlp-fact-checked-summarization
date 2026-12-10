@@ -1,0 +1,9 @@
+﻿doc,ozet_cumlesi,k4_karari,guven,kural,ELLE_ETIKET(entailment/neutral/contradiction)
+deu_ai_merkezi,"Dokuz Eylül Üniversitesi, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu.",entailment,0.986,,
+merkez_bankasi,"Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı.",entailment,0.980,,
+uzay_uydusu,Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı.,entailment,0.936,,
+metro_hatti,"İstanbul Büyükşehir Belediyesi, şehir merkezindeki trafiği rahatlatmak için yeni metro hattının kasım ayında açılacağını duyurdu.",neutral,0.751,,
+asi_programi,"Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı.",entailment,0.975,,
+arkeoloji_kazisi,Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı.,entailment,0.981,,
+arkeoloji_kazisi,Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi,entailment,0.975,,
+mufredat,"Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı.",entailment,0.985,,

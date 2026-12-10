@@ -1,0 +1,555 @@
+[
+ {
+  "id": "deu_ai_merkezi",
+  "source_sentences": [
+   "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu.",
+   "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi.",
+   "Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı.",
+   "Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
+  ],
+  "claims": [
+   {
+    "text": "Dokuz Eylül Üniversitesi yeni bir yapay zeka araştırma merkezi kuruyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Merkezin inşaatı gelecek ay başlayacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Merkezin inşaatının 2027 yılı sonunda bitmesi bekleniyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Mühendislik öğrencilerine özel laboratuvar ayrılacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Merkez Tınaztepe Yerleşkesi'nde kurulacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Merkez 2025 yılı sonunda faaliyete geçecek.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Merkezin inşaatı geçen ay başladı.",
+    "gold": "contradiction",
+    "category": "temporal_change",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Açılış törenine tüm fakültelerin öğretim üyeleri davet edildi.",
+    "gold": "contradiction",
+    "category": "overgeneralization",
+    "evidence": [
+     3
+    ]
+   },
+   {
+    "text": "Merkez Buca Yerleşkesi'nde kurulacak.",
+    "gold": "contradiction",
+    "category": "entity_swap",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Merkezin bütçesi 500 milyon liradır.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Rektör açılışa Cumhurbaşkanı'nı davet etti.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     3
+    ]
+   }
+  ]
+ },
+ {
+  "id": "merkez_bankasi",
+  "source_sentences": [
+   "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı.",
+   "Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı.",
+   "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+  ],
+  "claims": [
+   {
+    "text": "Merkez Bankası politika faizini yüzde 45'e yükseltti.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Enflasyonda belirgin düşüş sağlanana kadar sıkı para politikası sürecek.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Borsa endeksi günü yüzde 1.2 yükselişle tamamladı.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Merkez Bankası politika faizini 250 baz puan düşürdü.",
+    "gold": "contradiction",
+    "category": "direction_flip",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Politika faizi yüzde 50 seviyesine çıkarıldı.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Borsa günü yüzde 2 düşüşle kapattı.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Faiz kararının ardından dolar kuru rekor kırdı.",
+    "gold": "contradiction",
+    "category": "fabricated_event",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Kurul bir sonraki toplantıda faizi indirebileceğini belirtti.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Karar, kurulun olağanüstü toplantısında alındı.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "uzay_uydusu",
+  "source_sentences": [
+   "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı.",
+   "Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi.",
+   "Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
+  ],
+  "claims": [
+   {
+    "text": "Yerli gözlem uydusunun kritik tasarım aşaması tamamlandı.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Uydu afet yönetiminde ve tarımsal tahminlerde veri sağlayacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Uydunun fırlatılması 2026'nın son çeyreğinde planlanıyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Uydu 2028 yılında fırlatılacak.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Yer kontrol istasyonu İzmir'de kurulacak.",
+    "gold": "contradiction",
+    "category": "entity_swap",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Proje yalnızca TÜBİTAK UZAY tarafından yürütülüyor.",
+    "gold": "contradiction",
+    "category": "overgeneralization",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Proje için yurt dışından teknoloji desteği alındı.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "metro_hatti",
+  "source_sentences": [
+   "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu.",
+   "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor.",
+   "Hattın yapımı üç yıl sürdü.",
+   "Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
+  ],
+  "claims": [
+   {
+    "text": "Yeni metro hattı kasım ayında hizmete girecek.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Hat 12 istasyondan oluşuyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Hattın günde yaklaşık 200 bin yolcu taşıması hedefleniyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Yeni hat şehir merkezindeki trafiği rahatlatmayı amaçlıyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Hattın yapımı yaklaşık üç yıl sürdü ve kasımda açılacak.",
+    "gold": "entailment",
+    "category": "multi_sentence",
+    "evidence": [
+     0,
+     2
+    ]
+   },
+   {
+    "text": "Hat 15 istasyondan oluşuyor.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Açılıştan sonra yolcular bir ay boyunca ücretsiz binebilecek.",
+    "gold": "contradiction",
+    "category": "numeric_word",
+    "evidence": [
+     3
+    ]
+   },
+   {
+    "text": "Hat için Dünya Bankası kredi sağladı.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Metro hattı havalimanına kadar uzanıyor.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "asi_programi",
+  "source_sentences": [
+   "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı.",
+   "Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek.",
+   "Programın ilk etabı mart ayında başlayacak."
+  ],
+  "claims": [
+   {
+    "text": "65 yaş üstü vatandaşlar aşıyı ücretsiz yaptırabilecek.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Aşılar aile sağlığı merkezlerinde uygulanacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Aşı için randevu almak zorunlu olacak.",
+    "gold": "contradiction",
+    "category": "negation_polarity",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Aşı programı nisan ayında başlayacak.",
+    "gold": "contradiction",
+    "category": "temporal_change",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Program tüm yaş gruplarını kapsıyor.",
+    "gold": "contradiction",
+    "category": "overgeneralization",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Aşı hastanelerde ücretli olarak yapılacak.",
+    "gold": "contradiction",
+    "category": "negation_polarity",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Bakanlık aşı stoklarının yeterli olduğunu belirtti.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arkeoloji_kazisi",
+  "source_sentences": [
+   "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı.",
+   "Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu.",
+   "Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
+  ],
+  "claims": [
+   {
+    "text": "Ahmet Yılmaz'ın ekibi Ege Denizi'nde su altı kazısı başlattı.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Kazıda eski bir gemi enkazı bulundu.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Amforaların bir kısmı müzeye gönderildi.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Mehmet Kaya liderliğindeki ekip kazıyı başlattı.",
+    "gold": "contradiction",
+    "category": "entity_swap",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Bulunan gemi M.S. 4. yüzyıldan kalma.",
+    "gold": "contradiction",
+    "category": "numeric_subtle",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Amforaların tamamı Ankara'daki müzeye gönderildi.",
+    "gold": "contradiction",
+    "category": "entity_swap",
+    "evidence": [
+     2
+    ]
+   },
+   {
+    "text": "Kazı ekibi enkazda altın sikkeler de buldu.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     1
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mufredat",
+  "source_sentences": [
+   "Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı.",
+   "Yeni müfredatta kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli ders olarak okutulacak.",
+   "Öğretmenlere yönelik hizmet içi eğitimler yaz aylarında yapılacak.",
+   "Bakanlık, eğitimlerin çevrim içi ve yüz yüze olmak üzere iki biçimde verileceğini belirtti.",
+   "Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı.",
+   "Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor.",
+   "Velilerin görüşlerini almak amacıyla bir çevrim içi anket başlatılacak.",
+   "Anket sonuçları kasım ayında kamuoyuyla paylaşılacak.",
+   "Bakan, müfredat değişikliğinin sınav sistemini şimdilik etkilemeyeceğini söyledi.",
+   "Üniversiteye giriş sınavında herhangi bir değişiklik öngörülmüyor."
+  ],
+  "claims": [
+   {
+    "text": "Yeni müfredat 2027-2028 eğitim öğretim yılında başlayacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     0
+    ]
+   },
+   {
+    "text": "Kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli olacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     1
+    ]
+   },
+   {
+    "text": "Laboratuvarlar için 3 milyar lira ayrıldı.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     4
+    ]
+   },
+   {
+    "text": "Anket sonuçları kasımda açıklanacak.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     7
+    ]
+   },
+   {
+    "text": "Kırsal okullara tablet verilmesi düşünülüyor.",
+    "gold": "entailment",
+    "category": "paraphrase",
+    "evidence": [
+     5
+    ]
+   },
+   {
+    "text": "Laboratuvarlar için 5 milyar lira ayrıldı.",
+    "gold": "contradiction",
+    "category": "numeric_change",
+    "evidence": [
+     4
+    ]
+   },
+   {
+    "text": "Müfredat değişikliği sınav sistemini köklü biçimde değiştirecek.",
+    "gold": "contradiction",
+    "category": "negation_polarity",
+    "evidence": [
+     8,
+     9
+    ]
+   },
+   {
+    "text": "Öğretmen eğitimleri sadece çevrim içi yapılacak.",
+    "gold": "contradiction",
+    "category": "overgeneralization",
+    "evidence": [
+     3
+    ]
+   },
+   {
+    "text": "Bakanlık yeni ders kitaplarını ücretsiz dağıtacak.",
+    "gold": "neutral",
+    "category": "unsupported_addition",
+    "evidence": [
+     1
+    ]
+   }
+  ]
+ }
+]

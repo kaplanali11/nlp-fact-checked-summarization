@@ -1,0 +1,202 @@
+[
+  {
+    "Metin": "DEÜ Duyurusu",
+    "Mod": "kisa",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 17,
+    "Öncesi Yeni 3-gram %": 14.3,
+    "Sonrası Yeni 3-gram %": 0.0,
+    "Zero-Shot Özet": "Dokuz Eylül Üniversitesi , Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu .",
+    "LoRA Özet": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu."
+  },
+  {
+    "Metin": "DEÜ Duyurusu",
+    "Mod": "orta",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 17,
+    "Öncesi Yeni 3-gram %": 14.3,
+    "Sonrası Yeni 3-gram %": 0.0,
+    "Zero-Shot Özet": "Dokuz Eylül Üniversitesi , Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu .",
+    "LoRA Özet": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu."
+  },
+  {
+    "Metin": "DEÜ Duyurusu",
+    "Mod": "uzun",
+    "Öncesi Kelime": 31,
+    "Sonrası Kelime": 29,
+    "Öncesi Yeni 3-gram %": 7.4,
+    "Sonrası Yeni 3-gram %": 7.4,
+    "Zero-Shot Özet": "Dokuz Eylül Üniversitesi Rektörlüğü , Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu . Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı",
+    "LoRA Özet": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+  },
+  {
+    "Metin": "DEÜ Duyurusu",
+    "Mod": "uzun_soyutlayici",
+    "Öncesi Kelime": 30,
+    "Sonrası Kelime": 28,
+    "Öncesi Yeni 3-gram %": 88.5,
+    "Sonrası Yeni 3-gram %": 100.0,
+    "Zero-Shot Özet": "Teknoloji ve Yapay Zeka araştırma merkezlerinin temellerini attığını duyurdu . Merkezin açılış protokolü yerine mühendislik fkültesi öğrencileri tarafından davet edildi . Yapılan açıklamada lisansüstü çalışmacılara özel laboratuvara tahsisi yapılacağını duyurdu",
+    "LoRA Özet": "Bilim ve Teknoloji Bakanı Prof. Dr. Ekrem İmamoğlu'nun Tınaz Tepe Yerleşkesi, lisansüstü doktora araştırma merkezlerinin temellerini attığını duyurdu. Yapılan açılış protokolüne şimdi de Mühendislik Fakültesi öğrencileri davet etti."
+  },
+  {
+    "Metin": "TÜBİTAK Uzay Haberi",
+    "Mod": "kisa",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 17,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 0.0,
+    "Zero-Shot Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı .",
+    "LoRA Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı."
+  },
+  {
+    "Metin": "TÜBİTAK Uzay Haberi",
+    "Mod": "orta",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 17,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 0.0,
+    "Zero-Shot Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı .",
+    "LoRA Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı."
+  },
+  {
+    "Metin": "TÜBİTAK Uzay Haberi",
+    "Mod": "uzun",
+    "Öncesi Kelime": 28,
+    "Sonrası Kelime": 25,
+    "Öncesi Yeni 3-gram %": 12.5,
+    "Sonrası Yeni 3-gram %": 12.5,
+    "Zero-Shot Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı . Yetkililer , fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini açıkladı .",
+    "LoRA Özet": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini belirtti."
+  },
+  {
+    "Metin": "TÜBİTAK Uzay Haberi",
+    "Mod": "uzun_soyutlayici",
+    "Öncesi Kelime": 29,
+    "Sonrası Kelime": 27,
+    "Öncesi Yeni 3-gram %": 100.0,
+    "Sonrası Yeni 3-gram %": 92.9,
+    "Zero-Shot Özet": "ANKARA'nın Ankara ilçesinde yeni bir yerli gözlem uyarısı tamamlandı . Yaklaşık 2 yıl önce gerçekleştirilecek son çeyrekte gerçekleştirilecek olan uyduun , ana yer kontroller istasyonunu Ankara'da yapılacağını açıkladı .",
+    "LoRA Özet": "TÜBİTAK'ın yeni uydusu Projesinde kritik olarak hazırlandı. Yeni yerli gözlem uyarısı tamamlandı. Yaklaşık bir süredir fırlatmanın son çeyrek gerçekleşeceğini ve ana yeri kontrol istasyonununun Ankara'daki kurulduğunu bildirdi."
+  },
+  {
+    "Metin": "Merkez Bankası (Ekonomi)",
+    "Mod": "kisa",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 15,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 7.7,
+    "Zero-Shot Özet": "Merkez Bankası Para Politikası Kurulu , politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı .",
+    "LoRA Özet": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardı."
+  },
+  {
+    "Metin": "Merkez Bankası (Ekonomi)",
+    "Mod": "orta",
+    "Öncesi Kelime": 18,
+    "Sonrası Kelime": 18,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 25.0,
+    "Zero-Shot Özet": "Merkez Bankası Para Politikası Kurulu , politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı .",
+    "LoRA Özet": "Merkez Bankası Para Politikası Kurulu, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağını açıkladı."
+  },
+  {
+    "Metin": "Merkez Bankası (Ekonomi)",
+    "Mod": "uzun",
+    "Öncesi Kelime": 36,
+    "Sonrası Kelime": 33,
+    "Öncesi Yeni 3-gram %": 21.9,
+    "Sonrası Yeni 3-gram %": 18.8,
+    "Zero-Shot Özet": "Merkez Bankası Para Politikası Kurulu , aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağını açıkladı . Karar metninde döviz kurlarında yatay bir seyir izlenirken borsa endeksi günü yüzde 1.2 yükselişle kapattı .",
+    "LoRA Özet": "Merkez Bankası Para Politikası Kurulu, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağını açıkladı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+  },
+  {
+    "Metin": "Merkez Bankası (Ekonomi)",
+    "Mod": "uzun_soyutlayici",
+    "Öncesi Kelime": 35,
+    "Sonrası Kelime": 28,
+    "Öncesi Yeni 3-gram %": 84.4,
+    "Sonrası Yeni 3-gram %": 85.2,
+    "Zero-Shot Özet": "Merkez Bankası para politikası Kurulu , politika faizi 250 baz puana kadar yüzde 44 seviyesine çıkardı . Karar Metninde döviz kurlarındaki yatay bir son seyir izlenen dolar endeksi sabah saatlerinde yüzde 1.2'ye yükselişle kapatıldı .",
+    "LoRA Özet": "Merkez Bankası para politikası, borsa faizini 200 baz puan arttırarak yüzde 45. seviyesine çıkardı. Karar Metninde döviz kurlarındaki yatay seyir izlenen dolar endeksi sabah saatlerinde yüzde 1.2 yükseltildi."
+  },
+  {
+    "Metin": "Uzun Haber #1 (TR-News)",
+    "Mod": "kisa",
+    "Öncesi Kelime": 30,
+    "Sonrası Kelime": 20,
+    "Öncesi Yeni 3-gram %": 13.8,
+    "Sonrası Yeni 3-gram %": 10.5,
+    "Zero-Shot Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying , yaptığı yazılı açıklamada, İngiltere'nin Hong Kong üzerinde egemenlik ve siyaset ve denetim hakkı olmadığını ve bölgeye herhangi bir dış müdahaleye müsamaha gösterilemeyeceğini söyledi",
+    "LoRA Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying, Hong Kong Özel İdari Bölgesi Baş Yöneticisi Carry Lam ile telefonla görüşmesine tepki gösterdi."
+  },
+  {
+    "Metin": "Uzun Haber #1 (TR-News)",
+    "Mod": "orta",
+    "Öncesi Kelime": 27,
+    "Sonrası Kelime": 20,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 10.5,
+    "Zero-Shot Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying , yaptığı yazılı açıklamada , İngiltere'nin Hong Kong Özel İdari Bölgesi Baş Yöneticisi Carry Lam ile telefonla görüşmesine tepki gösterdi .",
+    "LoRA Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying, Hong Kong Özel İdari Bölgesi Baş Yöneticisi Carry Lam ile telefonla görüşmesine tepki gösterdi."
+  },
+  {
+    "Metin": "Uzun Haber #1 (TR-News)",
+    "Mod": "uzun",
+    "Öncesi Kelime": 28,
+    "Sonrası Kelime": 24,
+    "Öncesi Yeni 3-gram %": 11.5,
+    "Sonrası Yeni 3-gram %": 11.5,
+    "Zero-Shot Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying , `` İngiltere'nin bir an önce Hong Kong'a karışan ve Çin'in iç işlerine müdahale eden davranışlarını bırakmasını talep ediyoruz '' dedi .",
+    "LoRA Özet": "Çin Dışişleri Bakanlığı Sözcüsü Hua Çunying, \"İngiltere'nin bir an önce Hong Kong'a karışan ve Çin'in iç işlerine müdahale eden davranışlarını bırakmasını talep ediyoruz\" dedi."
+  },
+  {
+    "Metin": "Uzun Haber #1 (TR-News)",
+    "Mod": "uzun_soyutlayici",
+    "Öncesi Kelime": 29,
+    "Sonrası Kelime": 28,
+    "Öncesi Yeni 3-gram %": 88.9,
+    "Sonrası Yeni 3-gram %": 83.3,
+    "Zero-Shot Özet": "Çin'de İngiliz dışişleri bakanlığı sözcüsüHua Çunying , yaptığı açıklamada , İngiltere Başkanı Dominic Raab tarafından telefonla görüşmesini eleştirdi . Hong Kong baş Yöneticisi Carriy Lam ile görüşmelerine tepki gösteren",
+    "LoRA Özet": "Çin'de İngiliz yönetimi, Hong Kong baş Yönetici Carry Lam için telefonla görüşmeye tepki göstererek, \"Bir an önce HongKong'a karışıp Çin’in iç işlerie müdahale eder davranışlarını bırakıp ediyoruz\"\" dedi."
+  },
+  {
+    "Metin": "Uzun Haber #2 (TR-News)",
+    "Mod": "kisa",
+    "Öncesi Kelime": 29,
+    "Sonrası Kelime": 28,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 0.0,
+    "Zero-Shot Özet": "İçişleri Bakanı Süleyman Soylu , Van'daki terör saldırısına ilişkin, `` Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar. Zaten patlamanın sabahında",
+    "LoRA Özet": "İçişleri Bakanı Süleyman Soylu, Van'daki terör saldırısına ilişkin, \"Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar. Zaten patlamanın sabahında çok"
+  },
+  {
+    "Metin": "Uzun Haber #2 (TR-News)",
+    "Mod": "orta",
+    "Öncesi Kelime": 30,
+    "Sonrası Kelime": 25,
+    "Öncesi Yeni 3-gram %": 3.7,
+    "Sonrası Yeni 3-gram %": 4.0,
+    "Zero-Shot Özet": "İçişleri Bakanı Süleyman Soylu , Van'daki terör saldırısına ilişkin , `` Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar. Zaten patlamanın sabah",
+    "LoRA Özet": "İçişleri Bakanı Süleyman Soylu, Van'daki terör saldırısına ilişkin, \"Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar\" dedi."
+  },
+  {
+    "Metin": "Uzun Haber #2 (TR-News)",
+    "Mod": "uzun",
+    "Öncesi Kelime": 39,
+    "Sonrası Kelime": 25,
+    "Öncesi Yeni 3-gram %": 0.0,
+    "Sonrası Yeni 3-gram %": 4.0,
+    "Zero-Shot Özet": "İçişleri Bakanı Süleyman Soylu , Van'daki terör saldırısına ilişkin , `` Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar. Zaten patlamanın sabahında çok önemli bir operasyon gerçekleştirdiler ve elebaşlarından birisini aldılar",
+    "LoRA Özet": "İçişleri Bakanı Süleyman Soylu, Van'daki terör saldırısına ilişkin, \"Arkadaşlarımız orada sonuca yönelik çalışıyorlar, özellikle bu işin faili ve failleri konusunda önemli adımlar atıyorlar, atacaklar\" dedi."
+  },
+  {
+    "Metin": "Uzun Haber #2 (TR-News)",
+    "Mod": "uzun_soyutlayici",
+    "Öncesi Kelime": 29,
+    "Sonrası Kelime": 27,
+    "Öncesi Yeni 3-gram %": 100.0,
+    "Sonrası Yeni 3-gram %": 90.0,
+    "Zero-Shot Özet": "TÜRKİYE'nin Van ilçesinde terör saldırısında son dakika açıklamalar geldi . İçişleri Bakanlığı Soylu , Trabzon'da bir havalimanı üzerinde gazetecilere yapılan açıklamada , `` Sosyal medyada konuşuyoruz '' dedi .",
+    "LoRA Özet": "İÇİŞ Bakanı Soylu, Trabzon'da terör saldırısında son dakika açıklamalar yaptı. Soylu: Van'daki bomba yüklü aracını patlattığı alanı görenleri polisle ziyaret ederek,\"geçmiş olsun'' diyerek \"Geçmiş olsun\" diye konuştu."
+  }
+]
