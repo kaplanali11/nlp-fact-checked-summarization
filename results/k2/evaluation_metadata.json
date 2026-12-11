@@ -1,0 +1,39 @@
+{
+  "samples": 200,
+  "k1_test_rows": 15379,
+  "exact_unique_matches": 200,
+  "k3_prediction_columns": [
+    "lora_kisa",
+    "lora_orta",
+    "lora_uzun",
+    "zero_shot_kisa",
+    "zero_shot_orta",
+    "zero_shot_uzun"
+  ],
+  "primary_models": [
+    "TextRank",
+    "Fine-tuned mT5 (LoRA, kisa)",
+    "Fine-tuned mT5 (LoRA, orta)",
+    "Fine-tuned mT5 (LoRA, uzun)"
+  ],
+  "evaluation_conditions": 7,
+  "zero_shot_definition": "K3 base summarizer before additional LoRA fine-tuning",
+  "textrank_sentence_count": 2,
+  "one_sentence_sources": 3,
+  "avg_reference_tokens": 21.715,
+  "rouge": "Macro-average of per-sample word-level F1; no stemming",
+  "bleu": "Corpus BLEU-4, uniform weights, no smoothing; NLTK",
+  "tokenization": "Turkish-aware lowercase, Unicode word tokens, punctuation excluded",
+  "score_scale": "0-1 (chart and console: 0-100)",
+  "input_sha256": {
+    "k3": "2de15e025cccf35a33009d008a80678df75c56c2eb3e4f43cdab5405fcc4006f",
+    "k1": "e9ff67767d1a6d15738b1f74998685543cb44fe280472557f3d5aff6899a3075"
+  },
+  "python": "3.13.5",
+  "dependencies": {
+    "numpy": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "nltk": "3.9.2",
+    "matplotlib": "3.10.7"
+  }
+}
