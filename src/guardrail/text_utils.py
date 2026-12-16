@@ -97,8 +97,61 @@ def _required_prefix(e: str) -> int:
     return min(len(e), max(4, min(6, len(e) - 2)))
 
 
+# Para birimi kısaltmaları özel isim sayılmaz: özet "5 bin 375 TL", kaynak "5 bin 375 lira" diyebilir.
+_CURRENCY = {"tl", "ytl", "try", "lira", "usd", "eur", "euro", "dolar"}
+
+
 def missing_entities(hypothesis: str, source: str) -> Set[str]:
     """Özetteki, kaynakta karşılığı olmayan özel isim adayları."""
     src = {_ent_base(t) for t in _TOK.findall(source or "")}
-    return {e for e in extract_entities(hypothesis)
-            if not any(_lcp(s, e) >= _required_prefix(e) for s in src)}
+    return {e for e in extract_entities(hypothesis) if e not in _CURRENCY
+            and not any(_lcp(s, e) >= _required_prefix(e) for s in src)}
+
+
+# --------------------------------------------------------- olumsuzluk koruması
+# Hafta 12 soyut stres testi: NLI "sigarayı bırakMAMAyı kolaylaştıracak" cümlesine, kanıt
+# "bırakmayı" derken e=0.96 verdi. Türkçede olumsuzluk fiil içi -mA- ekiyle yapıldığı için
+# sözcük örtüşmesi neredeyse tam kalıyor. Kural: özetteki olumsuz fiil (kök + mA + olumsuz ek)
+# kaynakta hiç geçmiyor ama kanıtta aynı kökün olumlusu geçiyorsa (veya tersi) -> uyumsuzluk.
+_W = re.compile(r"\w+", re.UNICODE)
+_MA = re.compile(r"m[ae]")
+# -mA'dan sonra gelip olumsuzluğu belirleyen ekler (geçmiş, geniş, gelecek, sıfat-fiil, zarf-fiil...)
+_NEG_REST = re.compile(r"^(d[ıiuü]|z|m[ıiuü]ş|y[ae]c[ae]k|y[ae]n|y[ıiuü]p|d[ae]n|s[ıiuü]n(l[ae]r)?$|m[ae]|y[ıiuü]n|yor|d[ıiuü]ğ|ks[ıiuü]z)")
+
+
+def _neg_split(tok: str):
+    """tok = kök + mA + olumsuz-ek ise (kök, ek); değilse None."""
+    for m in _MA.finditer(tok, 3):
+        i = m.start()
+        if _NEG_REST.match(tok[i + 2:]):
+            return tok[:i], tok[i + 2:]
+    return None
+
+
+def _neg_hits(h_toks, p_toks, src_toks):
+    from difflib import SequenceMatcher
+    hits = []
+    for t in h_toks:
+        if t in src_toks:
+            continue
+        sp = _neg_split(t)
+        if not sp or len(sp[0]) < 3:
+            continue
+        stem, rest = sp
+        noun = t[:len(stem) + 2]  # "anlaşma"+"dan": -mA ile türemiş ad, olumsuzluk değil
+        if not _MA.match(rest) and (noun in src_toks or noun in h_toks or noun in p_toks):
+            continue
+        pos = stem + rest
+        for p in p_toks:
+            if p.startswith(stem) and not _neg_split(p) and SequenceMatcher(None, pos, p).ratio() >= 0.8:
+                hits.append((t, p))
+                break
+    return hits
+
+
+def negation_mismatch(hypothesis: str, evidence: str, source: str = "") -> list:
+    """[(özetteki sözcük, kanıttaki karşılığı), ...]; boşsa uyumsuzluk yok."""
+    h = _W.findall(tr_lower(hypothesis or ""))
+    p = _W.findall(tr_lower(evidence or ""))
+    src = set(_W.findall(tr_lower(source))) if source else set(p)
+    return _neg_hits(h, p, src) + [(b, a) for a, b in _neg_hits(p, h, set(h))]

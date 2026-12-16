@@ -41,7 +41,7 @@ out.report.faithfulness_score
 ```
 `streamlit run app/app.py` repo kökünü sys.path'e eklemez; `sys.path.insert(0, <repo kökü>)` gerekir.
 
-## Varsayılan ayar (Hafta 11'den itibaren)
+## Varsayılan ayar (Hafta 11'den itibaren; Hafta 12'de model bge-m3 / τ=0.40 oldu, aşağıya bak)
 Model `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7`, entailment eşiği **0.20**, birleşik pencere 3,
 sayı + varlık koruması açık. Gerekçe: `reports/model_comparison.md` ve `reports/calibration_eval.md`.
 Hafta 8–10 sonuçları aşağıda eski model (ConvBERT, eşik 0.60) ile ölçüldü; yeni modelin değerleri yanda.
@@ -116,6 +116,20 @@ etiketler `reports/etiketli_k3*.csv`. 359 benzersiz özet cümlesi kaynağa bak�
 - Kaçırılanlar ilişki hataları: rol/unvan/zaman/sayı-varlık eşleşmesi (6 FN'in 4'ünde e ≥ 0.95).
 - Varlık koruması ve birleşik pencere bu veriye bakılarak tasarlandı; CV yalnız eşiği kapsar → sonuç biraz iyimser.
 - İlk (eski) kalibrasyon raporu: `reports/calibration_report.md`.
+
+## Hafta 12: soyut stres testi, kurallar, NLI modeli (`reports/hafta12_stres_kural_nli.md`)
+
+- **Yeni stres seti (B):** K3 soyut yazmaya zorlandı (kopya yasağı / greedy); 120 cümle etiketlendi
+  (`reports/hafta12_stres/stres_seti_120.csv`). Eski guardrail burada uydurmaların yalnız %62'sini yakaladı (F1 0.74).
+- **Kurallar:** olumsuzluk koruması (`check_negation`, varsayılan açık), TL↔lira düzeltmesi, opsiyonel çelişki
+  oylaması (`contradiction_votes`, varsayılan kapalı). Kural ayarları tek başına ödünleşim yarattı (kopya setinde iyi
+  olan soyut sette kötü).
+- **Varsayılan NLI modeli değişti:** `MoritzLaurer/bge-m3-zeroshot-v2.0`, τ=0.40.
+  - A (kopyalayan K3): F1 0.78 (mDeBERTa 0.80; fark anlamlı değil).
+  - B (soyut): F1 0.86 (mDeBERTa 0.74).
+  - mDeBERTa birebir kopya cümlelerin %21'ine e<0.5 veriyordu; bge-m3 vermiyor.
+  - Bedeli: ~2× yavaş, CONTRADICTION kararı yok (ikili model).
+- **Retriever:** soyut sette de fark gürültü düzeyinde; lexical varsayılan kalıyor.
 
 ## Bilinen sınırlar (raporda yaz)
 - Kalibrasyon etiketleri **Claude tarafından** hazırlandı (insan doğrulaması şart, bkz. Hafta 11 bölümü).

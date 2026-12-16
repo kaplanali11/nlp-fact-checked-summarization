@@ -18,7 +18,7 @@ from .berturk_nli import NLIBackend, Probs
 from .config import GuardrailConfig
 from .schemas import SentenceResult, Verdict, VerificationReport
 from .sentence_matcher import split_and_match
-from .text_utils import clean_summary, extract_numbers, missing_entities
+from .text_utils import clean_summary, extract_numbers, missing_entities, negation_mismatch
 
 
 class GuardrailVerifier:
@@ -119,6 +119,22 @@ class GuardrailVerifier:
                 verdict = Verdict.NEUTRAL
                 confidence = 1.0
                 reason = "entity_mismatch: " + ", ".join(sorted(ents))
+
+        if cfg.check_negation and verdict == Verdict.ENTAILMENT:
+            neg = negation_mismatch(hyp, pairs[j][0], source)
+            if neg:
+                verdict = Verdict.NEUTRAL
+                confidence = 1.0
+                reason = "negation_mismatch: " + ", ".join(f"{a}~{b}" for a, b in neg)
+
+        if cfg.contradiction_votes and verdict == Verdict.ENTAILMENT:
+            votes = [k for k, p in enumerate(probs) if p[2] > cfg.contradiction_vote_threshold]
+            if len(votes) >= cfg.contradiction_votes:
+                k = max(votes, key=lambda q: probs[q][2])
+                verdict, j = Verdict.CONTRADICTION, k
+                e, n, c = probs[k]
+                confidence = c
+                reason = f"contradiction_vote: {len(votes)}/{len(probs)}"
 
         return SentenceResult(
             index=idx,

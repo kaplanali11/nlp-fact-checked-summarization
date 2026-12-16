@@ -19,7 +19,14 @@ class GuardrailConfig:
     # Hafta 11 karşılaştırması (reports/model_comparison.md): 348 etiketli K3 cümlesinde,
     # gruplu 5-katlı CV ile mDeBERTa F1=0.80; ConvBERT 0.62, BERTurk-NLI 0.52, XLM-R-large 0.54.
     # Önceki varsayılan: "emrecan/convbert-base-turkish-mc4-cased-allnli_tr" (eşik 0.60).
-    model_name: str = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
+    # Hafta 12 (reports/hafta12_stres_kural_nli.md): 8 model, iki sette (A: kopyalayan K3, 348 cümle;
+    # B: soyut stres seti, 112 cümle). bge-m3-zeroshot: A F1 0.78 / B F1 0.86 (τ=0.40);
+    # mDeBERTa-2mil7: A 0.80 / B 0.74 (τ=0.20). mDeBERTa birebir kopya cümlelerin %21'ine e<0.5
+    # veriyordu; bge-m3 kopyaları doğru tanıyor. İkili model: contradiction olasılığı yok (0 döner),
+    # bu yüzden CONTRADICTION kararı çıkmaz (kırmızı = NEUTRAL). ~2 kat yavaş (568M parametre).
+    # Eski varsayılana dönmek için: model_name="MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+    # entailment_threshold=0.20
+    model_name: str = "MoritzLaurer/bge-m3-zeroshot-v2.0"
     # Modelin config.id2label'ı "LABEL_0" gibi anlamsızsa, indeks sırasına göre
     # etiket isimlerini ver. Örn: ("entailment", "neutral", "contradiction")
     label_order: Optional[Sequence[str]] = None
@@ -40,9 +47,10 @@ class GuardrailConfig:
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
     # --- Karar eşikleri -------------------------------------------------
-    # mDeBERTa'ya özgü: CV'nin 5 katında da 0.20 seçildi. Model değiştirirsen yeniden kalibre et
-    # (ConvBERT için 0.60). `python -m src.guardrail.eval_calibration` ile ölç.
-    entailment_threshold: float = 0.20
+    # bge-m3 için 0.40: τ 0.30-0.50 aralığında iki sette de düz (A 0.75-0.81, B 0.82-0.87).
+    # mDeBERTa için 0.20 idi. Model değiştirirsen yeniden kalibre et
+    # (`python -m src.guardrail.eval_calibration` ile ölç).
+    entailment_threshold: float = 0.40
     contradiction_threshold: float = 0.50
 
     # --- Ek kural: sayı koruması ---------------------------------------
@@ -54,3 +62,16 @@ class GuardrailConfig:
     # Özetteki özel isim kaynakta hiç geçmiyorsa entailment'ı düşürür
     # (kalibrasyon setinde 30 uydurmanın 7'sini yakaladı; bkz. README).
     check_entities: bool = True
+
+    # --- Ek kural: olumsuzluk koruması (Hafta 12) -----------------------
+    # Özetteki olumsuz fiil kaynakta yoksa ama kanıtta aynı fiilin olumlusu varsa (veya tersi)
+    # entailment'ı düşürür. Etiketli 460 cümlede (A+B) hiç yanlış alarm vermedi.
+    check_negation: bool = True
+
+    # --- İsteğe bağlı: çelişki oylaması (Hafta 12, varsayılan KAPALI) ----
+    # >= N öncül güçlü çelişki (c > contradiction_vote_threshold) veriyorsa, bir öncül entailment
+    # verse bile cümle kırmızı olur. Soyut (yeniden yazan) özetleyicide F1'i artırır
+    # (stres seti 0.74 -> 0.82) ama kopyalayan K3'te yanlış alarmı artırır (0.80 -> 0.72).
+    # Özetleyici soyutlaşırsa 2 yap; bkz. reports/hafta12_stres_kural_nli.md
+    contradiction_votes: int = 0
+    contradiction_vote_threshold: float = 0.90

@@ -53,7 +53,7 @@ class FactCheckNLI(NLIBackend):
     @staticmethod
     def _resolve_labels(
         id2label: Dict[int, str], label_order: Optional[Sequence[str]]
-    ) -> Tuple[int, int, int]:
+    ) -> Tuple[int, int, Optional[int]]:
         if label_order is not None:
             names = {i: n for i, n in enumerate(label_order)}
         else:
@@ -68,6 +68,10 @@ class FactCheckNLI(NLIBackend):
                 found["n"] = i
             elif low.startswith("contradict"):
                 found["c"] = i
+            elif low.startswith("not_entail") or low.startswith("not entail"):
+                found["n"] = i  # ikili (entailment / not_entailment) modeller, ör. bge-m3-zeroshot
+        if "e" in found and "n" in found and "c" not in found and len(names) == 2:
+            return found["e"], found["n"], None
         if len(found) != 3:
             raise ValueError(
                 f"NLI etiketleri çözülemedi: {names}. "
@@ -97,7 +101,7 @@ class FactCheckNLI(NLIBackend):
             with torch.inference_mode():
                 logits = self.model(**enc).logits
             probs = torch.softmax(logits, dim=-1).cpu().tolist()
-            out.extend((row[e], row[n], row[c]) for row in probs)
+            out.extend((row[e], row[n], row[c] if c is not None else 0.0) for row in probs)
         return out
 
     def verify_claim(self, premise: str, hypothesis: str) -> dict:

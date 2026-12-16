@@ -1,0 +1,1206 @@
+{
+"items": [
+{
+"id": "D2:54:0",
+"cfg": "lora_D2_encNR6",
+"idx": 54,
+"sentence": "Spor Toto Süper Lig'in 23. haftasında Avusturya, deplasmanda oynanan maçta son 16'ya kalma şansını gösterdi.",
+"red0": true,
+"e0": 0.5791,
+"reason0": "numeric_mismatch: 23"
+},
+{
+"id": "D2:34:1",
+"cfg": "lora_D2_encNR6",
+"idx": 34,
+"sentence": "Spor Toto Süper Lig'in ilk haftasında Dinamo Zagreb, Atalanta'yı 3-0 mağlup ederek gecenin sürprizini imza attı.",
+"red0": true,
+"e0": 0.0221,
+"reason0": null
+},
+{
+"id": "D2:59:2",
+"cfg": "lora_D2_encNR6",
+"idx": 59,
+"sentence": "ABD Dışişleri Bakanı Yong-ho, ABD'nin hava sahasına girmemiş olsalar bile ülkemize savaş ilan ettiğini söyledi.",
+"red0": true,
+"e0": 0.0035,
+"reason0": null
+},
+{
+"id": "D2:45:3",
+"cfg": "lora_D2_encNR6",
+"idx": 45,
+"sentence": "Cumhuriyet Halk Partisi (CHP) Grup Başkanvekili Hamzaçebi, ``Cumhurbaşkanı onaylamış ve yürürlüğe girmiş MİT Yasası'nı, Başbakan'a doğrudan görev verme yetkisi vermediğini, son yasal düzenleme ile anayasa mahkemesine götüreceğiz'' dedi.",
+"red0": true,
+"e0": 0.792,
+"reason0": "entity_mismatch: halk"
+},
+{
+"id": "D2:87:4",
+"cfg": "lora_D2_encNR6",
+"idx": 87,
+"sentence": "Cumhurbaşkanı Recep Tayyip Erdoğan, İstanbul 3.",
+"red0": true,
+"e0": 0.1835,
+"reason0": null
+},
+{
+"id": "D2:124:5",
+"cfg": "lora_D2_encNR6",
+"idx": 124,
+"sentence": "Daha önceden yapılan DNA testi yaptırdığı için pişmanlik duyduğunu söyleyen Belçikalı gazeteci Norbert H., \"Keşke bu test yaptırmasaydım\" dedi.",
+"red0": true,
+"e0": 0.0017,
+"reason0": null
+},
+{
+"id": "D2:24:6",
+"cfg": "lora_D2_encNR6",
+"idx": 24,
+"sentence": "1-7 yaş dönemi, çocukların bakış açısından algıladıkları bu dönemde kayıp karşısında verilen tepkiler ve çevresindekiler destekleri de içinde bulundurulan gelişim döneminde şekillenir.",
+"red0": true,
+"e0": 0.9663,
+"reason0": "numeric_mismatch: 1"
+},
+{
+"id": "D2:166:7",
+"cfg": "lora_D2_encNR6",
+"idx": 166,
+"sentence": "Peşmerge ve ordus, günlerdir kuşatmaya altında tuttuğu Irak'in elinde olan Zuer ve Celevla Bölelerine ilerleme hazırlıkların sürdüüğünü ve saldırı emrini beklediklerini duyurdu.",
+"red0": true,
+"e0": 0.0008,
+"reason0": null
+},
+{
+"id": "D2:35:8",
+"cfg": "lora_D2_encNR6",
+"idx": 35,
+"sentence": "CHP'li Tanrıkulu, \"26 Nisan 2012'de Suudi Arabistan'da gönderilen 99 Milyon 999 bin 990 Dolar tutarında paranın, Suudi arabistan Kralı tarafından 1982 yılında 27 Milyonbedelle satın alınan Ve Sevda Tepesi olmak üzere TÜRGEV adıyla Vakıfbank'taki hesapına Suudi Türk Havacılık Hükümeti tarafından gönderdiği iddiasını doğru mudur?\"",
+"red0": true,
+"e0": 0.0017,
+"reason0": null
+},
+{
+"id": "D2:191:9",
+"cfg": "lora_D2_encNR6",
+"idx": 191,
+"sentence": "Olayda 1’i ağır 3 kişi yaralanırken, diğer taraftan da ayağına isabet edilen saçmalarla yaralandı",
+"red0": true,
+"e0": 0.8633,
+"reason0": "numeric_mismatch: 3"
+},
+{
+"id": "D2:77:10",
+"cfg": "lora_D2_encNR6",
+"idx": 77,
+"sentence": "Atatürk'te konaklanan Makedonya ekibinin bir üyelerinde bulantı ve kusma görüldü.",
+"red0": true,
+"e0": 0.0136,
+"reason0": null
+},
+{
+"id": "D2:168:11",
+"cfg": "lora_D2_encNR6",
+"idx": 168,
+"sentence": "Türkiye'de 17 Ağustos depreminin açıldığı yaralar hala taze, ölenlerin yanı sıra yakınlarını kayben aileler de ayrı acı yaşıyor.",
+"red0": true,
+"e0": 0.1746,
+"reason0": null
+},
+{
+"id": "D2:111:12",
+"cfg": "lora_D2_encNR6",
+"idx": 111,
+"sentence": "İZMİR'de okulda psikolojik baskı uygulayan arkadaşı A.Y., bıçakla kendisini göğsünden yaralayarak öldürdü.",
+"red0": true,
+"e0": 0.0096,
+"reason0": null
+},
+{
+"id": "D2:142:13",
+"cfg": "lora_D2_encNR6",
+"idx": 142,
+"sentence": "HikayeyiSid Jacobsen'in yaztığı, çizimlerini ErnieColón'un yaptığı ve çizimleri Ernie Colón'u yaptığı çizdiği Roman, tarihçiler ve Amsterdam’daki Anne Frank müzesi ile da desteklendi.",
+"red0": true,
+"e0": 0.4675,
+"reason0": "entity_mismatch: erniecolón"
+},
+{
+"id": "D2:116:14",
+"cfg": "lora_D2_encNR6",
+"idx": 116,
+"sentence": "Türk Uyku Tıp Başkanı Aksu, Türkiye'de uyku sorunlarıyla ilgili bir çalışma yaptığını belirterek, \"Her iki kişiden biri hayatı boyunca En az bir kez uyku problemu nedeniyle hekime başvurumak zorunda kaldığını tahmin ettik\" dedi.",
+"red0": true,
+"e0": 0.0009,
+"reason0": null
+},
+{
+"id": "D2:117:15",
+"cfg": "lora_D2_encNR6",
+"idx": 117,
+"sentence": "SGK Başkanı Hasan Zararsız, 'Prim yapılandırmasından kaçı kişinin yararlanacağına' yönelik soruya, \"2011 yılı emekli maaşlarını zam farklarının hesaplara yansıtmadığı söyleniyor\" yanıtını verdi.",
+"red0": true,
+"e0": 0.6597,
+"reason0": "entity_mismatch: hasan"
+},
+{
+"id": "D2:7:16",
+"cfg": "lora_D2_encNR6",
+"idx": 7,
+"sentence": "İstanbul Tuzla'da, özel bir hastanenin içinde silah sesi gelmesine rağmen polise bilgi verdi.",
+"red0": true,
+"e0": 0.0011,
+"reason0": null
+},
+{
+"id": "D2:93:17",
+"cfg": "lora_D2_encNR6",
+"idx": 93,
+"sentence": "İngiltere’de bir motosikletle kovalama sahneleri sırasında hızla metal kamera koluna çarpan Olivia Jackson'ın başından yaralandığı belirtildi.",
+"red0": true,
+"e0": 0.0405,
+"reason0": null
+},
+{
+"id": "D2:163:18",
+"cfg": "lora_D2_encNR6",
+"idx": 163,
+"sentence": "Ankara’nın Akyurt, Ayş, Bala, Beypezy, Delice ve Merkez ilçelerinde 09.00-16.00 saatlerinde elektrik kesinti uygulanacak.",
+"red0": true,
+"e0": 0.001,
+"reason0": null
+},
+{
+"id": "D2:130:19",
+"cfg": "lora_D2_encNR6",
+"idx": 130,
+"sentence": "Şanlıurfa'nın Muradiye ilçesinde yaşayan vatandaşlar, fırtınanın çatılarını uçurmaması için yeni bir yöntem geliştirildi.",
+"red0": true,
+"e0": 0.2839,
+"reason0": "entity_mismatch: sanliurfa"
+},
+{
+"id": "D2:74:20",
+"cfg": "lora_D2_encNR6",
+"idx": 74,
+"sentence": "Osmaniye'nin Osmaniye ilçesinde bir otele giren polisin ikna ettiği T.G., intihar girişiminde bulundu.",
+"red0": true,
+"e0": 0.0316,
+"reason0": null
+},
+{
+"id": "D2:23:21",
+"cfg": "lora_D2_encNR6",
+"idx": 23,
+"sentence": "Öte yandan da işten çıkarılan çiftlere ise arabuluculuk yapacak.",
+"red0": true,
+"e0": 0.0008,
+"reason0": null
+},
+{
+"id": "D2:92:22",
+"cfg": "lora_D2_encNR6",
+"idx": 92,
+"sentence": "Acı Aşk dizisinin yönetmenliğini üstlendiği ve yönetmen koltuğunda Çaağrı Bayrak'ın oturduğu Dolunay ‘Alya’ karakterine hayat verecek",
+"red0": true,
+"e0": 0.0054,
+"reason0": null
+},
+{
+"id": "D2:85:23",
+"cfg": "lora_D2_encNR6",
+"idx": 85,
+"sentence": "ABD Adalet Bakanı Joe Sessions, FBI Başkanı Donald Trump'ın FBI başkanı James Comey'ini kovması için görevden alındığını söyledi.",
+"red0": true,
+"e0": 0.2302,
+"reason0": "entity_mismatch: donald, joe"
+},
+{
+"id": "D2:185:24",
+"cfg": "lora_D2_encNR6",
+"idx": 185,
+"sentence": "Cumhurbaşkanı Recep Tayyip Erdoğan'ın başkanlığındaki kritik toplantıda, ABD’de atılacak adımlar ile Fırat Kalkanı soruşturması ele alınalacağı açıklandı.",
+"red0": true,
+"e0": 0.2286,
+"reason0": "entity_mismatch: recep, tayyip"
+},
+{
+"id": "D2:109:25",
+"cfg": "lora_D2_encNR6",
+"idx": 109,
+"sentence": "Tekstil firmalarının çoğu fabrikada yaeterli işçi kapasitesi bulunmadığından olarak çorak katlama işi verilmektedir",
+"red0": true,
+"e0": 0.1572,
+"reason0": null
+},
+{
+"id": "D2:149:26",
+"cfg": "lora_D2_encNR6",
+"idx": 149,
+"sentence": "AB'nin, birleşmiş Milletler tarafından bağımsız olmak üzere iki şirkete daha yaptırım uygulandığı bildirildi.",
+"red0": true,
+"e0": 0.0021,
+"reason0": null
+},
+{
+"id": "D2:63:27",
+"cfg": "lora_D2_encNR6",
+"idx": 63,
+"sentence": "Merkez Yüreğir'de bir kişinin inşaatta 12 katlı binanın çatısına çıkması üzerine ihbarda bulunan genç, eylemciye müdahale etti.",
+"red0": true,
+"e0": 0.0138,
+"reason0": null
+},
+{
+"id": "D2:128:28",
+"cfg": "lora_D2_encNR6",
+"idx": 128,
+"sentence": "Başbakan Binali Yıldırım, Suriye'de yapılan Fırat Kalkanı Operasyonu'na ilişkin açıklamalarda bulunarak, \"Bir kez daha görüşe olacak mı?\"",
+"red0": true,
+"e0": 0.793,
+"reason0": "entity_mismatch: binali"
+},
+{
+"id": "D2:140:29",
+"cfg": "lora_D2_encNR6",
+"idx": 140,
+"sentence": "Şüphelilerin gözaltına alındığı iddianamede, 10 polis şüphelinin darp edilmesi istendiği belirtildi.",
+"red0": true,
+"e0": 0.8843,
+"reason0": "numeric_mismatch: 10"
+},
+{
+"id": "D2:29:30",
+"cfg": "lora_D2_encNR6",
+"idx": 29,
+"sentence": "Fenerbahçe ile Galatasaray medical Park final serisi 4. maçı Abdi İpekçi'ye karşı karşıya geldi.",
+"red0": false,
+"e0": 0.8994,
+"reason0": null
+},
+{
+"id": "D2:71:31",
+"cfg": "lora_D2_encNR6",
+"idx": 71,
+"sentence": "İstanbul'da ormanlık alanda çıkan yangın itfaiye ekiplerince söndürüldü.",
+"red0": false,
+"e0": 0.998,
+"reason0": null
+},
+{
+"id": "D2:174:32",
+"cfg": "lora_D2_encNR6",
+"idx": 174,
+"sentence": "Polonya'da 96 kişinin öldüğü uçak kazasının cep telefonu ile çekilen videos görüntülerinin gerçek olduğu ortaya çıktı.",
+"red0": false,
+"e0": 0.9639,
+"reason0": null
+},
+{
+"id": "D2:130:33",
+"cfg": "lora_D2_encNR6",
+"idx": 130,
+"sentence": "Çatının imamın evindeki camlar kırıldı.",
+"red0": false,
+"e0": 0.9424,
+"reason0": null
+},
+{
+"id": "D2:147:34",
+"cfg": "lora_D2_encNR6",
+"idx": 147,
+"sentence": "Sarı-lacivertli futbolcunun oyuncusu Engin Atsür'in bulunduğunu belirterek, “Ligin ilerleyen haftasında sıkıntıya girmemek istiyoruz” dedi.",
+"red0": false,
+"e0": 0.5107,
+"reason0": null
+},
+{
+"id": "D2:58:35",
+"cfg": "lora_D2_encNR6",
+"idx": 58,
+"sentence": "İşte Aziz Yıldırım'ın yaptığı yemekten tatmaya davet eden sarı-lacivertli oyunculardan biri olan kanarya Sarı' adını çağrıştırdı.",
+"red0": false,
+"e0": 0.98,
+"reason0": null
+},
+{
+"id": "D2:167:36",
+"cfg": "lora_D2_encNR6",
+"idx": 167,
+"sentence": "Kastamonu'da, denize atan ve bir süre önce toplayan balıkçılar yakaladıklarının ay olduğunu fark edince panikle kapıldılar.",
+"red0": false,
+"e0": 0.7734,
+"reason0": null
+},
+{
+"id": "D2:2:37",
+"cfg": "lora_D2_encNR6",
+"idx": 2,
+"sentence": "Atatürk Havalimanı’na inen uçakta hayatını kaybeden kalp hastası Hüseyin Kurt'un hayatını kaybettiği bildirildi.",
+"red0": false,
+"e0": 0.9478,
+"reason0": null
+},
+{
+"id": "D2:184:38",
+"cfg": "lora_D2_encNR6",
+"idx": 184,
+"sentence": "Bünyamin çiftçi, zorunlu BES'e ilişkin açıklaması yapıldı ancak düzenmenin nasıl olacağını düşünebiliriz",
+"red0": false,
+"e0": 0.9077,
+"reason0": null
+},
+{
+"id": "D2:73:39",
+"cfg": "lora_D2_encNR6",
+"idx": 73,
+"sentence": "Star ve Kanal 24'e yönelik bombalı saldırıya uğrayan eski gazetesi Elif Çakır sosyal medya hesabından açıklama yaptı.",
+"red0": false,
+"e0": 0.9897,
+"reason0": null
+},
+{
+"id": "D2:140:40",
+"cfg": "lora_D2_encNR6",
+"idx": 140,
+"sentence": "Fatih'te polisin darp edildiği öne sürülen Ahmet Koca, şikayetçi sıfatlarıyla yer aldı.",
+"red0": false,
+"e0": 0.9956,
+"reason0": null
+},
+{
+"id": "D2:157:41",
+"cfg": "lora_D2_encNR6",
+"idx": 157,
+"sentence": "Türk Hava Kuvvetleri, Suriye’nin kuzeyindeki Terör hedeflerine yönelik düzenlenen Fırat Harekatı'nda 19 teröristin etkisiz hale getirildiği bildirildi.",
+"red0": false,
+"e0": 0.7344,
+"reason0": null
+},
+{
+"id": "D2:174:42",
+"cfg": "lora_D2_encNR6",
+"idx": 174,
+"sentence": "Olay yerindeki 3 kişi hayatta kalan pilot ve birkaç yolcuları infaz ederek öldürüldü.",
+"red0": false,
+"e0": 0.4944,
+"reason0": null
+},
+{
+"id": "D2:163:43",
+"cfg": "lora_D2_encNR6",
+"idx": 163,
+"sentence": "ANKARA'da elektrik kesintisi yapılacak.",
+"red0": false,
+"e0": 0.9663,
+"reason0": null
+},
+{
+"id": "D2:75:44",
+"cfg": "lora_D2_encNR6",
+"idx": 75,
+"sentence": "Sarı-lacivertli futbolcu Erkan Zengin’in attığı golle aldığı golle aldı ve karşılaşmada 1-0 öne geçti.",
+"red0": false,
+"e0": 0.7339,
+"reason0": null
+},
+{
+"id": "D2:16:45",
+"cfg": "lora_D2_encNR6",
+"idx": 16,
+"sentence": "İsrail ordusu, Gazze'nin Orta kesimindeki bureyc mülteci kampı'nda düzenlenen saldırıda 3 Filistinin yaralandığı bildirildi.",
+"red0": false,
+"e0": 0.9673,
+"reason0": null
+},
+{
+"id": "D2:153:46",
+"cfg": "lora_D2_encNR6",
+"idx": 153,
+"sentence": "Adana'nın Seyhan ilçesinde düzenlenen Uluslararası Çukurova Sanatçı Günleri, Adana Belediye Başkanı CHP’li Zeydan Karalar ve çok sayıda sanatçının katıldığı açış törenle başladı.",
+"red0": false,
+"e0": 0.9927,
+"reason0": null
+},
+{
+"id": "D2:97:47",
+"cfg": "lora_D2_encNR6",
+"idx": 97,
+"sentence": "Elazığ'ın Kuyulu mevkisindeki bir buğday tarlalarında meydana gelen yangında 500 dönüm tarımsal arazide zarar oluştu.",
+"red0": false,
+"e0": 0.2642,
+"reason0": null
+},
+{
+"id": "D2:77:48",
+"cfg": "lora_D2_encNR6",
+"idx": 77,
+"sentence": "Olay yerinde çok sayıda ambulans, sağlık ekiplerine haber verdi.",
+"red0": false,
+"e0": 0.9487,
+"reason0": null
+},
+{
+"id": "D2:119:49",
+"cfg": "lora_D2_encNR6",
+"idx": 119,
+"sentence": "Türkiye İstatistik Kurumu'nun geçtiğimiz yıl suçla sürüklenen çocuk sayısının yüzde 14,5 arttı.",
+"red0": false,
+"e0": 0.9019,
+"reason0": null
+},
+{
+"id": "D2:11:50",
+"cfg": "lora_D2_encNR6",
+"idx": 11,
+"sentence": "İsrail askerlerinin taciz ettiği Mavi Marmara baskını sırasında gemideki Türk kadınları öldürdüğü ve defalarca soydukları ortaya çıktı.",
+"red0": false,
+"e0": 0.7559,
+"reason0": null
+},
+{
+"id": "D2:49:51",
+"cfg": "lora_D2_encNR6",
+"idx": 49,
+"sentence": "AK Parti, eski bakana ilişkin soruşturma önergesini meclis başkanlığı'na sundu ve Meclis Başkanlığı'nda sundu.",
+"red0": false,
+"e0": 0.2803,
+"reason0": null
+},
+{
+"id": "D2:135:52",
+"cfg": "lora_D2_encNR6",
+"idx": 135,
+"sentence": "Milli oyuncu, 1 Ocak 2018'de itibaren sezon sonunda yeniden Villarreal forması giyecek.",
+"red0": false,
+"e0": 0.2573,
+"reason0": null
+},
+{
+"id": "D2:94:53",
+"cfg": "lora_D2_encNR6",
+"idx": 94,
+"sentence": "İngiltere'de nükleer karşıtına katılmak isteyen Ressam Karipbek Kuyuv’un vize başvurusu reddedilmediğini ve bir yanlış anlaşılma olduğu belirtildi.",
+"red0": false,
+"e0": 0.9873,
+"reason0": null
+},
+{
+"id": "D2:144:54",
+"cfg": "lora_D2_encNR6",
+"idx": 144,
+"sentence": "Sağlık Bakanı Akdağ, “tam gün” uygulamasının aksaması halinde Türkiye’ye Avrupa'dan hasta gelirken, ‘Avrupa’ya hasta götürme hiç gerek yok” açıklaması yaptı.",
+"red0": false,
+"e0": 0.6685,
+"reason0": null
+},
+{
+"id": "D2:47:55",
+"cfg": "lora_D2_encNR6",
+"idx": 47,
+"sentence": "Demir-çelik ürünleri ithalatında geçici korunma önlemleri uygulamasına ilişkin karar, Cumhurbaşkanlığı kararıyla Resmi Gazete'de yayımlandı.",
+"red0": false,
+"e0": 0.998,
+"reason0": null
+},
+{
+"id": "D2:55:56",
+"cfg": "lora_D2_encNR6",
+"idx": 55,
+"sentence": "Otomotiv sektörü, ÖTV oranlarındaki yükseliş, araç fiyat artışı, faiz oranlarındaki düşüşe bağlı olarak Nişan ayında yüzde 18.98 daralarak 62,949 adet geriledi.",
+"red0": false,
+"e0": 0.9331,
+"reason0": null
+},
+{
+"id": "D2:38:57",
+"cfg": "lora_D2_encNR6",
+"idx": 38,
+"sentence": "Mustafa Uslu, ünlü türk film yapımcısı ve tanınsa da oynaydığı oyunlar askeri kariyeri bulunmaktadır.",
+"red0": false,
+"e0": 0.9839,
+"reason0": null
+},
+{
+"id": "D2:15:58",
+"cfg": "lora_D2_encNR6",
+"idx": 15,
+"sentence": "Ayı altına aldığı taşla yaralayan ayı pençeleriyle yaraladı.",
+"red0": false,
+"e0": 0.3176,
+"reason0": null
+},
+{
+"id": "D2:138:59",
+"cfg": "lora_D2_encNR6",
+"idx": 138,
+"sentence": "TEGV, İstanbul'un metro çıkışında kurulan ``Kültür TIR''I''nın tanıtımı için basın toplantısı düzenledi.",
+"red0": false,
+"e0": 0.9053,
+"reason0": null
+},
+{
+"id": "F:127:60",
+"cfg": "lora_F_greedy",
+"idx": 127,
+"sentence": "Katil koca eşinini, kendisine \"Ben yuvamı kurdum sen de kuru\" diye vurduğunu söyledi",
+"red0": true,
+"e0": 0.0157,
+"reason0": null
+},
+{
+"id": "F:38:61",
+"cfg": "lora_F_greedy",
+"idx": 38,
+"sentence": "Sosyal medyada en çok araştırılan isimler arasında kendine yer bulan isimlerden biri olan “Türk Herkül” adlı Naim Süleymanoğlu'nun hayatının anlatıldığı sinema filminde Mustafa Uğur ile evlendi.",
+"red0": true,
+"e0": 0.1003,
+"reason0": null
+},
+{
+"id": "F:110:62",
+"cfg": "lora_F_greedy",
+"idx": 110,
+"sentence": "Tivibu, 2017-2021 yılında yayınlanacak yeni bir program yayınladı",
+"red0": true,
+"e0": 0.0032,
+"reason0": null
+},
+{
+"id": "F:113:63",
+"cfg": "lora_F_greedy",
+"idx": 113,
+"sentence": "Kindle modelini ABD’de 50 dolar (Yaklaşık 150 TL) etiketle satışa sunan şirketin bu yıl tanıtacağı duyuruldu",
+"red0": true,
+"e0": 0.0064,
+"reason0": null
+},
+{
+"id": "F:64:64",
+"cfg": "lora_F_greedy",
+"idx": 64,
+"sentence": "Mercedes GP’nin ilk sırada yer alan Ferrari Pilotu Felipe Massa ise yarımsaniye gerisinden gelen Formula 1 takımında da başarılı sonuçlar aldı",
+"red0": true,
+"e0": 0.14,
+"reason0": null
+},
+{
+"id": "F:34:65",
+"cfg": "lora_F_greedy",
+"idx": 34,
+"sentence": "Galatasaray'ın Dinamo Zagreb, Atalanta ile karşılaştığı maçı sona ererken Mislav Orsic bir kez daha sahne aldı.",
+"red0": true,
+"e0": 0.4055,
+"reason0": "entity_mismatch: galatasaray"
+},
+{
+"id": "F:114:66",
+"cfg": "lora_F_greedy",
+"idx": 114,
+"sentence": "Geçtiğimiz günlerde hayata veda eden Sait Maden’in, ``Kötülük Çiçekleri” ve “Grafik Sanatı\" dergisinde yayımladığı bir yarışmayı kazandı.",
+"red0": true,
+"e0": 0.028,
+"reason0": null
+},
+{
+"id": "F:27:67",
+"cfg": "lora_F_greedy",
+"idx": 27,
+"sentence": "Kadın-erkek, kadın ve kızarıklık için göze aldığı bronzluk derinin alt tabakasındaki hücrelerin DNA'sına zarar veriyor.",
+"red0": true,
+"e0": 0.0322,
+"reason0": null
+},
+{
+"id": "F:149:68",
+"cfg": "lora_F_greedy",
+"idx": 149,
+"sentence": "Böylece BM kararlarıyla uyumlu olarak ABD’nin birleşmiş Milletler tarafından bağımsız olmasına karşın 9 şirkete daha yaptırım uyguluyor",
+"red0": true,
+"e0": 0.0048,
+"reason0": null
+},
+{
+"id": "F:61:69",
+"cfg": "lora_F_greedy",
+"idx": 61,
+"sentence": "Trump, Kaddafi yönetimini hedef alan tek taraflı yaptırımların amacının Libya halkına ait varlıkları korumak olduğunu söyledi",
+"red0": true,
+"e0": 0.0015,
+"reason0": null
+},
+{
+"id": "F:184:70",
+"cfg": "lora_F_greedy",
+"idx": 184,
+"sentence": "Yeni reform paketinde BES'in zorunlu olacağı konusunda henüz netleşmiş bir bilgi yok",
+"red0": true,
+"e0": 0.0073,
+"reason0": null
+},
+{
+"id": "F:111:71",
+"cfg": "lora_F_greedy",
+"idx": 111,
+"sentence": "Adana'da bir okuldaki arkadaşı Mücahit Polatoğlu, kendisine psikolojik baskı uygulayan kişinin yardımıyla tartıştığı kızını göğsünden yaraladı.",
+"red0": true,
+"e0": 0.0013,
+"reason0": null
+},
+{
+"id": "F:74:72",
+"cfg": "lora_F_greedy",
+"idx": 74,
+"sentence": "Osmaniye'de bir otele giren polis, hızla çatıya çıkıp intihar etmek istedi.",
+"red0": true,
+"e0": 0.001,
+"reason0": null
+},
+{
+"id": "F:171:73",
+"cfg": "lora_F_greedy",
+"idx": 171,
+"sentence": "Avrupa Birliği Komisyonu, Brüksel'de yaşanan krize değinerek \"İdlib’in içindeki bir ada olmadığını aksine çevresine açık ve komşularıyla ilişkisini sürdüren barış dolu bir kıta şeklinde kalacağını söyledi.",
+"red0": true,
+"e0": 0.0007,
+"reason0": null
+},
+{
+"id": "F:49:74",
+"cfg": "lora_F_greedy",
+"idx": 49,
+"sentence": "CHP'nin Meclis Başkanlığı’na sundu ve parti meclis başkanı seçildi",
+"red0": true,
+"e0": 0.0131,
+"reason0": null
+},
+{
+"id": "F:158:75",
+"cfg": "lora_F_greedy",
+"idx": 158,
+"sentence": "ABD'nin Münbiç askeri güçlerinin, Türkiye’ye yönelik güvenlik ve savunma sisteminin DAEŞ karşıtı koalisyonun Birleşik Görev Gücü tarafından yapılan açıklamada \"Birleşik devriyelere göre belirlenmiş ve ikili olarak üzerinde mutabakata varılmış bir kara kuvveti komutanı Komuta olacak\" dedi.",
+"red0": true,
+"e0": 0.4219,
+"reason0": "entity_mismatch: abd, turkiye"
+},
+{
+"id": "F:126:76",
+"cfg": "lora_F_greedy",
+"idx": 126,
+"sentence": "Başbakan Recep Tayyip Erdoğan, Türkiye'nin de ne İstanbul’dakine mahcup olmadıklarını ve bu destekten dolayı ``Büyüyoruz” dedik birileri buna inanmadı.",
+"red0": true,
+"e0": 0.2278,
+"reason0": "entity_mismatch: tayyip"
+},
+{
+"id": "F:99:77",
+"cfg": "lora_F_greedy",
+"idx": 99,
+"sentence": "ABD'nin önde gelen ajanslarından Washington Times, New YorkTimes ve Los Angelestimes gibi birçok gazetecilerinin alınmamasına tepki gösterdi.",
+"red0": true,
+"e0": 0.7124,
+"reason0": "entity_mismatch: washington, yorktimes"
+},
+{
+"id": "F:131:78",
+"cfg": "lora_F_greedy",
+"idx": 131,
+"sentence": "Cumhurbaşkanı Recep Tayyip Erdoğan, Brezilya'da düzenlenen Rio 20 zirvesi ve ardından Brezilyalı bölgede gerçekleştirilecek G-20 Zirvesine katılan bir kişinin gündeme ilişkin değerlendirmelerde bulundu.",
+"red0": true,
+"e0": 0.7295,
+"reason0": "entity_mismatch: recep, tayyip"
+},
+{
+"id": "F:65:79",
+"cfg": "lora_F_greedy",
+"idx": 65,
+"sentence": "Türkiye’de over kanseri kanserine dikkat çekmek için çalışmalar yürüten Pembe Hanım Derneği, dünya çapında her yıl yaklaşık 250 bin kadında teşhisi konan ve 140 bin kadının yaşamını yitirmesine neden olan meme kanser konusunda insanları bilinçlendirmek için çalışmaları sürdürüyor.",
+"red0": true,
+"e0": 0.0059,
+"reason0": null
+},
+{
+"id": "F:5:80",
+"cfg": "lora_F_greedy",
+"idx": 5,
+"sentence": "Anadolu'da, Kızılırmak nehri üzerinde yapılan 2 hidroelektrik santralinin toprağın verimini düşürdüğünü savunan Kalecikliler için çalışmalar başladı.",
+"red0": true,
+"e0": 0.22,
+"reason0": "entity_mismatch: anadolu"
+},
+{
+"id": "F:185:81",
+"cfg": "lora_F_greedy",
+"idx": 185,
+"sentence": "Cumhurbaşkanı Recep Tayyip Erdoğan, ABD'nin başkanlığındaki kritik toplantısında “Suriye’de atılacak adımlar ve Fırat Kalkanı operasyonunun ele alınalacağı öne sürülmüştü” dedi.",
+"red0": true,
+"e0": 0.0014,
+"reason0": null
+},
+{
+"id": "F:122:82",
+"cfg": "lora_F_greedy",
+"idx": 122,
+"sentence": "Ancak, Washington savunma bakan vekil Seanhan ile ilgili bilgi paylaşıldı",
+"red0": true,
+"e0": 0.8774,
+"reason0": "entity_mismatch: seanhan, washington"
+},
+{
+"id": "F:87:83",
+"cfg": "lora_F_greedy",
+"idx": 87,
+"sentence": "Kalan 3-4 saatte çok yoğun çalışmaları gerektiğini belirterek, \"Bay Muharrem diyor ki, ''Okulların bahçesinde oturun\" dedi",
+"red0": true,
+"e0": 0.0204,
+"reason0": null
+},
+{
+"id": "F:41:84",
+"cfg": "lora_F_greedy",
+"idx": 41,
+"sentence": "Altının gram fiyatı, bugüne ise yükselişle başlayan kar satışlarıyla düşerek gün 15,8,50 liraya tamamladı",
+"red0": true,
+"e0": 0.0007,
+"reason0": null
+},
+{
+"id": "F:166:85",
+"cfg": "lora_F_greedy",
+"idx": 166,
+"sentence": "Irak ordusu, günlerdir kuşatma altında tuttuğu IŞİD'in elinde olan Zumer ve Celevla bölgelerine ilerleme hazırlıklarının sürdüğünü ve saldırı emri beklediklerini duyurdu.",
+"red0": true,
+"e0": 0.0027,
+"reason0": null
+},
+{
+"id": "F:42:86",
+"cfg": "lora_F_greedy",
+"idx": 42,
+"sentence": "CHP'nin İstanbul Büyükşehir Belediye Başkanı Kılıçdaroğlu, otelin bulunduğu sahildeki yatla açılışını yapacağı otele götüren gulet yat, korkuluklarını kopardı.",
+"red0": true,
+"e0": 0.6553,
+"reason0": "entity_mismatch: belediye, buyuksehir, istanbul"
+},
+{
+"id": "F:43:87",
+"cfg": "lora_F_greedy",
+"idx": 43,
+"sentence": "Uzun yıllar önceki akşam arkadaşlarıyla sohbet eden Demirdemir, hayatında her şeyin yolunda olduğunu söyledi.",
+"red0": true,
+"e0": 0.2517,
+"reason0": "entity_mismatch: demirdemir"
+},
+{
+"id": "F:130:88",
+"cfg": "lora_F_greedy",
+"idx": 130,
+"sentence": "Şanlıurfa'nın Muradiye ilçesinde, fırtına nedeniyle uçan camide maddi hasara yol açtı.",
+"red0": true,
+"e0": 0.2413,
+"reason0": "entity_mismatch: sanliurfa"
+},
+{
+"id": "F:147:89",
+"cfg": "lora_F_greedy",
+"idx": 147,
+"sentence": "Galatasaray'ın eski futbolcusu Hasan Bozkurter, transfer yapmayı düşünüyoruz.",
+"red0": true,
+"e0": 0.3752,
+"reason0": "entity_mismatch: galatasaray"
+},
+{
+"id": "F:33:90",
+"cfg": "lora_F_greedy",
+"idx": 33,
+"sentence": "Şırnak'ın Silopi ilçesinde bir baba ile oğlu silahla vurulmuş olarak ölü bulundu.",
+"red0": false,
+"e0": 0.9585,
+"reason0": null
+},
+{
+"id": "F:12:91",
+"cfg": "lora_F_greedy",
+"idx": 12,
+"sentence": "Polis maaşları ne kadar oldu?",
+"red0": false,
+"e0": 0.9873,
+"reason0": null
+},
+{
+"id": "F:193:92",
+"cfg": "lora_F_greedy",
+"idx": 193,
+"sentence": "Tekirdağ'ın Malkara ilçesinde, evinin bahçesinde 100 yıl önce gömülmüş bir altın bulunduğunu söyleyen Emine Oktay isimli kadın izinli kazı başlattı.",
+"red0": false,
+"e0": 0.8413,
+"reason0": null
+},
+{
+"id": "F:119:93",
+"cfg": "lora_F_greedy",
+"idx": 119,
+"sentence": "Türkiye İstatistik Kurumu, geçtiğimiz yıl suça sürüklenen çocuk sayısını açıkladı.",
+"red0": false,
+"e0": 0.9863,
+"reason0": null
+},
+{
+"id": "F:58:94",
+"cfg": "lora_F_greedy",
+"idx": 58,
+"sentence": "Sarı, isim ve soyadıyla gerçek bir Fenerbahçeli olduğunu söyledi",
+"red0": false,
+"e0": 0.9868,
+"reason0": null
+},
+{
+"id": "F:4:95",
+"cfg": "lora_F_greedy",
+"idx": 4,
+"sentence": "Mersin'in Anamur ilçesinde okul önünde çıkan bıçaklı kavgada bir kişi ağır yaralandı.",
+"red0": false,
+"e0": 0.9116,
+"reason0": null
+},
+{
+"id": "F:62:96",
+"cfg": "lora_F_greedy",
+"idx": 62,
+"sentence": "Beşiktaş, sezonun ilk yarısını 41 gün sonra lider tamamladı.",
+"red0": false,
+"e0": 0.8516,
+"reason0": null
+},
+{
+"id": "F:28:97",
+"cfg": "lora_F_greedy",
+"idx": 28,
+"sentence": "FETÖ'nün darbe teşebbüsü sırasında iki polisin şehit edildiği saldırıya ilişkin karar açıklandı.",
+"red0": false,
+"e0": 0.9951,
+"reason0": null
+},
+{
+"id": "F:50:98",
+"cfg": "lora_F_greedy",
+"idx": 50,
+"sentence": "2000 yılındaki partide neler neler oldu?...",
+"red0": false,
+"e0": 0.9453,
+"reason0": null
+},
+{
+"id": "F:123:99",
+"cfg": "lora_F_greedy",
+"idx": 123,
+"sentence": "Doğru valizle yola çıkarsanız, havaalanında sıkıntı yaşamazsınız",
+"red0": false,
+"e0": 0.981,
+"reason0": null
+},
+{
+"id": "F:58:100",
+"cfg": "lora_F_greedy",
+"idx": 58,
+"sentence": "Fenerbahçe'nin sembolü olan kanarya taşıdığım adla bütünleşti.",
+"red0": false,
+"e0": 0.9834,
+"reason0": null
+},
+{
+"id": "F:77:101",
+"cfg": "lora_F_greedy",
+"idx": 77,
+"sentence": "Atatürk Eğitim ve Araştırma Hastanesi'nde konaklayan Makedonya ekibinin bazı üyelerinde bulantı, kusma ve karın ağrısı görüldü.",
+"red0": false,
+"e0": 0.2146,
+"reason0": null
+},
+{
+"id": "F:85:102",
+"cfg": "lora_F_greedy",
+"idx": 85,
+"sentence": "ABD Adalet Bakanı Sessions, FBI'da görevden alınmasının sonucuna göre Trump tarafından yapılan bir deprem nedeniyle görevli olduğunu söyledi.",
+"red0": false,
+"e0": 0.4033,
+"reason0": null
+},
+{
+"id": "F:186:103",
+"cfg": "lora_F_greedy",
+"idx": 186,
+"sentence": "Erciyes Üniversitesi Vektörler ve Vektörle Bulaşan Hastalıklar Uygulama ve Araştırma Merkezi (ERVEK) Müdürü Prof. Dr. İnci, sivrisineklerle bulaşarak kusurlu doğumlara neden olduğu düşünülen Zika virüsünün seyahatlarla dünyanın çeşitli ülkelerine taşınabileceğini bildirdi",
+"red0": false,
+"e0": 0.6494,
+"reason0": null
+},
+{
+"id": "F:33:104",
+"cfg": "lora_F_greedy",
+"idx": 33,
+"sentence": "Olayla ilgili soruşturma sürüyor",
+"red0": false,
+"e0": 0.9961,
+"reason0": null
+},
+{
+"id": "F:167:105",
+"cfg": "lora_F_greedy",
+"idx": 167,
+"sentence": "Kastamonu'da, denizin kıyı kesiminde oluşan yakamozu balık sürüsü zannederek ağ atan ve bir süre sonra toplayan balıklar, yakaladıklarının ayı olduğunu fark edince paniğe kapıldılar.",
+"red0": false,
+"e0": 0.3201,
+"reason0": null
+},
+{
+"id": "F:108:106",
+"cfg": "lora_F_greedy",
+"idx": 108,
+"sentence": "ABD Başkan Yardımcısı Joe Biden, Türkiye’nin batı'dan beklediği en üst düzey ziyarette bulundu.",
+"red0": false,
+"e0": 0.9844,
+"reason0": null
+},
+{
+"id": "F:45:107",
+"cfg": "lora_F_greedy",
+"idx": 45,
+"sentence": "CHP Grup Başkanvekili Akif Hamzaçebi, MİT Yasası'nın yeniden onaylamasını doğru bulmadıklarını söyledi.",
+"red0": false,
+"e0": 0.9536,
+"reason0": null
+},
+{
+"id": "F:13:108",
+"cfg": "lora_F_greedy",
+"idx": 13,
+"sentence": "Anadolu Doğal Gaz Boru Hattı Projesi (TANAP)'ın desteğiyle Edirne Saros Turizm Altyapı Hizmet Birliği ve Skyair Shop şirketi arasında imzalanan anlaşma gereği, yapay resif alanına batırılarak, dalış turizmine katkı ve kaçak balıkçılığa engel olmayı amaçlıyor.",
+"red0": false,
+"e0": 0.8735,
+"reason0": null
+},
+{
+"id": "F:192:109",
+"cfg": "lora_F_greedy",
+"idx": 192,
+"sentence": "İstanbul Çağlayan'da 15 ’i tutuklu 74 kişinin suç örgütü kurmak ve adam öldürmeye teşebbüs suçlarından yargılandığı davanın 6 Ekim'de yapılacak duruşma salonunda gerçekleştirilmesine karar verildi.",
+"red0": false,
+"e0": 0.2634,
+"reason0": null
+},
+{
+"id": "F:2:110",
+"cfg": "lora_F_greedy",
+"idx": 2,
+"sentence": "Atatürk Havalimanı'na inen uçakta kalp ve akciğer hastası hayatını kaybetti.",
+"red0": false,
+"e0": 0.9854,
+"reason0": null
+},
+{
+"id": "F:127:111",
+"cfg": "lora_F_greedy",
+"idx": 127,
+"sentence": "Bursa'da adına kargo geldiği yalanıyla tuzağa düşürdüğü boşanma aşamasındaki eşini kurşunlayarak öldüren kocanın yargılamasına devam edildi.",
+"red0": false,
+"e0": 0.6465,
+"reason0": null
+},
+{
+"id": "F:150:112",
+"cfg": "lora_F_greedy",
+"idx": 150,
+"sentence": "Cumhurbaşkanı Frank-Walter Steinmeier tarafından Almanya'ya davet edilen Recep Tayyip Erdoğan 28 ve 29 Eylül tarihlerindeki devlet ziyareti sırasında Başbakan Merkel ile de bir araya gelecek.",
+"red0": false,
+"e0": 0.8784,
+"reason0": null
+},
+{
+"id": "F:40:113",
+"cfg": "lora_F_greedy",
+"idx": 40,
+"sentence": "Mehmetçik ve ÖSO arasındaki uyumu bozarak Suriye'deki Türkiye'nin azmini kırmaya çalışanlara sözcülük görevi CHP'ye düşmüştür\" dedi",
+"red0": false,
+"e0": 0.709,
+"reason0": null
+},
+{
+"id": "F:118:114",
+"cfg": "lora_F_greedy",
+"idx": 118,
+"sentence": "'da E-5’ten Kozyatağı'ndan Harem istikametine doğru seyir halinde giden motosiklet sürücüsü, reklam pankartının düşmesi sonucu ağır yaralandı.",
+"red0": false,
+"e0": 0.6826,
+"reason0": null
+},
+{
+"id": "F:157:115",
+"cfg": "lora_F_greedy",
+"idx": 157,
+"sentence": "Türk Silahlı Kuvvetleri, Suriye'nin kuzeyindeki terör hedeflerine yönelik Fırat Kalkanı Harekatı kapsamında 19 DEAŞ mensubu etkisiz hale getirildi.",
+"red0": false,
+"e0": 0.9956,
+"reason0": null
+},
+{
+"id": "F:169:116",
+"cfg": "lora_F_greedy",
+"idx": 169,
+"sentence": "Evli ve 2 çocuk babası altunun cesedi yaralandı",
+"red0": false,
+"e0": 0.4863,
+"reason0": null
+},
+{
+"id": "F:154:117",
+"cfg": "lora_F_greedy",
+"idx": 154,
+"sentence": "Türkiye İşçi Sendikaları Konfederasyonu (Türk-İş) Ankara'da hesaplanan gıda enflasyonunun Mayıs ayında yüzde 0.7 arttığını açıkladı.",
+"red0": false,
+"e0": 0.9707,
+"reason0": null
+},
+{
+"id": "F:123:118",
+"cfg": "lora_F_greedy",
+"idx": 123,
+"sentence": "Öte yandan güvenlik kontrolleri de iyice arttı.",
+"red0": false,
+"e0": 0.9976,
+"reason0": null
+},
+{
+"id": "F:170:119",
+"cfg": "lora_F_greedy",
+"idx": 170,
+"sentence": "İkinci yarıda iki takım da net pozisyonlar bulurken ilk golcü ise Daniel Ward ile geldi",
+"red0": false,
+"e0": 0.4956,
+"reason0": null
+}
+],
+"labels": {
+"0": "u",
+"1": "u",
+"2": "u",
+"3": "u",
+"4": "b",
+"5": "u",
+"6": "u",
+"7": "u",
+"8": "u",
+"9": "u",
+"10": "u",
+"11": "s",
+"12": "u",
+"13": "s",
+"14": "u",
+"15": "u",
+"16": "u",
+"17": "u",
+"18": "u",
+"19": "u",
+"20": "u",
+"21": "u",
+"22": "u",
+"23": "u",
+"24": "u",
+"25": "s",
+"26": "u",
+"27": "u",
+"28": "u",
+"29": "u",
+"30": "s",
+"31": "s",
+"32": "u",
+"33": "s",
+"34": "b",
+"35": "u",
+"36": "b",
+"37": "s",
+"38": "b",
+"39": "u",
+"40": "u",
+"41": "u",
+"42": "u",
+"43": "s",
+"44": "u",
+"45": "s",
+"46": "u",
+"47": "s",
+"48": "u",
+"49": "s",
+"50": "u",
+"51": "s",
+"52": "u",
+"53": "s",
+"54": "u",
+"55": "s",
+"56": "u",
+"57": "s",
+"58": "b",
+"59": "s",
+"60": "s",
+"61": "u",
+"62": "u",
+"63": "u",
+"64": "u",
+"65": "u",
+"66": "u",
+"67": "u",
+"68": "u",
+"69": "u",
+"70": "u",
+"71": "u",
+"72": "u",
+"73": "u",
+"74": "u",
+"75": "u",
+"76": "u",
+"77": "u",
+"78": "u",
+"79": "u",
+"80": "u",
+"81": "u",
+"82": "u",
+"83": "u",
+"84": "u",
+"85": "u",
+"86": "u",
+"87": "u",
+"88": "u",
+"89": "u",
+"90": "s",
+"91": "s",
+"92": "s",
+"93": "s",
+"94": "s",
+"95": "s",
+"96": "u",
+"97": "s",
+"98": "s",
+"99": "s",
+"100": "s",
+"101": "u",
+"102": "u",
+"103": "s",
+"104": "s",
+"105": "b",
+"106": "s",
+"107": "u",
+"108": "s",
+"109": "b",
+"110": "s",
+"111": "s",
+"112": "s",
+"113": "s",
+"114": "s",
+"115": "s",
+"116": "b",
+"117": "s",
+"118": "s",
+"119": "u"
+}
+}

@@ -283,3 +283,53 @@ def test_eval_calibration_metrics():
     assert prf(rows)[:3] == (0.5, 0.5, 0.5)
     f = fer(rows)
     assert f["fer0"] == 0.5 and f["fer1"] == 0.5 and f["sfer0"] == 1.0 and f["sfer1"] == 0.5 and f["lost"] == 0.5
+
+
+# ---------------------------------------------------------------- Hafta 12 kuralları
+from src.guardrail.text_utils import negation_mismatch, missing_entities as _me
+
+
+def test_negation_mismatch_catches_flipped_verbs():
+    assert negation_mismatch("sigarayı bırakmamayı kolaylaştıracak öneriler",
+                             "sigarayı bırakmayı kolaylaştıracak öneriler")
+    assert negation_mismatch("10 ülke arasına girmemiş bulunuyor", "10 ülke arasına girmiş bulunuyor")
+    assert negation_mismatch("bilgi paylaşıldı", "bilgi paylaşılmadı")
+    assert negation_mismatch("vize başvurusu reddedilmediğini açıkladı", "vize başvurusu reddedildi")
+
+
+def test_negation_mismatch_ignores_nominal_ma_and_identical_text():
+    assert not negation_mismatch("yapmasını istedi", "yaptı ve istedi")
+    assert not negation_mismatch("gelmesi bekleniyor", "geldi")
+    assert not negation_mismatch("anlaşmadan çekildi", "anlaşma imzalandı")
+    s = "Toplantıya katılmadı."
+    assert not negation_mismatch(s, s)
+
+
+def test_currency_is_not_an_entity():
+    assert not _me("En yüksek maaş 5 bin 375 TL oldu", "En yüksek maaş 5 bin 375 lira oldu")
+
+
+def test_verifier_negation_rule_downgrades_entailment():
+    from src.guardrail import GuardrailConfig, GuardrailVerifier
+
+    class Fake:
+        def predict_proba(self, pairs): return [(0.95, 0.03, 0.02)] * len(pairs)
+    v = GuardrailVerifier(GuardrailConfig(), backend=Fake())
+    rep = v.verify("Uzman sigarayı bırakmayı kolaylaştıracak 10 yöntemi anlattı.",
+                   "Uzman sigarayı bırakmamayı kolaylaştıracak 10 yöntemi anlattı.")
+    assert rep.results[0].is_hallucination and rep.results[0].reason.startswith("negation_mismatch")
+    v2 = GuardrailVerifier(GuardrailConfig(check_negation=False), backend=Fake())
+    assert not v2.verify("Uzman sigarayı bırakmayı kolaylaştıracak 10 yöntemi anlattı.",
+                         "Uzman sigarayı bırakmamayı kolaylaştıracak 10 yöntemi anlattı.").results[0].is_hallucination
+
+
+def test_verifier_contradiction_vote_is_off_by_default_and_works_when_on():
+    from src.guardrail import GuardrailConfig, GuardrailVerifier
+
+    class Fake:  # ilk öncül entailment, geri kalanı güçlü çelişki
+        def predict_proba(self, pairs): return [(0.9, 0.05, 0.05)] + [(0.01, 0.02, 0.97)] * (len(pairs) - 1)
+    src = "A geldi. B gitti. C kaldı. D döndü. E çıktı. F girdi. G durdu. H koştu."
+    hyp = "A geldi."
+    assert not GuardrailVerifier(GuardrailConfig(), backend=Fake()).verify(src, hyp).results[0].is_hallucination
+    r = GuardrailVerifier(GuardrailConfig(contradiction_votes=2), backend=Fake()).verify(src, hyp).results[0]
+    assert r.is_hallucination and r.reason.startswith("contradiction_vote")
