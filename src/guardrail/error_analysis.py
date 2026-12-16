@@ -99,7 +99,8 @@ def main():
     for cat, (fl, tot) in sorted(cats.items()):
         faithful = cat in ("paraphrase", "multi_sentence")
         crow.append([cat, "sadık" if faithful else "halüsinasyon", tot,
-                     f"{fl}/{tot} kırmızı" + (" (yanlış alarm)" if faithful else " (yakalandı)")])
+                     f"{fl}/{tot} kırmızı" + ((" (yanlış alarm)" if fl else "") if faithful
+                                            else (" (hepsi yakalandı)" if fl == tot else f" ({tot - fl} kaçırıldı)"))])
     md += [md_table(["kategori", "gerçek tür", "n", "sistem"], crow), "", "## Hatalı kararlar", ""]
     bad = [r for r in rows if failure_mode(r)]
     md.append(md_table(["tür", "kategori", "gold", "tahmin", "E/N/C", "cümle"],

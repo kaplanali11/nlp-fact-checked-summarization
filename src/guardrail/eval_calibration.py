@@ -111,7 +111,8 @@ def report(rows, mismatch, sec, cfg) -> str:
         "",
         f"Model `{cfg.model_name}`, entailment eşiği {cfg.entailment_threshold}, birleşik pencere "
         f"{cfg.concat_top_k}, sayı koruması {cfg.check_numbers}, varlık koruması {cfg.check_entities}, "
-        f"retriever {cfg.retriever}. Özet başına ortalama süre: {sec:.2f} s.",
+        f"retriever {cfg.retriever}, kaynak bölücü {cfg.source_splitter}, pencere üst sınırı "
+        f"{cfg.max_window_tokens}. Özet başına ortalama süre: {sec:.2f} s.",
         f"Eşleşmeyen cümle: {mismatch} (0 olmalı: pipeline'ın böldüğü cümleler etiketli cümlelerle birebir aynı).",
         "",
         f"## Halüsinasyon tespiti (benzersiz cümle n={len(uniq)}, uydurma={sum(r['label']=='uydurma' for r in uniq.values())})",
@@ -153,6 +154,9 @@ def main():
     ap.add_argument("--threshold", type=float)
     ap.add_argument("--concat", type=int)
     ap.add_argument("--no-entities", action="store_true")
+    ap.add_argument("--retriever", help="lexical | bm25 | semantic | hybrid")
+    ap.add_argument("--splitter", help="kaynak cümle bölücü: k1 | k4")
+    ap.add_argument("--max-window-tokens", type=int, help="pencere üst sınırı; 0 = kapalı")
     ap.add_argument("--report", default="reports/calibration_eval.md")
     ap.add_argument("--csv", default="reports/calibration_eval_sentences.csv")
     a = ap.parse_args()
@@ -166,6 +170,12 @@ def main():
         kw["concat_top_k"] = a.concat
     if a.no_entities:
         kw["check_entities"] = False
+    if a.retriever:
+        kw["retriever"] = a.retriever
+    if a.splitter:
+        kw["source_splitter"] = a.splitter
+    if a.max_window_tokens is not None:
+        kw["max_window_tokens"] = a.max_window_tokens or None
     cfg = replace(cfg, **kw)
     rows, mismatch, sec = run(GuardrailVerifier(cfg))
     Path(a.report).parent.mkdir(parents=True, exist_ok=True)

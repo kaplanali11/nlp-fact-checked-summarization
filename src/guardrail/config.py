@@ -35,7 +35,16 @@ class GuardrailConfig:
     top_k_windows: int = 6
     # Birleşik pencere: en alakalı N tek cümle, kaynak sırasıyla tek öncül (0 = kapalı)
     concat_top_k: int = 3
-    # Pencere seçimi (Hafta 9): "lexical" | "semantic" | "hybrid"
+    # Kaynak cümle bölücü (Hafta 9, K1 & K4): "k1" = src/utils/chunker.split_sentences_tr
+    # (unvan/adres/birim kısaltmalarını daha geniş tanır), "k4" = sentence_matcher.split_sentences.
+    # Özet cümleleri her zaman K4 bölücüyle bölünür.
+    source_splitter: str = "k1"
+    # Pencere üst sınırı (NLI tokenizer'ıyla, özel tokenlar dahil). Tek başına aşan cümle alt
+    # parçalara bölünür, aşan çok cümleli pencere kısaltılır. None = koruma kapalı.
+    # 348 etiketli K3 cümlesinde k1 + 256 ile k4 + koruma yok aynı F1/FER'i verdi
+    # (reports/retrieval_k1k4_comparison.md); taşmaya karşı güvenlik için açık.
+    max_window_tokens: Optional[int] = 256
+    # Pencere seçimi (Hafta 9): "lexical" | "bm25" | "semantic" | "hybrid"
     retriever: str = "lexical"
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 

@@ -6,8 +6,8 @@ kararı üretir. Neutral ve contradiction = şüpheli (halüsinasyon) → arayü
 | Dosya | İş |
 |---|---|
 | `berturk_nli.py` | `FactCheckNLI`: HF NLI modeli, `verify_claim()` + toplu `predict_proba()` |
-| `sentence_matcher.py` | Cümle bölme, çok ölçekli (1 ve 3 cümlelik) kaynak pencereleri + birleşik pencere, `split_and_match()` |
-| `retrieval.py` | **H9** Eşleştirme: `lexical` / `semantic` (sentence-transformers) / `hybrid` |
+| `sentence_matcher.py` | Cümle bölme, çok ölçekli (1 ve 3 cümlelik) kaynak pencereleri + birleşik pencere, 256 token üst sınırı, `split_and_match()` |
+| `retrieval.py` | **H9** Eşleştirme: `lexical` (varsayılan) / `bm25` / `semantic` (sentence-transformers) / `hybrid` |
 | `verifier.py` | Karar motoru: eşikler, sayı koruması, varlık (özel isim) koruması |
 | `pipeline.py` | `summarize_and_verify(k3_summarizer, text)` — K3 → K4 tek çağrı |
 | `eval_nli.py` | **H8** [kanıt, özet] çiftlerinde doğruluk, P/R/F1, kalibrasyon (ECE), eşik taraması, XNLI-tr |
@@ -27,6 +27,7 @@ pip install -r requirements.txt
 python -m pytest tests -q                                  # model indirmez
 python -m src.guardrail.eval_nli --xnli 600                # H8
 python -m src.guardrail.eval_retrieval                     # H9
+python -m src.guardrail.eval_calibration --retriever bm25 --splitter k4 --max-window-tokens 0   # H9 karşılaştırma
 python -m src.guardrail.error_analysis --retriever hybrid --k3   # H10
 python -m src.guardrail.eval_calibration                    # H11: P/R/F1 + FER (GPU önerilir)
 ```
@@ -37,6 +38,8 @@ python -m src.guardrail.eval_calibration                    # H11: P/R/F1 + FER 
 from src.guardrail import summarize_and_verify, GuardrailVerifier
 out = summarize_and_verify(summarizer, text, verifier=verifier)   # verifier'ı st.cache_resource ile bir kez yarat
 for r in out.report.results: r.ui_color, r.sentence, r.confidence, r.evidence, r.reason
+# vurgu için [başla, bitir) karakter aralıkları (bulunamazsa None):
+#   r.sentence_span -> out.report.summary içinde, r.evidence_span -> kaynak metin içinde
 out.report.faithfulness_score
 ```
 `streamlit run app/app.py` repo kökünü sys.path'e eklemez; `sys.path.insert(0, <repo kökü>)` gerekir.
@@ -117,6 +120,26 @@ etiketler `reports/etiketli_k3*.csv`. 359 benzersiz özet cümlesi kaynağa bak�
 - Varlık koruması ve birleşik pencere bu veriye bakılarak tasarlandı; CV yalnız eşiği kapsar → sonuç biraz iyimser.
 - İlk (eski) kalibrasyon raporu: `reports/calibration_report.md`.
 
+## Hafta 9: K1 & K4 entegrasyonu (anlamsal eşleştirme + chunking)
+K1'in `semantic_matcher.py` ve `chunker.py` modüllerinden alınanlar:
+- **K1 cümle bölücü** (`src/utils/chunker.py` → `split_sentences_tr`): kaynak metin artık bununla bölünüyor
+  (`GuardrailConfig.source_splitter="k1"`). Unvan, rütbe, adres kısaltmalarını daha geniş tanıyor
+  (ör. "Eski Tuğg. Ahmet Kaya" artık tek cümle). Özet cümleleri yine K4 bölücüyle bölünüyor.
+- **256 token pencere üst sınırı** (`max_window_tokens=256`, NLI modelinin kendi tokenizer'ıyla):
+  tek başına aşan cümle alt parçalara bölünür, aşan çok cümleli pencere kısaltılır. NLI'da sessiz kırpmayı önler.
+- **Türkçe BM25** (`retriever="bm25"`, b=0.75): seçilebilir seçenek; varsayılan değil.
+- **Karakter aralıkları** (`SentenceResult.sentence_span` / `evidence_span`): K5'in özet cümlesini ve kanıtı
+  vurgulaması için.
+
+Alınmayanlar: K1'in e5 tabanlı `HybridSemanticRetriever`'ı (tek hybrid K4'ün `HybridRetriever`'ı) ve
+256 tokenlik pasaj eşleştiricisi `SemanticPassageMatcher` (pencere yapısını ve 0.20 kalibrasyonunu bozar).
+
+Uçtan uca karşılaştırma (348 etiketli K3 cümlesi, Colab T4, `reports/retrieval_k1k4_comparison.md`):
+lexical 0.800 · e5 dense 0.800 · hybrid 0.787 · bm25 b=0.75 0.780 · semantic 0.774 · e5 hybrid 0.767 ·
+bm25 b=0.15 0.746 (F1). K1 bölücü + 256 token koruması açık/kapalı her retriever'da aynı sonucu verdi
+(359 cümlenin 44'ünde seçilen pencereler değişti, hiçbir karar değişmedi). Farklar 1-3 cümle; varsayılan lexical.
+K1 raporundaki dolaylı metrik (TokR@6) b=0.15'i öne çıkarıyordu; asıl görevde b=0.75 daha iyi.
+
 ## Bilinen sınırlar (raporda yaz)
 - Kalibrasyon etiketleri **Claude tarafından** hazırlandı (insan doğrulaması şart, bkz. Hafta 11 bölümü).
 - **Değerlendirme seti küçük ve kolay**: 59 cümleyi biz yazdık, tek cümlelik iddialar, kısa kaynaklar. F1=1.0 kanıt
@@ -126,3 +149,4 @@ etiketler `reports/etiketli_k3*.csv`. 359 benzersiz özet cümlesi kaynağa bak�
 - Cümle bazlı NLI birden çok kaynak cümlesini birleştiren çıkarımlarda zayıf olabilir (`multi_sentence` kategorisi 1 örnek).
 - Genel NLI doğruluğu (XNLI-tr) guardrail başarısını öngörmüyor: mDeBERTa XNLI'de ConvBERT'ten düşük, K3 çıktılarında açık ara iyi.
 - Anlamsal retrieval bu sette sözcüksel yöntemi geçmedi; kaynaklar kısa olduğu için fark ölçülemiyor.
+  Gerçek K3 verisindeki uçtan uca karşılaştırma için bkz. 'Hafta 9: K1 & K4 entegrasyonu'.
