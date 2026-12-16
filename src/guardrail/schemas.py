@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 
 class Verdict(str, Enum):
@@ -31,11 +31,6 @@ class SentenceResult:
     evidence: str
     # Model dışı bir kural devreye girdiyse açıklaması (ör. "numeric_mismatch: 900")
     reason: Optional[str] = None
-    # K5 vurgusu için karakter aralıkları [başla, bitir): cümlenin VerificationReport.summary
-    # içindeki yeri ve kanıtın kaynak metindeki yeri. Bulunamazsa (ör. birleşik pencere,
-    # bitişik değildir) None.
-    sentence_span: Optional[Tuple[int, int]] = None
-    evidence_span: Optional[Tuple[int, int]] = None
 
     @property
     def is_hallucination(self) -> bool:
@@ -58,8 +53,6 @@ class SentenceResult:
             "contradiction": round(self.contradiction, 4),
             "evidence": self.evidence,
             "reason": self.reason,
-            "sentence_span": list(self.sentence_span) if self.sentence_span else None,
-            "evidence_span": list(self.evidence_span) if self.evidence_span else None,
         }
 
 

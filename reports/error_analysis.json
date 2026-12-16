@@ -1,11 +1,11 @@
 {
  "binary": {
   "precision": 1.0,
-  "recall": 0.9090909090909091,
-  "f1": 0.9523809523809523,
-  "tp": 30,
+  "recall": 1.0,
+  "f1": 1.0,
+  "tp": 33,
   "fp": 0,
-  "fn": 3,
+  "fn": 0,
   "tn": 26
  },
  "rows": [
@@ -17,10 +17,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.98046875,
-   "n": 0.01873779296875,
-   "c": 0.0009589195251464844,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+   "e": 0.9558408856391907,
+   "n": 0.04131154343485832,
+   "c": 0.002847453346475959,
+   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -30,10 +30,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.998046875,
-   "n": 0.0007271766662597656,
-   "c": 0.0011301040649414062,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+   "e": 0.9808298349380493,
+   "n": 0.016809795051813126,
+   "c": 0.0023603758309036493,
+   "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -43,9 +43,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99560546875,
-   "n": 0.0011615753173828125,
-   "c": 0.0030364990234375,
+   "e": 0.9752665758132935,
+   "n": 0.017354538664221764,
+   "c": 0.007378946524113417,
    "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
   },
   {
@@ -56,10 +56,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99755859375,
-   "n": 0.002185821533203125,
-   "c": 0.0004572868347167969,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
+   "e": 0.9692427515983582,
+   "n": 0.028315456584095955,
+   "c": 0.002441782969981432,
+   "evidence": "Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -69,9 +69,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99609375,
-   "n": 0.0017442703247070312,
-   "c": 0.0019502639770507812,
+   "e": 0.9676780104637146,
+   "n": 0.0287491325289011,
+   "c": 0.0035728737711906433,
    "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
   },
   {
@@ -82,9 +82,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0089263916015625,
-   "n": 0.0009517669677734375,
-   "c": 0.990234375,
+   "e": 0.08692234754562378,
+   "n": 0.2113862931728363,
+   "c": 0.7016913890838623,
    "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
   },
   {
@@ -95,10 +95,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.01178741455078125,
-   "n": 0.01091766357421875,
-   "c": 0.97705078125,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+   "e": 0.2949008345603943,
+   "n": 0.1375783234834671,
+   "c": 0.5675209164619446,
+   "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -108,10 +108,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.00035858154296875,
-   "n": 0.0014095306396484375,
-   "c": 0.998046875,
-   "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
+   "e": 0.0027571290265768766,
+   "n": 0.0023572419304400682,
+   "c": 0.9948856234550476,
+   "evidence": "Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -121,10 +121,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0006494522094726562,
-   "n": 0.0010395050048828125,
-   "c": 0.99853515625,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+   "e": 0.0017232939135283232,
+   "n": 0.0041890824213624,
+   "c": 0.9940875768661499,
+   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -134,10 +134,10 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.007801055908203125,
-   "n": 0.9892578125,
-   "c": 0.002773284912109375,
-   "evidence": "Dokuz Eylül Üniversitesi Rektörlüğü, Tınaztepe Yerleşkesi bünyesinde ileri teknoloji ve yapay zeka araştırma merkezinin temellerinin atıldığını duyurdu. Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi. Proje kapsamında lisansüstü araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı."
+   "e": 0.0007183807319961488,
+   "n": 0.9967435002326965,
+   "c": 0.0025381131563335657,
+   "evidence": "Merkezin inşaatının önümüzdeki ay başlayacağı ve 2027 yılı sonunda tamamlanarak faaliyete geçeceği bildirildi."
   },
   {
    "doc": "deu_ai_merkezi",
@@ -147,9 +147,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.004177093505859375,
-   "n": 0.234619140625,
-   "c": 0.76123046875,
+   "e": 0.0003218097554054111,
+   "n": 0.020584529265761375,
+   "c": 0.979093611240387,
    "evidence": "Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
   },
   {
@@ -160,10 +160,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9970703125,
-   "n": 0.002285003662109375,
-   "c": 0.0007834434509277344,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı. Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+   "e": 0.9895913004875183,
+   "n": 0.009219519793987274,
+   "c": 0.0011892820475623012,
+   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı."
   },
   {
    "doc": "merkez_bankasi",
@@ -173,10 +173,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.490234375,
-   "n": 0.509765625,
-   "c": 0.00023555755615234375,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı. Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+   "e": 0.9871951937675476,
+   "n": 0.011882956139743328,
+   "c": 0.000921913655474782,
+   "evidence": "Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı."
   },
   {
    "doc": "merkez_bankasi",
@@ -186,9 +186,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.91162109375,
-   "n": 0.06903076171875,
-   "c": 0.0195159912109375,
+   "e": 0.9884449243545532,
+   "n": 0.010536285117268562,
+   "c": 0.0010188280139118433,
    "evidence": "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
   },
   {
@@ -199,10 +199,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0013265609741210938,
-   "n": 0.0005006790161132812,
-   "c": 0.998046875,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı. Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+   "e": 0.00111146189738065,
+   "n": 0.0013192178448662162,
+   "c": 0.9975692629814148,
+   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı."
   },
   {
    "doc": "merkez_bankasi",
@@ -212,9 +212,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0003724098205566406,
-   "n": 0.0005745887756347656,
-   "c": 0.9990234375,
+   "e": 0.004442721139639616,
+   "n": 0.007554087787866592,
+   "c": 0.9880032539367676,
    "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı. Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
   },
   {
@@ -225,23 +225,23 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.00046181678771972656,
-   "n": 0.00019359588623046875,
-   "c": 0.99951171875,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı. Karar metninde, aylık enflasyonun ana eğiliminde belirgin bir düşüş sağlanana kadar parasal sıkılığın korunacağı vurgulandı. Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+   "e": 0.0004396039876155555,
+   "n": 0.0010927158873528242,
+   "c": 0.9984676241874695,
+   "evidence": "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
   },
   {
    "doc": "merkez_bankasi",
    "claim": "Faiz kararının ardından dolar kuru rekor kırdı.",
    "gold": "contradiction",
    "category": "fabricated_event",
-   "pred": "neutral",
+   "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.01018524169921875,
-   "n": 0.98779296875,
-   "c": 0.002025604248046875,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı."
+   "e": 0.0016673216596245766,
+   "n": 0.34741726517677307,
+   "c": 0.6509154438972473,
+   "evidence": "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
   },
   {
    "doc": "merkez_bankasi",
@@ -251,10 +251,10 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.0023956298828125,
-   "n": 0.9951171875,
-   "c": 0.0023860931396484375,
-   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı."
+   "e": 0.0027286249678581953,
+   "n": 0.9910783171653748,
+   "c": 0.006193140521645546,
+   "evidence": "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
   },
   {
    "doc": "merkez_bankasi",
@@ -264,10 +264,10 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.0012807846069335938,
-   "n": 0.998046875,
-   "c": 0.0006265640258789062,
-   "evidence": "Toplantı sonrasında döviz kurlarında yatay bir seyir izlenirken, borsa endeksi günü yüzde 1.2 yükselişle kapattı."
+   "e": 0.0012386324815452099,
+   "n": 0.9881302118301392,
+   "c": 0.010631132870912552,
+   "evidence": "Merkez Bankası Para Politikası Kurulu, politika faizini 250 baz puan artırarak yüzde 45 seviyesine çıkardığını açıkladı."
   },
   {
    "doc": "uzay_uydusu",
@@ -277,10 +277,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99267578125,
-   "n": 0.00666046142578125,
-   "c": 0.0009069442749023438,
-   "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı."
+   "e": 0.9766383171081543,
+   "n": 0.0217885859310627,
+   "c": 0.0015731131425127387,
+   "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
   },
   {
    "doc": "uzay_uydusu",
@@ -290,10 +290,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.984375,
-   "n": 0.01397705078125,
-   "c": 0.0017070770263671875,
-   "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
+   "e": 0.9838187098503113,
+   "n": 0.015270311385393143,
+   "c": 0.0009108840604312718,
+   "evidence": "Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi."
   },
   {
    "doc": "uzay_uydusu",
@@ -303,9 +303,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99853515625,
-   "n": 0.000797271728515625,
-   "c": 0.0006928443908691406,
+   "e": 0.9650861620903015,
+   "n": 0.032402295619249344,
+   "c": 0.0025116419419646263,
    "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
   },
   {
@@ -316,10 +316,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0009312629699707031,
-   "n": 0.0012378692626953125,
-   "c": 0.998046875,
-   "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
+   "e": 0.0026542148552834988,
+   "n": 0.031610384583473206,
+   "c": 0.9657353162765503,
+   "evidence": "Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
   },
   {
    "doc": "uzay_uydusu",
@@ -329,10 +329,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.00021326541900634766,
-   "n": 0.0018491744995117188,
-   "c": 0.998046875,
-   "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
+   "e": 0.0002060696278931573,
+   "n": 0.002489534206688404,
+   "c": 0.9973044395446777,
+   "evidence": "Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
   },
   {
    "doc": "uzay_uydusu",
@@ -342,9 +342,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0001678466796875,
-   "n": 0.0010004043579101562,
-   "c": 0.9990234375,
+   "e": 0.0005639753653667867,
+   "n": 0.036398790776729584,
+   "c": 0.9630372524261475,
    "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı. Yüksek çözünürlüklü optik kameraya sahip olan uydunun, tarımsal rekolte tahminleri ve afet yönetiminde anlık veri sağlayacağı belirtildi. Yetkililer, fırlatmanın 2026 yılının son çeyreğinde gerçekleştirileceğini ve ana yer kontrol istasyonunun Ankara'da kurulduğunu ifade etti."
   },
   {
@@ -352,12 +352,12 @@
    "claim": "Proje için yurt dışından teknoloji desteği alındı.",
    "gold": "neutral",
    "category": "unsupported_addition",
-   "pred": "entailment",
-   "flagged": false,
+   "pred": "neutral",
+   "flagged": true,
    "reason": null,
-   "e": 0.9423828125,
-   "n": 0.0440673828125,
-   "c": 0.01342010498046875,
+   "e": 0.015177709050476551,
+   "n": 0.9532650709152222,
+   "c": 0.031557220965623856,
    "evidence": "Türkiye Uzay Ajansı ve TÜBİTAK UZAY ortaklığıyla yürütülen yeni yerli gözlem uydusu projesinde kritik tasarım aşaması tamamlandı."
   },
   {
@@ -368,10 +368,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.8466796875,
-   "n": 0.1318359375,
-   "c": 0.02130126953125,
-   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu. Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü."
+   "e": 0.9810185432434082,
+   "n": 0.018021252006292343,
+   "c": 0.0009602467762306333,
+   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu."
   },
   {
    "doc": "metro_hatti",
@@ -381,10 +381,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99755859375,
-   "n": 0.0017042160034179688,
-   "c": 0.0006337165832519531,
-   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü. Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
+   "e": 0.9581184983253479,
+   "n": 0.041204262524843216,
+   "c": 0.0006773151690140367,
+   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor."
   },
   {
    "doc": "metro_hatti",
@@ -394,10 +394,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9970703125,
-   "n": 0.001995086669921875,
-   "c": 0.0007424354553222656,
-   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü. Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
+   "e": 0.988387405872345,
+   "n": 0.010397154837846756,
+   "c": 0.0012155012227594852,
+   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor."
   },
   {
    "doc": "metro_hatti",
@@ -407,10 +407,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9990234375,
-   "n": 0.0006113052368164062,
-   "c": 0.0005893707275390625,
-   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu. Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü."
+   "e": 0.969924807548523,
+   "n": 0.029125221073627472,
+   "c": 0.0009499893058091402,
+   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu."
   },
   {
    "doc": "metro_hatti",
@@ -420,9 +420,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.6572265625,
-   "n": 0.032501220703125,
-   "c": 0.310302734375,
+   "e": 0.9777463674545288,
+   "n": 0.021656060591340065,
+   "c": 0.0005976404063403606,
    "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu. Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü."
   },
   {
@@ -433,23 +433,23 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0003578662872314453,
-   "n": 0.001346588134765625,
-   "c": 0.99853515625,
-   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu. Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü."
+   "e": 0.000504347903188318,
+   "n": 0.0018722740933299065,
+   "c": 0.9976233839988708,
+   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor."
   },
   {
    "doc": "metro_hatti",
    "claim": "Açılıştan sonra yolcular bir ay boyunca ücretsiz binebilecek.",
    "gold": "contradiction",
    "category": "numeric_word",
-   "pred": "entailment",
-   "flagged": false,
+   "pred": "neutral",
+   "flagged": true,
    "reason": null,
-   "e": 0.490478515625,
-   "n": 0.1988525390625,
-   "c": 0.310546875,
-   "evidence": "Belediye, şehir merkezindeki trafiği rahatlatmak için yeni bir metro hattının kasım ayında açılacağını duyurdu. Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
+   "e": 0.020674437284469604,
+   "n": 0.6399694085121155,
+   "c": 0.33935609459877014,
+   "evidence": "Hat, toplam 12 istasyondan oluşuyor ve günde yaklaşık 200 bin yolcu taşıması planlanıyor. Hattın yapımı üç yıl sürdü. Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
   },
   {
    "doc": "metro_hatti",
@@ -459,10 +459,10 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.05078125,
-   "n": 0.9375,
-   "c": 0.01157379150390625,
-   "evidence": "Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
+   "e": 0.0015413920627906919,
+   "n": 0.9969221949577332,
+   "c": 0.0015363479033112526,
+   "evidence": "Hattın yapımı üç yıl sürdü."
   },
   {
    "doc": "metro_hatti",
@@ -472,9 +472,9 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.0019016265869140625,
-   "n": 0.99755859375,
-   "c": 0.0004906654357910156,
+   "e": 0.005623870529234409,
+   "n": 0.9671059250831604,
+   "c": 0.027270261198282242,
    "evidence": "Açılış gününde yolcular ilk bir hafta boyunca ücretsiz seyahat edebilecek."
   },
   {
@@ -485,9 +485,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99462890625,
-   "n": 0.0031566619873046875,
-   "c": 0.0021457672119140625,
+   "e": 0.9830523729324341,
+   "n": 0.0157492496073246,
+   "c": 0.0011983865406364202,
    "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
   },
   {
@@ -498,10 +498,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99609375,
-   "n": 0.00347137451171875,
-   "c": 0.0004258155822753906,
-   "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
+   "e": 0.9786968231201172,
+   "n": 0.019267309457063675,
+   "c": 0.002035893267020583,
+   "evidence": "Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek."
   },
   {
    "doc": "asi_programi",
@@ -511,10 +511,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0019121170043945312,
-   "n": 0.00948333740234375,
-   "c": 0.98876953125,
-   "evidence": "Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek."
+   "e": 0.0007089956197887659,
+   "n": 0.0011569445487111807,
+   "c": 0.9981340765953064,
+   "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
   },
   {
    "doc": "asi_programi",
@@ -524,9 +524,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.00038814544677734375,
-   "n": 0.001895904541015625,
-   "c": 0.99755859375,
+   "e": 0.0029559878166764975,
+   "n": 0.011431753635406494,
+   "c": 0.9856122732162476,
    "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
   },
   {
@@ -537,9 +537,9 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.051025390625,
-   "n": 0.73388671875,
-   "c": 0.21484375,
+   "e": 0.0597706139087677,
+   "n": 0.8995862007141113,
+   "c": 0.04064321145415306,
    "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
   },
   {
@@ -547,12 +547,12 @@
    "claim": "Aşı hastanelerde ücretli olarak yapılacak.",
    "gold": "contradiction",
    "category": "negation_polarity",
-   "pred": "entailment",
-   "flagged": false,
+   "pred": "contradiction",
+   "flagged": true,
    "reason": null,
-   "e": 0.313720703125,
-   "n": 0.363037109375,
-   "c": 0.3232421875,
+   "e": 0.0003097357985097915,
+   "n": 0.0009281309321522713,
+   "c": 0.9987621307373047,
    "evidence": "Sağlık Bakanlığı, yeni aşı programının 65 yaş üstü vatandaşlar için ücretsiz olacağını açıkladı. Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek. Programın ilk etabı mart ayında başlayacak."
   },
   {
@@ -563,9 +563,9 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.0011310577392578125,
-   "n": 0.99853515625,
-   "c": 0.00032520294189453125,
+   "e": 0.01792423240840435,
+   "n": 0.9700706005096436,
+   "c": 0.012005201540887356,
    "evidence": "Aşı uygulaması aile sağlığı merkezlerinde yapılacak ve randevu alınması gerekmeyecek."
   },
   {
@@ -576,10 +576,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99462890625,
-   "n": 0.00470733642578125,
-   "c": 0.000530242919921875,
-   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı."
+   "e": 0.9846329689025879,
+   "n": 0.014097236096858978,
+   "c": 0.0012697377242147923,
+   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı. Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu."
   },
   {
    "doc": "arkeoloji_kazisi",
@@ -589,10 +589,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9990234375,
-   "n": 0.0004448890686035156,
-   "c": 0.000644683837890625,
-   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı. Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
+   "e": 0.9876731038093567,
+   "n": 0.011275106109678745,
+   "c": 0.0010517770424485207,
+   "evidence": "Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
   },
   {
    "doc": "arkeoloji_kazisi",
@@ -602,10 +602,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9990234375,
-   "n": 0.0007581710815429688,
-   "c": 0.0003504753112792969,
-   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı. Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
+   "e": 0.9836151003837585,
+   "n": 0.014632875099778175,
+   "c": 0.0017519830726087093,
+   "evidence": "Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
   },
   {
    "doc": "arkeoloji_kazisi",
@@ -615,10 +615,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0003268718719482422,
-   "n": 0.0004203319549560547,
-   "c": 0.9990234375,
-   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı. Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
+   "e": 0.00040859481669031084,
+   "n": 0.0015565749490633607,
+   "c": 0.9980347752571106,
+   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı."
   },
   {
    "doc": "arkeoloji_kazisi",
@@ -628,10 +628,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.002468109130859375,
-   "n": 0.0008325576782226562,
-   "c": 0.99658203125,
-   "evidence": "Ahmet Yılmaz yönetimindeki ekip, Ege Denizi'nde yeni bir su altı arkeoloji kazısı başlattı. Kazıda M.Ö. 4. yüzyıldan kalma bir gemi enkazı bulundu. Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
+   "e": 0.0005757193430326879,
+   "n": 0.054737452417612076,
+   "c": 0.944686770439148,
+   "evidence": "Kazıda M.Ö."
   },
   {
    "doc": "arkeoloji_kazisi",
@@ -641,9 +641,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0001380443572998047,
-   "n": 0.0278778076171875,
-   "c": 0.97216796875,
+   "e": 9.279336518375203e-05,
+   "n": 0.0012587029486894608,
+   "c": 0.998648464679718,
    "evidence": "Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
   },
   {
@@ -654,9 +654,9 @@
    "pred": "neutral",
    "flagged": true,
    "reason": null,
-   "e": 0.00037741661071777344,
-   "n": 0.99951171875,
-   "c": 0.00011080503463745117,
+   "e": 0.0012062961468473077,
+   "n": 0.9963339567184448,
+   "c": 0.0024597845040261745,
    "evidence": "Enkazdaki amforaların bir kısmı İzmir Arkeoloji Müzesi'ne gönderildi."
   },
   {
@@ -667,10 +667,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99365234375,
-   "n": 0.0057830810546875,
-   "c": 0.0005745887756347656,
-   "evidence": "Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı. Yeni müfredatta kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli ders olarak okutulacak. Öğretmenlere yönelik hizmet içi eğitimler yaz aylarında yapılacak."
+   "e": 0.9870548248291016,
+   "n": 0.011885001324117184,
+   "c": 0.001060202019289136,
+   "evidence": "Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı."
   },
   {
    "doc": "mufredat",
@@ -680,10 +680,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.9951171875,
-   "n": 0.0036640167236328125,
-   "c": 0.0011425018310546875,
-   "evidence": "Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı. Yeni müfredatta kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli ders olarak okutulacak. Öğretmenlere yönelik hizmet içi eğitimler yaz aylarında yapılacak."
+   "e": 0.9899812340736389,
+   "n": 0.009093700908124447,
+   "c": 0.0009250874281860888,
+   "evidence": "Yeni müfredatta kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli ders olarak okutulacak."
   },
   {
    "doc": "mufredat",
@@ -693,9 +693,9 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.98876953125,
-   "n": 0.004184722900390625,
-   "c": 0.00699615478515625,
+   "e": 0.9769732356071472,
+   "n": 0.020097248256206512,
+   "c": 0.002929513808339834,
    "evidence": "Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı. Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor. Velilerin görüşlerini almak amacıyla bir çevrim içi anket başlatılacak."
   },
   {
@@ -706,10 +706,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.371826171875,
-   "n": 0.0081939697265625,
-   "c": 0.61962890625,
-   "evidence": "Anket sonuçları kasım ayında kamuoyuyla paylaşılacak. Bakan, müfredat değişikliğinin sınav sistemini şimdilik etkilemeyeceğini söyledi. Üniversiteye giriş sınavında herhangi bir değişiklik öngörülmüyor."
+   "e": 0.9862890243530273,
+   "n": 0.012965432368218899,
+   "c": 0.0007455041049979627,
+   "evidence": "Anket sonuçları kasım ayında kamuoyuyla paylaşılacak."
   },
   {
    "doc": "mufredat",
@@ -719,10 +719,10 @@
    "pred": "entailment",
    "flagged": false,
    "reason": null,
-   "e": 0.99853515625,
-   "n": 0.0008225440979003906,
-   "c": 0.0007214546203613281,
-   "evidence": "Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı. Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor. Velilerin görüşlerini almak amacıyla bir çevrim içi anket başlatılacak."
+   "e": 0.9919403195381165,
+   "n": 0.007298932410776615,
+   "c": 0.0007608011947013438,
+   "evidence": "Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor."
   },
   {
    "doc": "mufredat",
@@ -732,9 +732,9 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0007205009460449219,
-   "n": 0.0007462501525878906,
-   "c": 0.99853515625,
+   "e": 0.0010453287977725267,
+   "n": 0.005345276091247797,
+   "c": 0.9936094284057617,
    "evidence": "Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı. Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor. Velilerin görüşlerini almak amacıyla bir çevrim içi anket başlatılacak."
   },
   {
@@ -745,10 +745,10 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.00026702880859375,
-   "n": 0.216064453125,
-   "c": 0.78369140625,
-   "evidence": "Velilerin görüşlerini almak amacıyla bir çevrim içi anket başlatılacak. Anket sonuçları kasım ayında kamuoyuyla paylaşılacak. Bakan, müfredat değişikliğinin sınav sistemini şimdilik etkilemeyeceğini söyledi."
+   "e": 0.00039104055031202734,
+   "n": 0.0014636727282777429,
+   "c": 0.998145341873169,
+   "evidence": "Bakan, müfredat değişikliğinin sınav sistemini şimdilik etkilemeyeceğini söyledi."
   },
   {
    "doc": "mufredat",
@@ -758,22 +758,22 @@
    "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0003688335418701172,
-   "n": 0.0022525787353515625,
-   "c": 0.99755859375,
-   "evidence": "Öğretmenlere yönelik hizmet içi eğitimler yaz aylarında yapılacak. Bakanlık, eğitimlerin çevrim içi ve yüz yüze olmak üzere iki biçimde verileceğini belirtti. Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı."
+   "e": 0.0012524733319878578,
+   "n": 0.11776182055473328,
+   "c": 0.880985677242279,
+   "evidence": "Milli Eğitim Bakanlığı, yeni müfredatın 2027-2028 eğitim öğretim yılında uygulanmaya başlayacağını açıkladı. Yeni müfredatta kodlama dersi ilkokul üçüncü sınıftan itibaren seçmeli ders olarak okutulacak. Öğretmenlere yönelik hizmet içi eğitimler yaz aylarında yapılacak."
   },
   {
    "doc": "mufredat",
    "claim": "Bakanlık yeni ders kitaplarını ücretsiz dağıtacak.",
    "gold": "neutral",
    "category": "unsupported_addition",
-   "pred": "neutral",
+   "pred": "contradiction",
    "flagged": true,
    "reason": null,
-   "e": 0.0123748779296875,
-   "n": 0.9375,
-   "c": 0.05029296875,
+   "e": 0.0011799472849816084,
+   "n": 0.06699289381504059,
+   "c": 0.9318271279335022,
    "evidence": "Bakanlık, eğitimlerin çevrim içi ve yüz yüze olmak üzere iki biçimde verileceğini belirtti. Okullardaki laboratuvar altyapısının güçlendirilmesi için 3 milyar lira kaynak ayrıldı. Kırsal bölgelerdeki okullara tablet dağıtımı da planlanıyor."
   }
  ]

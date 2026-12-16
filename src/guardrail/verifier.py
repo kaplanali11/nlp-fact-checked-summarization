@@ -42,17 +42,8 @@ class GuardrailVerifier:
         self.backend = backend
         from .retrieval import make_retriever
 
-        kind = (self.config.retriever or "lexical").lower()
-        kw = {"model_name": self.config.embedding_model} if kind in ("semantic", "hybrid") else {}
-        self.retriever = retriever or make_retriever(kind, **kw)
-        # Pencere üst sınırı için K1 SentenceChunker (NLI modelinin KENDİ tokenizer'ıyla sayar).
-        # Tokenizer'ı olmayan arka uçlarda (test sahteleri) koruma atlanır.
-        self.chunker = None
-        tok = getattr(self.backend, "tokenizer", None)
-        if self.config.max_window_tokens and tok is not None:
-            from ..utils.chunker import SentenceChunker
-
-            self.chunker = SentenceChunker(tok, max_tokens=self.config.max_window_tokens, overlap_sentences=0)
+        kw = {} if self.config.retriever == "lexical" else {"model_name": self.config.embedding_model}
+        self.retriever = retriever or make_retriever(self.config.retriever, **kw)
 
     # ------------------------------------------------------------------ API
     def verify(self, source: str, summary: str) -> VerificationReport:
@@ -62,8 +53,6 @@ class GuardrailVerifier:
         matches = split_and_match(
             source, summary, cfg.window_sizes, cfg.window_stride, cfg.top_k_windows,
             retriever=self.retriever, concat_top_k=cfg.concat_top_k,
-            source_splitter=cfg.source_splitter, chunker=self.chunker,
-            max_window_tokens=cfg.max_window_tokens,
         )
         if not matches:
             return VerificationReport(summary=summary, results=[])
@@ -81,16 +70,10 @@ class GuardrailVerifier:
         probs = self.backend.predict_proba(pairs)
 
         results = []
-        cursor = 0
         for m, (a, b) in zip(matches, spans):
-            r = self._decide(m["index"], m["hypothesis"], pairs[a:b], probs[a:b], source_numbers, source)
-            pos = summary.find(r.sentence, cursor)
-            if pos >= 0:
-                r.sentence_span, cursor = (pos, pos + len(r.sentence)), pos + len(r.sentence)
-            ev = source.find(r.evidence) if r.evidence else -1
-            if ev >= 0:
-                r.evidence_span = (ev, ev + len(r.evidence))
-            results.append(r)
+            results.append(
+                self._decide(m["index"], m["hypothesis"], pairs[a:b], probs[a:b], source_numbers, source)
+            )
         return VerificationReport(summary=summary, results=results)
 
     def verify_batch(self, items: Sequence[Tuple[str, str]]) -> List[VerificationReport]:
