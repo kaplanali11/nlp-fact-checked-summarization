@@ -6,7 +6,7 @@ Kullanim:
     python -m src.from_scratch.data_pipeline.label_with_ai --provider mock --limit 20      # API'siz deneme (lead-2)
 
 LLM baglantisi tek noktadan: call_llm(prompt). Saglayici/anahtar ortam degiskenlerinden (veya .env) okunur:
-    LLM_PROVIDER = gemini | openai | ollama | mock     LLM_MODEL = (istege bagli)
+    LLM_PROVIDER = gemini | openai | ollama | mock     LLM_MODEL = (istege bagli, ornek: gemini-2.5-flash)
     GEMINI_API_KEY / OPENAI_API_KEY / OLLAMA_HOST(varsayilan http://localhost:11434)
 Cikti: data/custom/my_labeled_news.jsonl (satir satir append + flush; kesilirse kaldigi yerden devam eder)
 Her kayit: source, url, title, text, sentences, labels(0/1), summary
@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Set
 
 from ..tokenizer_bpe import split_sentences
 
-DEFAULT_MODELS = {"gemini": "gemini-2.0-flash", "openai": "gpt-4o-mini", "ollama": "llama3.1"}
+DEFAULT_MODELS = {"gemini": "gemini-2.5-flash", "openai": "gpt-4o-mini", "ollama": "llama3.1"}
 
 
 # ----------------------------------------------------------------------------- LLM baglantisi
@@ -57,7 +57,21 @@ def _mock_llm(prompt: str) -> str:
                       ensure_ascii=False)
 
 
-def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 3) -> str:
+def _require_key(name: str) -> str:
+    key = os.environ.get(name, "").strip()
+    if not key:
+        raise SystemExit(
+            f"{name} bos! Proje kokundeki .env dosyasini ac ve '{name}=...' satirini doldur\n"
+            "(Gemini icin ucretsiz anahtar: https://aistudio.google.com/apikey). API'siz deneme icin: --provider mock")
+    return key
+
+
+# Saglayici basina istekler arasi varsayilan bekleme (ucretsiz kotalara takilmamak icin)
+DEFAULT_SLEEP = {"gemini": 6.5, "openai": 0.5, "ollama": 0.0, "mock": 0.0}
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 5) -> str:
     """TEK DEGISIM NOKTASI: kendi LLM'ini baglamak icin sadece bu fonksiyonu degistir. Ham metin (JSON) doner."""
     provider = (provider or os.environ.get("LLM_PROVIDER", "gemini")).lower()
     if provider == "mock":
@@ -67,7 +81,7 @@ def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 3) -> s
     for attempt in range(retries):
         try:
             if provider == "gemini":
-                key = os.environ["GEMINI_API_KEY"]
+                key = _require_key("GEMINI_API_KEY")
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
                 out = _post_json(url, {"contents": [{"parts": [{"text": prompt}]}],
                                        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}})
@@ -76,7 +90,7 @@ def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 3) -> s
                 out = _post_json("https://api.openai.com/v1/chat/completions",
                                  {"model": model, "temperature": 0.2, "response_format": {"type": "json_object"},
                                   "messages": [{"role": "user", "content": prompt}]},
-                                 {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"})
+                                 {"Authorization": f"Bearer {_require_key('OPENAI_API_KEY')}"})
                 return out["choices"][0]["message"]["content"]
             if provider == "ollama":
                 host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
@@ -84,9 +98,17 @@ def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 3) -> s
                                                           "format": "json", "options": {"temperature": 0.2}}, timeout=600)
                 return out["response"]
             raise ValueError(f"Bilinmeyen saglayici: {provider}")
-        except KeyError as e:
-            raise SystemExit(f"Ortam degiskeni eksik: {e}. .env dosyasina ekle (bkz. src/from_scratch/.env.example)")
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except urllib.error.HTTPError as e:           # URLError'dan ONCE yakalanmali
+            detail = e.read().decode("utf-8", "ignore")[:400]
+            if e.code in RETRY_CODES:
+                last = RuntimeError(f"HTTP {e.code}: {detail}")
+                wait = min(60, 15 * (attempt + 1)) if e.code == 429 else 2 ** attempt * 2
+                print(f"  [BEKLE] HTTP {e.code}, {wait} sn sonra tekrar ({attempt + 1}/{retries})")
+                time.sleep(wait)
+                continue
+            raise RuntimeError(f"HTTP {e.code} (kalici hata, tekrar denenmedi): {detail}\n"
+                               f"Ipucu: 400/404 -> LLM_MODEL adi gecersiz olabilir; 401/403 -> API anahtari hatali/yetkisiz.") from e
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError) as e:
             last = e
             time.sleep(2 ** attempt * 2)
     raise RuntimeError(f"LLM cagrisi {retries} denemede basarisiz: {last}")
@@ -164,12 +186,15 @@ def main(argv=None) -> Dict[str, int]:
     ap.add_argument("--limit", type=int, default=0, help="en fazla N YENI haber etiketle (0 = hepsi)")
     ap.add_argument("--max-sentences", type=int, default=40)
     ap.add_argument("--min-sentences", type=int, default=4)
-    ap.add_argument("--sleep", type=float, default=0.5)
+    ap.add_argument("--sleep", type=float, default=None, help="istekler arasi bekleme (sn); varsayilan saglayiciya gore")
     ap.add_argument("--keep-unfaithful-numbers", action="store_true", help="kaynakta olmayan sayi iceren ozetleri de yaz")
     ap.add_argument("--gold-size", type=int, default=0, help="N kaydi data/custom/gold_test.jsonl'e ayir")
     ap.add_argument("--gold-path", default="data/custom/gold_test.jsonl")
     args = ap.parse_args(argv)
 
+    prov = (args.provider or os.environ.get("LLM_PROVIDER", "gemini")).lower()
+    sleep_s = args.sleep if args.sleep is not None else DEFAULT_SLEEP.get(prov, 1.0)
+    print(f"Saglayici={prov} model={os.environ.get('LLM_MODEL') or DEFAULT_MODELS.get(prov, '-')} bekleme={sleep_s}s")
     done: Set[str] = set()
     if os.path.exists(args.output):
         done = {json.loads(l)["url"] for l in open(args.output, encoding="utf-8") if l.strip()}
@@ -204,7 +229,7 @@ def main(argv=None) -> Dict[str, int]:
             os.fsync(fout.fileno())
             stats["labeled"] += 1
             print(f"[{stats['labeled']}] etiketlendi: {row.get('title', '')[:70]}")
-            time.sleep(args.sleep if (args.provider or os.environ.get("LLM_PROVIDER")) != "mock" else 0)
+            time.sleep(sleep_s)
 
     made = make_gold_split(args.output, args.gold_path, args.gold_size)
     print(f"Bitti: {stats} gold={made} -> {args.output}")

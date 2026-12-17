@@ -77,7 +77,7 @@ class MLP:
         return (X - self.mean) / self.std
 
     def fit(self, X: np.ndarray, y: np.ndarray, X_val: Optional[np.ndarray] = None, y_val: Optional[np.ndarray] = None,
-            epochs: int = 60, batch_size: int = 64, pos_weight: Union[str, float] = "auto",
+            epochs: int = 60, batch_size: int = 64, pos_weight: Union[str, float] = "auto", patience: int = 0,
             verbose: bool = True, log_every: int = 1) -> List[Dict[str, float]]:
         y = y.astype(np.float64)
         self.mean = X.mean(axis=0)
@@ -93,7 +93,7 @@ class MLP:
 
         vel = [np.zeros_like(p) for p in (self.W1, self.b1, self.W2, self.b2)]
         history: List[Dict[str, float]] = []
-        best_val, best_params = np.inf, None
+        best_val, best_params, since_best = np.inf, None, 0
 
         for epoch in range(1, epochs + 1):
             order = self.rng.permutation(len(y))
@@ -108,10 +108,12 @@ class MLP:
             if Xv is not None:
                 rec["val_loss"] = self._loss(Xv, yv, pos_weight)
                 rec.update({f"val_{k}": v for k, v in binary_prf(yv, self._forward(Xv)[2][:, 0]).items()})
-                if rec["val_loss"] < best_val:
-                    best_val = rec["val_loss"]
+                if rec["val_loss"] < best_val - 1e-6:
+                    best_val, since_best = rec["val_loss"], 0
                     best_params = [p.copy() for p in (self.W1, self.b1, self.W2, self.b2)]
                     rec["best"] = True
+                else:
+                    since_best += 1
             history.append(rec)
             if verbose and (epoch % log_every == 0 or epoch == 1 or epoch == epochs):
                 msg = f"epoch {epoch:3d} | train_loss {rec['train_loss']:.4f}"
@@ -119,6 +121,10 @@ class MLP:
                     msg += (f" | val_loss {rec['val_loss']:.4f} | P {rec['val_precision']:.3f} "
                             f"R {rec['val_recall']:.3f} F1 {rec['val_f1']:.3f}" + (" *" if rec.get("best") else ""))
                 print(msg)
+            if patience and since_best >= patience:
+                if verbose:
+                    print(f"Erken durdurma: {patience} epoch'tur val_loss iyilesmedi (epoch {epoch}).")
+                break
 
         if best_params is not None:   # en iyi val_loss agirliklarini geri yukle
             self.W1, self.b1, self.W2, self.b2 = best_params

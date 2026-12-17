@@ -104,11 +104,18 @@ def main() -> None:
                                      "Bakanlık 10 milyon lira ayırdı") == "number_not_in_source", "uydurma sayi reddediliyor")
         check(label_with_ai.parse_llm_json('```json\n{"summary": "x y z w", "selected_ids": [0]}\n```') is not None,
               "kod blogu iceren LLM cikti ayristirilabiliyor")
+        os.environ["GEMINI_API_KEY"] = ""
+        try:
+            label_with_ai.call_llm("x", provider="gemini")
+            check(False, "bos API anahtari hata vermeli")
+        except SystemExit as e:
+            check("GEMINI_API_KEY bos" in str(e), "bos API anahtari acik mesajla yakalaniyor (403 yerine)")
 
         print("6) Egitim + kaydet/yukle + inference")
         art = os.path.join(tmp, "art")
         m = train_main(["--data", labeled, "--gold", gold, "--out-dir", art, "--epochs", "40", "--vocab-size", "400",
-                        "--hidden", "12"])
+                        "--hidden", "12", "--cv", "3"])
+        check("cv" in m and m["cv"]["folds"] == 3, "capraz dogrulama calisti")
         hist = m["history"]
         check(hist[-1]["train_loss"] < hist[0]["train_loss"], "egitim kaybi dusuyor")
         check(m["test"]["classification"]["f1"] > 0.5, f"test cumle F1 = {m['test']['classification']['f1']:.3f}")

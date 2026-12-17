@@ -11,12 +11,14 @@ Yaklaşım: **çıkarımsal (extractive)** — her cümle için önem skoru tahm
 pip install numpy feedparser trafilatura           # feedparser/trafilatura yalnızca veri toplamada
 python -m src.from_scratch.smoke_test              # 0) API'siz/internetsiz doğrulama
 python -m src.from_scratch.data_pipeline.collect_news --max-per-feed 40       # 1) data/custom/raw_news.csv
-copy src\from_scratch\.env.example .env            #    sonra GEMINI_API_KEY vb. doldur
-python -m src.from_scratch.data_pipeline.label_with_ai --limit 300 --gold-size 40   # 2) my_labeled_news.jsonl + gold_test.jsonl
-python -m src.from_scratch.train_from_scratch      # 3) artifacts/ + metrics.json
-python -m src.from_scratch.inference_from_scratch --file haber.txt                  # 4) demo
+copy src\from_scratch\.env.example .env            #    .env'i AC, GEMINI_API_KEY= satirina anahtarini yaz (bos kalirsa 403 alirsin)
+python -m src.from_scratch.data_pipeline.label_with_ai --limit 300 --gold-size 40   # 2) my_labeled_news.jsonl + gold_test.jsonl (kesilirse ayni komutla devam eder)
+# gold_test.jsonl'i elle kontrol et, "verified": true yap
+python -m src.from_scratch.train_from_scratch --cv 5   # 3) eğitim + 5-katlı CV + Lead-2 karşılaştırması
+python -m src.from_scratch.inference_from_scratch --file haber.txt                  # 4) demo (haber.txt'yi kendin olustur)
 ```
-K1 verisiyle: `python -m src.from_scratch.train_from_scratch --k1-csv data/train_clean.csv --max-rows 20000`
+Colab'da eğitim: `notebooks/07_from_scratch_colab.ipynb` (veri/çıktı Drive'da kalır).
+K1 verisini eğitime eklemek için: `--augment-k1-csv data/train_clean.csv --augment-rows 20000` (yalnız eğitime girer, test kendi verindir).
 
 ## Dosyalar
 | Dosya | İş |
