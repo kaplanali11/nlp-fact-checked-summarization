@@ -129,7 +129,8 @@ etiketler `reports/etiketli_k3*.csv`. 359 benzersiz özet cümlesi kaynağa bak�
   - B (soyut): F1 0.86 (mDeBERTa 0.74).
   - mDeBERTa birebir kopya cümlelerin %21'ine e<0.5 veriyordu; bge-m3 vermiyor.
   - Bedeli: ~2× yavaş, CONTRADICTION kararı yok (ikili model).
-- **Retriever:** soyut sette de fark gürültü düzeyinde; lexical varsayılan kalıyor.
+- **Retriever:** varsayılan `e5_hybrid` oldu (K1'in e5 + Türkçe BM25 hibriti, `hybrid_retrieval.py`). Soyut sette doğru kanıtı
+  1. sıraya koyma 0.911 → 0.946; guardrail F1 lexical ile aynı. Eski davranış: `retriever="lexical"`.
 
 ## Bilinen sınırlar (raporda yaz)
 - Kalibrasyon etiketleri **Claude tarafından** hazırlandı (insan doğrulaması şart, bkz. Hafta 11 bölümü).

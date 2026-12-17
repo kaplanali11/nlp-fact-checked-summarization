@@ -42,9 +42,13 @@ class GuardrailConfig:
     top_k_windows: int = 6
     # Birleşik pencere: en alakalı N tek cümle, kaynak sırasıyla tek öncül (0 = kapalı)
     concat_top_k: int = 3
-    # Pencere seçimi (Hafta 9): "lexical" | "semantic" | "hybrid"
-    retriever: str = "lexical"
-    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    # Pencere seçimi: "lexical" | "semantic" | "hybrid" (MiniLM) | "e5_hybrid" | "bm25"
+    # Hafta 12: varsayılan "e5_hybrid" (K1'in e5 + Türkçe BM25 hibriti, alpha 0.75). Soyut stres setinde
+    # doğru kanıtı 1. sıraya koyma 0.911 -> 0.946; guardrail F1'i iki sette de lexical ile aynı
+    # (A 0.788 / B 0.838, lexical 0.783 / 0.855; CV A+B 0.828 / 0.821). K3 soyutlaştıkça farkın
+    # açılması bekleniyor. Bağımlılıksız (sentence-transformers gerekmez); eski davranış: "lexical".
+    retriever: str = "e5_hybrid"
+    embedding_model: str = "intfloat/multilingual-e5-small"
 
     # --- Karar eşikleri -------------------------------------------------
     # bge-m3 için 0.40: τ 0.30-0.50 aralığında iki sette de düz (A 0.75-0.81, B 0.82-0.87).

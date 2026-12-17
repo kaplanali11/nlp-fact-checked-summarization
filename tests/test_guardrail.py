@@ -37,7 +37,7 @@ class KeywordBackend(NLIBackend):
 
 
 def make(**kw):
-    return GuardrailVerifier(GuardrailConfig(**kw), backend=KeywordBackend())
+    return GuardrailVerifier(GuardrailConfig(**{"retriever": "lexical", **kw}), backend=KeywordBackend())
 
 
 # K1'in data/samples.json içindeki gerçek örnek
@@ -198,8 +198,8 @@ class LongPremisePenalty(NLIBackend):
 def test_multiscale_windows_avoid_dilution_false_alarm():
     src = "Birinci cümle burada geçiyor. İkinci cümle başka bir şeyden söz eder. Üçüncü cümle de vardır."
     hyp = "Birinci cümle burada geçiyor."
-    only3 = GuardrailVerifier(GuardrailConfig(window_sizes=(3,), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
-    multi = GuardrailVerifier(GuardrailConfig(window_sizes=(1, 3), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
+    only3 = GuardrailVerifier(GuardrailConfig(retriever="lexical", window_sizes=(3,), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
+    multi = GuardrailVerifier(GuardrailConfig(retriever="lexical", window_sizes=(1, 3), entailment_threshold=0.6, concat_top_k=0), backend=LongPremisePenalty())
     assert only3.verify(src, hyp).results[0].is_hallucination      # eski davranış: yanlış alarm
     assert not multi.verify(src, hyp).results[0].is_hallucination  # düzeltildi
 
@@ -259,11 +259,11 @@ class _ConstNLI(NLIBackend):
 
 
 def test_entity_guard_downgrades_entailment():
-    v = GuardrailVerifier(GuardrailConfig(), backend=_ConstNLI(0.95))
+    v = GuardrailVerifier(GuardrailConfig(retriever="lexical"), backend=_ConstNLI(0.95))
     rep = v.verify("Esenler'de kesinti yapılacak.", "Bayrampaşa'da kesinti yapılacak.")
     r = rep.results[0]
     assert r.verdict == Verdict.NEUTRAL and r.reason.startswith("entity_mismatch")
-    v2 = GuardrailVerifier(GuardrailConfig(check_entities=False), backend=_ConstNLI(0.95))
+    v2 = GuardrailVerifier(GuardrailConfig(retriever="lexical", check_entities=False), backend=_ConstNLI(0.95))
     assert v2.verify("Esenler'de kesinti yapılacak.", "Bayrampaşa'da kesinti yapılacak.").results[0].verdict == Verdict.ENTAILMENT
 
 
@@ -314,11 +314,11 @@ def test_verifier_negation_rule_downgrades_entailment():
 
     class Fake:
         def predict_proba(self, pairs): return [(0.95, 0.03, 0.02)] * len(pairs)
-    v = GuardrailVerifier(GuardrailConfig(), backend=Fake())
+    v = GuardrailVerifier(GuardrailConfig(retriever="lexical"), backend=Fake())
     rep = v.verify("Uzman sigarayı bırakmayı kolaylaştıracak 10 yöntemi anlattı.",
                    "Uzman sigarayı bırakmamayı kolaylaştıracak 10 yöntemi anlattı.")
     assert rep.results[0].is_hallucination and rep.results[0].reason.startswith("negation_mismatch")
-    v2 = GuardrailVerifier(GuardrailConfig(check_negation=False), backend=Fake())
+    v2 = GuardrailVerifier(GuardrailConfig(retriever="lexical", check_negation=False), backend=Fake())
     assert not v2.verify("Uzman sigarayı bırakmayı kolaylaştıracak 10 yöntemi anlattı.",
                          "Uzman sigarayı bırakmamayı kolaylaştıracak 10 yöntemi anlattı.").results[0].is_hallucination
 
@@ -330,6 +330,32 @@ def test_verifier_contradiction_vote_is_off_by_default_and_works_when_on():
         def predict_proba(self, pairs): return [(0.9, 0.05, 0.05)] + [(0.01, 0.02, 0.97)] * (len(pairs) - 1)
     src = "A geldi. B gitti. C kaldı. D döndü. E çıktı. F girdi. G durdu. H koştu."
     hyp = "A geldi."
-    assert not GuardrailVerifier(GuardrailConfig(), backend=Fake()).verify(src, hyp).results[0].is_hallucination
-    r = GuardrailVerifier(GuardrailConfig(contradiction_votes=2), backend=Fake()).verify(src, hyp).results[0]
+    assert not GuardrailVerifier(GuardrailConfig(retriever="lexical"), backend=Fake()).verify(src, hyp).results[0].is_hallucination
+    r = GuardrailVerifier(GuardrailConfig(retriever="lexical", contradiction_votes=2), backend=Fake()).verify(src, hyp).results[0]
     assert r.is_hallucination and r.reason.startswith("contradiction_vote")
+
+
+# ------------------------------------------------------------ Hafta 12: e5 hibrit retriever
+def test_e5_hybrid_retriever_ranks_with_bm25_and_dense_scores():
+    import torch
+    from src.guardrail.hybrid_retrieval import E5HybridRetriever, TurkishBM25Retriever
+
+    class FakeEmb:  # model indirmeden: sözcük torbası benzeri 3 boyutlu gömme
+        def _v(self, texts):
+            return torch.nn.functional.normalize(torch.tensor(
+                [[t.count("kar"), t.count("deprem"), 1.0] for t in texts], dtype=torch.float32), dim=1)
+        encode_queries = encode_passages = _v
+
+    wins = ["Ankara'da kar yağışı etkili oldu.", "İzmir'de deprem korkuttu.", "Bakan açıklama yaptı.",
+            "Kar nedeniyle okullar tatil.", "Borsa güne düşüşle başladı.", "Deprem sonrası çadır kuruldu.",
+            "Yeni yasa Meclis'ten geçti."]
+    r = E5HybridRetriever(embedder=FakeEmb())
+    top = r.rank(["İzmir'de deprem oldu."], wins, 2)[0]
+    assert top[0] == 1 and set(top) <= {1, 5}
+    bm = TurkishBM25Retriever().scores(["İzmir'de deprem oldu."], wins)[0]
+    assert max(range(len(bm)), key=lambda j: bm[j]) == 1 and all(0.0 <= x < 1.0 for x in bm)
+
+
+def test_default_config_uses_e5_hybrid():
+    from src.guardrail import GuardrailConfig
+    assert GuardrailConfig().retriever == "e5_hybrid"

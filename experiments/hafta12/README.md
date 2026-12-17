@@ -14,3 +14,4 @@ Rapor: `reports/hafta12_stres_kural_nli.md`. Betikler çalışma ortamındaki mu
 | `combiner.py` | Lojistik birleştirici denemesi |
 | `retr_B.py`, `retr_B2.py` | B setinde retriever karşılaştırması (Bölüm 4) |
 | `eval_retrieval_gold_B.py` | B setinde altın kanıta göre retriever kalitesi (Bölüm 4b) |
+| `hyb_end2end.py` | lexical ve e5 hibrit, uçtan uca (bge-m3), Bölüm 4c |

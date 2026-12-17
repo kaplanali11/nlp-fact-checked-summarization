@@ -102,7 +102,7 @@ Uçtan uca F1, B seti (B için altın kanıt etiketi yok; yalnız son karar öl�
 | e5 hibrit α=0.75 (K1) | 0.733 | 0.838 |
 | K1 256-token pasaj, ilk 3 | **0.757** | **0.867** |
 
-Farklar 1-2 cümle (gürültü düzeyi). K1'in pasaj yöntemi duyarlılığı biraz artırıyor ama kesinliği düşürüyor (bge'de P 0.96 → 0.88). Soyut özetlerde de arama darboğaz değil. **Lexical varsayılan kalıyor.**
+Farklar 1-2 cümle (gürültü düzeyi). K1'in pasaj yöntemi duyarlılığı biraz artırıyor ama kesinliği düşürüyor (bge'de P 0.96 → 0.88). Soyut özetlerde de arama darboğaz değil. Lexical'i bu noktada varsayılan bırakmıştık; 4c'de e5 hibrite geçildi.
 
 ### 4b. Aramanın kalitesi B setinde, altın kanıta göre (guardrail'den bağımsız)
 
@@ -127,6 +127,26 @@ birleşimi gösterildi.
 - **K1'in pasaj yöntemi** kaynakların %77'sinde aramasız (≤3 pasaj), buna rağmen tam kanıtı %91 kapsıyor; pencere yöntemlerinden düşük.
 
 **Sonuç:** Soyut özette K1'in BM25/e5 hibrit yöntemi kanıtı bulmada küçük, anlamlı olmayan bir üstünlük gösteriyor. Guardrail kararında fark yok. Özetleyici daha soyutlaşırsa (sözcük örtüşmesi azalırsa) bu fark büyüyebilir; o zaman `e5 hibrit 0.75` ilk denenecek seçenek.
+
+### 4c. Karar: varsayılan retriever e5 hibrit (K1)
+
+K3'ün daha soyut yazmaya başlaması bekleniyor. 4b'de K1'in e5 hibrit yöntemi kanıtı bulmada önde olduğu için varsayılan oldu. K1 kodu `src/guardrail/hybrid_retrieval.py` olarak aktarıldı; K1'in orijinaliyle 262 cümlede sıralama farkı 0. Uçtan uca (bge-m3):
+
+| | A F1 (τ=0.40) | B F1 (τ=0.40) | CV F1 A+B |
+|---|---|---|---|
+| lexical | 0.783 | 0.855 | 0.821 |
+| **e5 hibrit (yeni varsayılan)** | **0.788** | 0.838 | **0.828** |
+
+Gerçek pipeline ile A seti (`reports/calibration_eval.md` yeniden üretildi):
+
+| | lexical | e5 hibrit |
+|---|---|---|
+| P / R / F1 | 0.692 / 0.900 / 0.783 | 0.722 / 0.867 / 0.788 |
+| FER cümle / özet (guardrail'li) | 0.8% / 1.2% | 1.3% / 2.0% |
+| Yanlışlıkla kırmızı yapılan doğru cümle | 3.0% | 2.5% |
+| Özet başına süre (2 çekirdek CPU) | 1.00 s | 1.85 s |
+
+Son karar iki yöntemde de aynı: farklar ±1 cümle. e5 hibrit 1 uydurmayı daha kaçırıyor, 2 yanlış alarmı daha az veriyor. Kazanç kanıt bulmada: guardrail'in ve K5'in gösterdiği kanıt penceresi daha sık doğru cümle. Eski davranış için `GuardrailConfig(retriever="lexical")`.
 
 ## 5. Koda giren değişiklikler
 

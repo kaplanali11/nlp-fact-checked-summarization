@@ -98,9 +98,16 @@ def make_retriever(kind: str, **kw) -> Retriever:
     kind = (kind or "lexical").lower()
     if kind == "lexical":
         return LexicalRetriever()
+    if kind in ("e5_hybrid", "bm25"):
+        # Hafta 12: K1'in e5 + Türkçe BM25 hibriti (bkz. hybrid_retrieval.py)
+        from .hybrid_retrieval import E5HybridRetriever, TurkishBM25Retriever
+        if kind == "bm25":
+            return TurkishBM25Retriever()
+        return E5HybridRetriever(model_name=kw.get("model_name") or "intfloat/multilingual-e5-small",
+                                 alpha=kw.get("alpha", 0.75))
     sem = SemanticRetriever(**kw)
     if kind == "semantic":
         return sem
     if kind == "hybrid":
         return HybridRetriever(sem)
-    raise ValueError(f"Bilinmeyen retriever: {kind!r} (lexical|semantic|hybrid)")
+    raise ValueError(f"Bilinmeyen retriever: {kind!r} (lexical|semantic|hybrid|e5_hybrid|bm25)")
