@@ -1,16 +1,18 @@
 """
 Rol: K3 - Seq2Seq Model Uzmani
-Gorev: Egitilmis mT5-small + LoRA modeli ile farkli uzunluk modlarinda soyutlayici ozet uretimi
-       ve K4 (NLI Guardrail) / K5 (Streamlit UI) entegrasyonu.
+Gorev: Egitilmis mT5-small + LoRA modeli ile farkli uzunluk ve dekoder stratejilerinde
+       (Greedy, Beam Search, Top-p Sampling) soyutlayici ozet uretimi,
+       Hafta 12 hizlandirma (merge_and_unload + inference_mode) ve K4/K5 entegrasyonu.
 
 K4 & K5 Entegrasyon Sozlesmesi:
-    summarizer = TurkishT5Summarizer(adapter_path="...")   # veya K3_ADAPTER_PATH ortam degiskeni / models/k3_lora_adapter
-    ozet = summarizer.summarize(metin)                     # K4 pipeline.summarize_and_verify ile birebir uyumlu -> str
-    ozet_uzun = summarizer.summarize(metin, length_mode="uzun")
+    summarizer = TurkishT5Summarizer(adapter_path="...", merge_adapter=True)  # hizli demo modu
+    ozet = summarizer.summarize(metin)                                        # K4/K5 uyumlu -> str
+    ozet = summarizer.summarize(metin, length_mode="orta", decoding_strategy="beam")
 """
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
@@ -38,13 +40,40 @@ LENGTH_PRESETS: Dict[str, Dict[str, float | int]] = {
         "no_repeat_ngram_size": 3,
         "repetition_penalty": 1.8,
     },
-    "uzun": {   # Kapsamli 2-3 cumle (~45-80 kelime, Hafta 7 halusinasyon stres testi modu)
+    "uzun": {   # Kapsamli 2-3 cumle (~45-80 kelime, halusinasyon stres testi modu)
         "min_length": 50,
         "max_length": 150,
         "length_penalty": 2.0,
         "num_beams": 5,
         "no_repeat_ngram_size": 3,
         "repetition_penalty": 2.5,
+    },
+}
+
+# Hafta 9: Dekoder stratejileri (Greedy vs. Beam Search vs. Beam+Kopyalama Kirici vs. Top-p Sampling)
+DECODING_STRATEGIES: Dict[str, Dict[str, float | int | bool]] = {
+    "greedy": {
+        "num_beams": 1,
+        "do_sample": False,
+        "early_stopping": False,
+    },
+    "beam": {
+        "num_beams": 4,
+        "do_sample": False,
+        "early_stopping": True,
+    },
+    "beam_no_copy": {
+        "num_beams": 4,
+        "do_sample": False,
+        "encoder_no_repeat_ngram_size": 4,
+        "early_stopping": True,
+    },
+    "sampling": {
+        "num_beams": 1,
+        "do_sample": True,
+        "top_p": 0.9,
+        "temperature": 0.7,
+        "early_stopping": False,
     },
 }
 
@@ -68,6 +97,7 @@ class TurkishT5Summarizer:
         adapter_path: Optional[str] = None,
         device: Optional[str] = None,
         max_input_length: int = 1024,
+        merge_adapter: bool = False,
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.max_input_length = max_input_length
@@ -84,11 +114,18 @@ class TurkishT5Summarizer:
 
         self.adapter_path = resolved_adapter
         self.has_adapter = resolved_adapter is not None
+        self.is_merged = False
         if self.has_adapter:
             from peft import PeftModel
 
             model = PeftModel.from_pretrained(model, resolved_adapter)
-            print(f"[K3] Egitilmis LoRA adaptoru aktif: {resolved_adapter}")
+            if merge_adapter:
+                # Hafta 12 hizlandirma: LoRA katmanlarini baz agirliklara birlestirir (ekstra ileri gecis yukunu kaldirir)
+                model = model.merge_and_unload()
+                self.is_merged = True
+                print(f"[K3] LoRA adaptoru baz modele birlestirildi (merge_and_unload): {resolved_adapter}")
+            else:
+                print(f"[K3] Egitilmis LoRA adaptoru aktif: {resolved_adapter}")
         else:
             print("[K3 UYARI] LoRA adaptoru verilmedi/bulunamadi -> sifir vurus (zero-shot) baz model kullaniliyor.")
 
@@ -97,6 +134,7 @@ class TurkishT5Summarizer:
     def _build_gen_kwargs(
         self,
         length_mode: Optional[str] = None,
+        decoding_strategy: Optional[str] = None,
         max_length: Optional[int] = None,
         min_length: Optional[int] = None,
         num_beams: Optional[int] = None,
@@ -108,7 +146,7 @@ class TurkishT5Summarizer:
         if length_mode is not None:
             if length_mode not in LENGTH_PRESETS:
                 raise ValueError(f"Gecersiz length_mode='{length_mode}'. Secenekler: {list(LENGTH_PRESETS)}")
-            cfg = dict(LENGTH_PRESETS[length_mode])
+            cfg: Dict[str, float | int | bool] = dict(LENGTH_PRESETS[length_mode])
         else:
             # Geriye donuk uyumluluk (Hafta 7-8 varsayilanlari)
             cfg = {
@@ -119,6 +157,13 @@ class TurkishT5Summarizer:
                 "no_repeat_ngram_size": 2,
                 "repetition_penalty": 1.0,
             }
+
+        if decoding_strategy is not None:
+            if decoding_strategy not in DECODING_STRATEGIES:
+                raise ValueError(
+                    f"Gecersiz decoding_strategy='{decoding_strategy}'. Secenekler: {list(DECODING_STRATEGIES)}"
+                )
+            cfg.update(DECODING_STRATEGIES[decoding_strategy])
 
         overrides = {
             "max_length": max_length,
@@ -133,7 +178,13 @@ class TurkishT5Summarizer:
                 cfg[k] = v
         if encoder_no_repeat_ngram_size > 0:
             cfg["encoder_no_repeat_ngram_size"] = encoder_no_repeat_ngram_size
-        cfg["early_stopping"] = True
+
+        # num_beams == 1 iken beam'e ozgu parametreleri temizle (transformers uyarisini onler)
+        if int(cfg.get("num_beams", 1)) == 1:
+            cfg.pop("early_stopping", None)
+            cfg.pop("length_penalty", None)
+        else:
+            cfg.setdefault("early_stopping", True)
         return cfg
 
     def summarize(
@@ -142,6 +193,7 @@ class TurkishT5Summarizer:
         max_length: Optional[int] = None,
         min_length: Optional[int] = None,
         length_mode: Optional[str] = None,
+        decoding_strategy: Optional[str] = None,
         use_adapter: bool = True,
         num_beams: Optional[int] = None,
         length_penalty: Optional[float] = None,
@@ -157,6 +209,7 @@ class TurkishT5Summarizer:
             max_length=max_length,
             min_length=min_length,
             length_mode=length_mode,
+            decoding_strategy=decoding_strategy,
             use_adapter=use_adapter,
             num_beams=num_beams,
             length_penalty=length_penalty,
@@ -173,6 +226,7 @@ class TurkishT5Summarizer:
         max_length: Optional[int] = None,
         min_length: Optional[int] = None,
         length_mode: Optional[str] = None,
+        decoding_strategy: Optional[str] = None,
         use_adapter: bool = True,
         num_beams: Optional[int] = None,
         length_penalty: Optional[float] = None,
@@ -180,9 +234,13 @@ class TurkishT5Summarizer:
         repetition_penalty: Optional[float] = None,
         encoder_no_repeat_ngram_size: int = 0,
     ) -> List[str]:
-        """Coklu metinleri GPU'da toplu (batch) ozetler (K4/K2 test seti uretimi icin hizli)."""
+        """Coklu metinleri GPU'da toplu (batch) ozetler (inference_mode ile hizli)."""
+        if self.is_merged and not use_adapter:
+            raise ValueError("merge_adapter=True ile birlestirilen modelde use_adapter=False kullanilamaz.")
+
         gen_cfg = self._build_gen_kwargs(
             length_mode=length_mode,
+            decoding_strategy=decoding_strategy,
             max_length=max_length,
             min_length=min_length,
             num_beams=num_beams,
@@ -202,14 +260,37 @@ class TurkishT5Summarizer:
                 padding=True,
                 truncation=True,
             ).to(self.device)
-            with torch.no_grad():
-                if self.has_adapter and not use_adapter:
+            with torch.inference_mode():
+                if self.has_adapter and not self.is_merged and not use_adapter:
                     with self.model.disable_adapter():
                         ids = self.model.generate(**inputs, **gen_cfg)
                 else:
                     ids = self.model.generate(**inputs, **gen_cfg)
             outputs.extend(self.tokenizer.batch_decode(ids, skip_special_tokens=True))
         return [o.strip() for o in outputs]
+
+    def benchmark_latency(
+        self,
+        texts: Sequence[str],
+        batch_size: int = 1,
+        **summarize_kwargs,
+    ) -> Dict[str, float]:
+        """Hafta 12: Ozet basina ortalama yanit suresini (ms) ve hizi (ozet/sn) olcer."""
+        if not texts:
+            return {"n": 0, "total_sec": 0.0, "avg_ms": 0.0, "summaries_per_sec": 0.0}
+        if self.device == "cuda":
+            torch.cuda.synchronize()
+        t0 = time.perf_counter()
+        self.summarize_batch(texts, batch_size=batch_size, **summarize_kwargs)
+        if self.device == "cuda":
+            torch.cuda.synchronize()
+        elapsed = time.perf_counter() - t0
+        return {
+            "n": len(texts),
+            "total_sec": round(elapsed, 3),
+            "avg_ms": round(1000.0 * elapsed / len(texts), 1),
+            "summaries_per_sec": round(len(texts) / max(elapsed, 1e-6), 2),
+        }
 
 
 if __name__ == "__main__":
@@ -223,6 +304,6 @@ if __name__ == "__main__":
         "araştırmacılara ve mühendislik öğrencilerine özel laboratuvar tahsisi yapılacağı açıklandı. "
         "Açılış protokolüne yalnızca mühendislik fakültesi öğretim üyeleri ve sanayi temsilcileri davet edildi."
     )
-    for mode in ("kisa", "orta", "uzun"):
-        print(f"\n--- [{mode.upper()}] ---")
-        print(summarizer.summarize(test_text, length_mode=mode))
+    for strat in ("greedy", "beam", "beam_no_copy"):
+        print(f"\n--- [{strat.upper()}] ---")
+        print(summarizer.summarize(test_text, length_mode="orta", decoding_strategy=strat))
