@@ -48,18 +48,34 @@ def load_jsonl_docs(path: str) -> List[dict]:
     return docs
 
 
-def load_k1_csv(path: str, max_rows: Optional[int] = None, max_sentences: int = 30, label_k: int = 2) -> List[dict]:
+def load_k1_csv(
+    path: str,
+    max_rows: Optional[int] = None,
+    max_sentences: int = 30,
+    label_k: int = 2,
+    min_overlap: float = 0.35,
+) -> List[dict]:
+    """K1'in train_clean.csv dosyasindan yalnizca referans ozetle yuksek ortusen (kaliteli) haberleri secer."""
     csv.field_size_limit(10 ** 9)
     docs = []
+    skipped_low = 0
     with open(path, encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
+            summary = row["clean_summary"].strip()
             sents = split_sentences(row["clean_text"])[:max_sentences]
-            if len(sents) < 3 or not row["clean_summary"].strip():
+            if len(sents) < 3 or not summary:
                 continue
-            docs.append({"url": f"k1:{len(docs)}", "title": "", "sentences": sents,
-                         "labels": auto_label(sents, row["clean_summary"], label_k), "summary": row["clean_summary"]})
+            scored = [(rouge_scores(s, summary)["rouge1"], i) for i, s in enumerate(sents)]
+            scored.sort(reverse=True)
+            if not scored or scored[0][0] < min_overlap:
+                skipped_low += 1
+                continue
+            top = {i for sc, i in scored[:label_k] if sc > 0}
+            labels = [1 if i in top else 0 for i in range(len(sents))]
+            docs.append({"url": f"k1:{len(docs)}", "title": "", "sentences": sents, "labels": labels, "summary": summary})
             if max_rows and len(docs) >= max_rows:
                 break
+    print(f"[K1 Veri Filtresi] Kabul edilen kaliteli haber: {len(docs)} | Dusuk ortusme nedeniyle elenen: {skipped_low}")
     return docs
 
 
