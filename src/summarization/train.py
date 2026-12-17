@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Optional, Sequence, Union
 
 import pandas as pd
+import torch
 from datasets import Dataset
 from transformers import (
     AutoModelForSeq2SeqLM,
@@ -31,6 +32,7 @@ from transformers import (
 from transformers.trainer_utils import get_last_checkpoint
 
 BASE_MODEL = "ozcangundes/mt5-small-turkish-summarization"
+V2_BASE_MODEL = "csebuetnlp/mT5_multilingual_XLSum"  # 580M mT5-base (BBC Turkce XL-Sum soyutlayici baz model)
 SPLIT_FILES = {"train": "train_clean.csv", "val": "val_clean.csv", "test": "test_clean.csv"}
 TEXT_COL, SUMMARY_COL = "clean_text", "clean_summary"  # K1 sutun adlari
 INPUT_CANDIDATES = (512, 768, 1024)
@@ -88,16 +90,33 @@ def build_tokenized(df: pd.DataFrame, tokenizer, n: Optional[int], max_in: int, 
 
 
 # ----------------------------------------------------------------------------- MODEL
-def setup_lora_model(base_model, lora_r: int = 16, lora_alpha: int = 32, lora_dropout: float = 0.05):
-    """mT5 attention projeksiyonlarina (q,k,v,o) LoRA ekler."""
+def setup_lora_model(
+    base_model,
+    lora_r: int = 16,
+    lora_alpha: int = 32,
+    lora_dropout: float = 0.05,
+    include_ffn: bool = False,
+):
+    """mT5/T5 dikkat (q,k,v,o) ve istege bagli FFN (wi_0,wi_1,wi,wo) katmanlarina LoRA ekler."""
     from peft import LoraConfig, TaskType, get_peft_model
+
+    candidates = ["q", "k", "v", "o"]
+    if include_ffn:
+        candidates.extend(["wi_0", "wi_1", "wi", "wo"])
+    linear_leaf_names = {
+        name.split(".")[-1]
+        for name, mod in base_model.named_modules()
+        if isinstance(mod, torch.nn.Linear)
+    }
+    target_modules = [m for m in candidates if m in linear_leaf_names] or ["q", "v"]
+    print(f"[K3 LoRA] Hedef katmanlar: {target_modules} | r={lora_r} | alpha={lora_alpha}")
 
     cfg = LoraConfig(
         task_type=TaskType.SEQ_2_SEQ_LM,
         r=lora_r,
         lora_alpha=lora_alpha,
         lora_dropout=lora_dropout,
-        target_modules=["q", "k", "v", "o"],
+        target_modules=target_modules,
     )
     model = get_peft_model(base_model, cfg)
     model.print_trainable_parameters()
@@ -121,6 +140,12 @@ def run_training(
     save_total_limit: int = 2,
     lora_r: int = 16,
     lora_alpha: int = 32,
+    lora_dropout: float = 0.05,
+    include_ffn: bool = False,
+    lr_scheduler_type: str = "linear",
+    label_smoothing_factor: float = 0.0,
+    weight_decay: float = 0.0,
+    gradient_checkpointing: bool = False,
     resume: bool = True,
     skip_if_done: bool = True,
     seed: int = 42,
@@ -148,8 +173,24 @@ def run_training(
     eval_ds = build_tokenized(val_df, tokenizer, max_eval_samples, max_input_length, max_target_length, seed)
     print(f"Egitim: {len(train_ds):,} | Dogrulama: {len(eval_ds):,}")
 
-    model = AutoModelForSeq2SeqLM.from_pretrained(model_name)  # fp32 yuklenir (LoRA + AMP icin guvenli)
-    model = setup_lora_model(model, lora_r, lora_alpha)
+    # Hassasiyet secimi: L4 / A100 donanimsal bf16 destekler (NaN yapmaz ve ~3x hizlidir); T4'te fp32'ye duser
+    use_bf16 = False
+    use_fp16 = False
+    if precision in ("auto", "bf16"):
+        if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
+            use_bf16 = True
+            print("[K3 Hassasiyet] Donanimsal bf16 aktif (L4/A100 hizli ve stabil mod).")
+        else:
+            print("[K3 Hassasiyet] Bu GPU bf16 desteklemiyor (orn. T4) -> guvenli fp32 moduna gecildi.")
+    elif precision == "fp16":
+        use_fp16 = True
+
+    model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+    if gradient_checkpointing:
+        model.config.use_cache = False
+        if hasattr(model, "enable_input_require_grads"):
+            model.enable_input_require_grads()
+    model = setup_lora_model(model, lora_r, lora_alpha, lora_dropout=lora_dropout, include_ffn=include_ffn)
 
     steps_per_epoch = max(1, len(train_ds) // (per_device_batch_size * gradient_accumulation_steps))
     arg_kwargs = dict(
@@ -159,10 +200,12 @@ def run_training(
         gradient_accumulation_steps=gradient_accumulation_steps,
         learning_rate=learning_rate,
         num_train_epochs=num_train_epochs,
-        lr_scheduler_type="linear",
-        weight_decay=0.0,
-        fp16=(precision == "fp16"),
-        bf16=False,
+        lr_scheduler_type=lr_scheduler_type,
+        weight_decay=weight_decay,
+        label_smoothing_factor=label_smoothing_factor,
+        gradient_checkpointing=gradient_checkpointing,
+        fp16=use_fp16,
+        bf16=use_bf16,
         group_by_length=True,  # K1 ile ayni fikir: benzer uzunluklari ayni batch'e koy
         eval_strategy="steps",
         eval_steps=eval_steps,
@@ -210,8 +253,10 @@ def run_training(
         json.dump({"model": model_name, "train_samples": len(train_ds), "eval_samples": len(eval_ds),
                    "max_input_length": max_input_length, "max_target_length": max_target_length,
                    "epochs": num_train_epochs, "batch": per_device_batch_size,
-                   "grad_accum": gradient_accumulation_steps, "lr": learning_rate, "precision": precision,
-                   "lora_r": lora_r, "lora_alpha": lora_alpha, "global_step": trainer.state.global_step},
+                   "grad_accum": gradient_accumulation_steps, "lr": learning_rate,
+                   "precision": ("bf16" if use_bf16 else ("fp16" if use_fp16 else "fp32")),
+                   "lora_r": lora_r, "lora_alpha": lora_alpha, "include_ffn": include_ffn,
+                   "label_smoothing": label_smoothing_factor, "global_step": trainer.state.global_step},
                   f, ensure_ascii=False, indent=1)
     print(f"LoRA agirliklari kaydedildi: {final_dir}")
     return final_dir

@@ -11,16 +11,49 @@ K4 & K5 Entegrasyon Sozlesmesi:
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 BASE_MODEL = "ozcangundes/mt5-small-turkish-summarization"
+V2_BASE_MODEL = "csebuetnlp/mT5_multilingual_XLSum"
 DEFAULT_LOCAL_ADAPTER = Path(__file__).resolve().parents[2] / "models" / "k3_lora_adapter"
+_WS_RE = re.compile(r"\s+")
+
+
+def _clean_ws(text: str) -> str:
+    return _WS_RE.sub(" ", (text or "").strip())
+
+
+def _detect_base_model_from_adapter(adapter_path: Optional[str], fallback: str) -> str:
+    """Adaptorun adapter_config.json dosyasindan egitildigi baz modeli otomatik okur (v1 / v2 uyumu)."""
+    if not adapter_path:
+        return fallback
+    cfg_file = Path(adapter_path) / "adapter_config.json"
+    if cfg_file.exists():
+        try:
+            base = json.loads(cfg_file.read_text(encoding="utf-8")).get("base_model_name_or_path")
+            if base:
+                return str(base)
+        except Exception:
+            pass
+    elif "/" in adapter_path and not Path(adapter_path).exists():
+        try:
+            from huggingface_hub import hf_hub_download
+
+            dl = hf_hub_download(repo_id=adapter_path, filename="adapter_config.json")
+            base = json.loads(Path(dl).read_text(encoding="utf-8")).get("base_model_name_or_path")
+            if base:
+                return str(base)
+        except Exception:
+            pass
+    return fallback
 
 # Farkli uzunluk profilleri (token cinsinden yaklasik hedefler)
 LENGTH_PRESETS: Dict[str, Dict[str, float | int]] = {
@@ -93,7 +126,7 @@ def resolve_adapter_path(adapter_path: Optional[str] = None) -> Optional[str]:
 class TurkishT5Summarizer:
     def __init__(
         self,
-        model_name: str = BASE_MODEL,
+        model_name: Optional[str] = None,
         adapter_path: Optional[str] = None,
         device: Optional[str] = None,
         max_input_length: int = 1024,
@@ -101,8 +134,10 @@ class TurkishT5Summarizer:
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.max_input_length = max_input_length
-        self.model_name = model_name
         resolved_adapter = resolve_adapter_path(adapter_path)
+        if model_name is None:
+            model_name = _detect_base_model_from_adapter(resolved_adapter, BASE_MODEL)
+        self.model_name = model_name
 
         print(f"[K3] Baz model yukleniyor: {model_name} ({self.device})")
         try:
@@ -250,7 +285,7 @@ class TurkishT5Summarizer:
             encoder_no_repeat_ngram_size=encoder_no_repeat_ngram_size,
         )
         outputs: List[str] = []
-        clean_texts = [t.strip() for t in texts]
+        clean_texts = [_clean_ws(t) for t in texts]
         for start in range(0, len(clean_texts), batch_size):
             batch = clean_texts[start : start + batch_size]
             inputs = self.tokenizer(
@@ -291,6 +326,80 @@ class TurkishT5Summarizer:
             "avg_ms": round(1000.0 * elapsed / len(texts), 1),
             "summaries_per_sec": round(len(texts) / max(elapsed, 1e-6), 2),
         }
+
+    def summarize_best_of_n(
+        self,
+        text: str,
+        verifier: Any = None,
+        n_candidates: int = 4,
+        length_mode: str = "orta",
+        use_adapter: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Canli Juri / Google Haber Demosu Modu (K3 + K4 Ortak Secici):
+        Tek geciste `n_candidates` farkli aday ozet uretir; sayi sadakati (%100), K4 NLI sadakat skoru
+        ve dogal soyutlama (ilk cumleyi kopyalamama) kriterlerine gore EN IYI adayi secer.
+        """
+        from .curate_dataset import compute_pair_quality
+
+        clean_src = _clean_ws(text)
+        if not clean_src:
+            return {"summary": "", "candidates": []}
+
+        gen_cfg = self._build_gen_kwargs(length_mode=length_mode, decoding_strategy="beam")
+        beams = max(int(gen_cfg.get("num_beams", 4)), n_candidates + 1)
+        gen_cfg["num_beams"] = beams
+        gen_cfg["num_return_sequences"] = n_candidates
+
+        inputs = self.tokenizer(
+            [clean_src],
+            return_tensors="pt",
+            max_length=self.max_input_length,
+            truncation=True,
+        ).to(self.device)
+        with torch.inference_mode():
+            if self.has_adapter and not self.is_merged and not use_adapter:
+                with self.model.disable_adapter():
+                    ids = self.model.generate(**inputs, **gen_cfg)
+            else:
+                ids = self.model.generate(**inputs, **gen_cfg)
+
+        raw_cands = [c.strip() for c in self.tokenizer.batch_decode(ids, skip_special_tokens=True) if c.strip()]
+        # Tekillestir (sirayi koruyarak)
+        cands = list(dict.fromkeys(raw_cands)) or [""]
+
+        scored: List[Dict[str, Any]] = []
+        for cand in cands:
+            q = compute_pair_quality(clean_src, cand)
+            num_ok = bool(q.get("numbers_faithful", True))
+            novel3 = float(q.get("novel_3gram", 0.0))
+            lead1_jac = float(q.get("lead1_jaccard", 1.0))
+
+            rep = verifier.verify(clean_src, cand) if verifier is not None else None
+            if rep is not None and rep.results:
+                nli_faith = float(rep.faithfulness_score)
+                mean_ent = sum(r.entailment for r in rep.results) / len(rep.results)
+            else:
+                nli_faith = 1.0 if num_ok else 0.0
+                mean_ent = float(q.get("unigram_recall", 0.5))
+
+            # Puanlama: 1) Sayi sadakati ve NLI sadakati en baskin, 2) Esit sadakatte dogal soyutlama secilir
+            abstractive_reward = min(novel3, 0.70) * 0.25 - max(0.0, lead1_jac - 0.60) * 0.25
+            total_score = (2.0 if num_ok else 0.0) + (1.5 * nli_faith) + (0.4 * mean_ent) + abstractive_reward
+            scored.append({
+                "summary": cand,
+                "score": round(total_score, 4),
+                "numbers_faithful": num_ok,
+                "nli_faithfulness": round(100 * nli_faith, 1),
+                "mean_entailment": round(mean_ent, 3),
+                "novel_3gram_pct": round(100 * novel3, 1),
+                "lead1_jaccard_pct": round(100 * lead1_jac, 1),
+                "report": rep,
+            })
+
+        scored.sort(key=lambda x: x["score"], reverse=True)
+        best = scored[0]
+        return {**best, "candidates": scored}
 
 
 if __name__ == "__main__":
