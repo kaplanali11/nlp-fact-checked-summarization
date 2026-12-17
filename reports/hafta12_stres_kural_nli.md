@@ -104,6 +104,30 @@ Uçtan uca F1, B seti (B için altın kanıt etiketi yok; yalnız son karar öl�
 
 Farklar 1-2 cümle (gürültü düzeyi). K1'in pasaj yöntemi duyarlılığı biraz artırıyor ama kesinliği düşürüyor (bge'de P 0.96 → 0.88). Soyut özetlerde de arama darboğaz değil. **Lexical varsayılan kalıyor.**
 
+### 4b. Aramanın kalitesi B setinde, altın kanıta göre (guardrail'den bağımsız)
+
+112 cümlenin her biri için doğru kanıt cümlesi elle etiketlendi: uydurmada, iddianın çarpıttığı cümle
+(`reports/hafta12_stres/altin_kanit_B.json`). Uzun kaynaklarda (>25 cümle) etiketleyiciye 4 yöntemin ilk 8 adayının
+birleşimi gösterildi.
+
+| Retriever | Doğru cümle 1. sırada | Uydurmada 1. sırada | En iyi pencere tam kanıt | 7 öncülden biri tam kanıt |
+|---|---|---|---|---|
+| lexical (bizim, varsayılan) | 0.911 | 0.863 | **0.795** | 0.973 |
+| BM25 b=0.15 (K1) | **0.946** | **0.918** | 0.786 | 0.982 |
+| BM25 b=0.75 (K1) | 0.946 | 0.918 | 0.616 | **0.991** |
+| e5 hibrit 0.75 (K1) | **0.946** | **0.918** | 0.777 | 0.982 |
+| e5 dense (K1) | 0.938 | 0.918 | 0.652 | 0.938 |
+| MiniLM hibrit (bizim) | 0.938 | 0.904 | 0.768 | 0.964 |
+| MiniLM dense (bizim) | 0.893 | 0.890 | 0.652 | 0.911 |
+| K1 256-token pasaj (ilk / ilk 3) | – | – | 0.902 (ilk pasaj) | 0.911 (ilk 3) |
+
+- **Soyut sette K1'in yöntemleri doğru cümleyi biraz daha sık 1. sıraya koyuyor:** 0.946'ya karşı 0.911. Ama bu 4 cümlelik fark; eşleştirilmiş işaret testinde p=0.12 (K1 hibrit, lexical'e karşı 4-0), yani istatistiksel olarak anlamlı değil.
+- **İki anlamsal arama (K1 e5 hibrit ve bizim MiniLM hibrit) arasındaki fark 1 cümle** (p=1.0).
+- **Guardrail'e giden 7 öncül içinde tam kanıtın bulunma oranı her yöntemde %96–99.** Bu yüzden 1. sıradaki küçük fark son karara yansımıyor (Bölüm 4).
+- **K1'in pasaj yöntemi** kaynakların %77'sinde aramasız (≤3 pasaj), buna rağmen tam kanıtı %91 kapsıyor; pencere yöntemlerinden düşük.
+
+**Sonuç:** Soyut özette K1'in BM25/e5 hibrit yöntemi kanıtı bulmada küçük, anlamlı olmayan bir üstünlük gösteriyor. Guardrail kararında fark yok. Özetleyici daha soyutlaşırsa (sözcük örtüşmesi azalırsa) bu fark büyüyebilir; o zaman `e5 hibrit 0.75` ilk denenecek seçenek.
+
 ## 5. Koda giren değişiklikler
 
 - `text_utils.negation_mismatch` + `GuardrailConfig.check_negation=True`: Türkçe -mA- olumsuzluk uyumsuzluğu. Kanıtta olumlu, özette olumsuz ya da tersi → NEUTRAL. `reason="negation_mismatch: …"`.
