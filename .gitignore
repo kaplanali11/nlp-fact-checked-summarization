@@ -16,3 +16,10 @@ hf_cache/
 data/*.csv
 data/*.jsonl
 data/*.arrow
+
+# --- from-scratch hatti (buyuk veri ve egitilmis artefaktlar GitHub'a gitmez) ---
+data/custom/*
+!data/custom/.gitkeep
+!data/custom/gold_test.jsonl
+src/from_scratch/artifacts/*
+!src/from_scratch/artifacts/.gitkeep
