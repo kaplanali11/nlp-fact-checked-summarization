@@ -26,9 +26,44 @@ from typing import Any, Dict, List, Optional, Set
 
 from ..tokenizer_bpe import split_sentences
 
-DEFAULT_MODELS = {"gemini": "gemini-2.5-flash", "openai": "gpt-4o-mini", "ollama": "llama3.1"}
-GEMINI_FALLBACK_CHAIN = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-2.0-flash-lite"]
+DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "openai": "gpt-4o-mini", "ollama": "llama3.1"}
+GEMINI_FALLBACK_CHAIN = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-flash-lite-latest",
+    "gemini-flash-latest",
+    "gemini-3.0-flash",
+]
 _ACTIVE_GEMINI_IDX = 0
+_DISCOVERED_GEMINI: Optional[List[str]] = None
+
+
+def _get_gemini_chain(key: str) -> List[str]:
+    """API anahtarinin erisebildigi aktif Gemini Flash/Lite modellerini otomatik kesfeder (404 hatasini onler)."""
+    global _DISCOVERED_GEMINI
+    if _DISCOVERED_GEMINI is not None:
+        return _DISCOVERED_GEMINI
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={key}"
+        with urllib.request.urlopen(url, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        avail = []
+        for m in data.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "gemini" in name and ("flash" in name or "lite" in name):
+                if "tts" not in name and "image" not in name and "vision" not in name and "audio" not in name:
+                    avail.append(name)
+        # Lite ve yeni surumleri one al (kota dostu + hizli)
+        avail.sort(key=lambda n: ("lite" not in n, "3.5" not in n, n))
+        if avail:
+            _DISCOVERED_GEMINI = avail
+            print(f"  [Gemini Otomatik Kesif] Aktif modeller: {avail[:4]}")
+            return _DISCOVERED_GEMINI
+    except Exception:
+        pass
+    _DISCOVERED_GEMINI = list(GEMINI_FALLBACK_CHAIN)
+    return _DISCOVERED_GEMINI
 
 
 # ----------------------------------------------------------------------------- LLM baglantisi
@@ -103,7 +138,8 @@ def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 6) -> s
 
     for attempt in range(retries):
         if provider == "gemini" and not explicit_model:
-            model = GEMINI_FALLBACK_CHAIN[_ACTIVE_GEMINI_IDX % len(GEMINI_FALLBACK_CHAIN)]
+            chain = _get_gemini_chain(_require_key("GEMINI_API_KEY"))
+            model = chain[_ACTIVE_GEMINI_IDX % len(chain)]
         else:
             model = explicit_model or DEFAULT_MODELS.get(provider, "")
         try:
@@ -144,8 +180,9 @@ def call_llm(prompt: str, provider: Optional[str] = None, retries: int = 6) -> s
             if provider == "gemini" and not explicit_model and e.code in (404, 429):
                 # Gunluk kota dolduysa veya model kapaliysa siradaki ucretsiz Gemini Flash modeline gec
                 prev_m = model
-                _ACTIVE_GEMINI_IDX = (_ACTIVE_GEMINI_IDX + 1) % len(GEMINI_FALLBACK_CHAIN)
-                next_m = GEMINI_FALLBACK_CHAIN[_ACTIVE_GEMINI_IDX]
+                chain = _get_gemini_chain(_require_key("GEMINI_API_KEY"))
+                _ACTIVE_GEMINI_IDX = (_ACTIVE_GEMINI_IDX + 1) % len(chain)
+                next_m = chain[_ACTIVE_GEMINI_IDX]
                 wait = 8 if e.code == 429 else 1
                 print(f"  [KOTA/MODEL GECISI] {prev_m} HTTP {e.code} verdi -> {next_m} modeline geciliyor ({wait}s bekleme)...")
                 last = RuntimeError(f"HTTP {e.code}: {detail}")
