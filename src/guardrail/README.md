@@ -131,6 +131,10 @@ etiketler `reports/etiketli_k3*.csv`. 359 benzersiz özet cümlesi kaynağa bak�
   - Bedeli: ~2× yavaş, CONTRADICTION kararı yok (ikili model).
 - **Retriever:** varsayılan `e5_hybrid` oldu (K1'in e5 + Türkçe BM25 hibriti, `hybrid_retrieval.py`). Soyut sette doğru kanıtı
   1. sıraya koyma 0.911 → 0.946; guardrail F1 lexical ile aynı. Eski davranış: `retriever="lexical"`.
+- **Eşdeğer adlar (`aliases.py`, `entity_aliases=True`):** kaynakta "MHP" / "Erdoğan" varken özetteki
+  "Milliyetçi Hareket Partisi" / "Recep Tayyip Erdoğan" artık "kaynakta yok" sayılmıyor (77 grup: parti, ülke,
+  kurum, sık geçen kişi, harf çevirisi farkları). Soyut model (XLSum) ve K3-v1 testinde 10 yanlış alarm düzeldi,
+  4 tesadüfi yakalama kayboldu; A F1 değişmedi (0.788), B 0.838 → 0.832. Ayrıntı: rapor bölüm 7.
 
 ## Bilinen sınırlar (raporda yaz)
 - Kalibrasyon etiketleri **Claude tarafından** hazırlandı (insan doğrulaması şart, bkz. Hafta 11 bölümü).

@@ -66,6 +66,9 @@ class GuardrailConfig:
     # Özetteki özel isim kaynakta hiç geçmiyorsa entailment'ı düşürür
     # (kalibrasyon setinde 30 uydurmanın 7'sini yakaladı; bkz. README).
     check_entities: bool = True
+    # Eşdeğer adlar (Hafta 12): kaynakta "MHP" varken özetteki "Milliyetçi Hareket Partisi",
+    # "Erdoğan" varken "Recep Tayyip Erdoğan" eksik sayılmaz. Liste: aliases.py
+    entity_aliases: bool = True
 
     # --- Ek kural: olumsuzluk koruması (Hafta 12) -----------------------
     # Özetteki olumsuz fiil kaynakta yoksa ama kanıtta aynı fiilin olumlusu varsa (veya tersi)

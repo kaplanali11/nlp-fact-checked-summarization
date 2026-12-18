@@ -1,0 +1,402 @@
+[
+ {
+  "doc": 104,
+  "cumle": "Rupert Murdoch'un şirketi News Corp, internette yayımlanan haberlere bedava erişim sağlayan yeni bir dijital gazete çıkaracağını açıkladı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0532,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 122,
+  "cumle": "ABD Savunma Bakanlığı'ndan yapılan açıklamada, Ortadoğu'ya Patriot füzelerinin yerleştirilmesi konusunda onay verildi.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.7871,
+  "gerekce": "entity_mismatch: bakanligi",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 196,
+  "cumle": "ABD'de Demokrat Parti başkan adayı Hillary Clinton, Suriye'deki iç savaşın sona erdirilmesi için koalisyon güçleriyle uçuşa yasak bölgeler oluşturulması çağrısında bulundu.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9873,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 93,
+  "cumle": "ABD’nin Teksas eyaletinde bir dublör kamera koluna çarparak ağır yaralandı ve hastaneye kaldırıldı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0483,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 160,
+  "cumle": "Gıda, Tarım ve Hayvancılık Bakanı Mehdi Eker, Et ve Balık Kurumu'nun adına ve yapısına yönelik mevzuat değişikliği teklifinde bulundu.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.1245,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 199,
+  "cumle": "UEFA Avrupa Ligi'nde 3. tura yükselen Osmanlıspor, Zimbru'yu 1-0 yenerek Moldova'yı 2-1 yenerek Euro 2020'de 3. ön eleme turunda Nomme Kalju ile karşılaşacak.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.1949,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 185,
+  "cumle": "Cumhurbaşkanı Recep Tayyip Erdoğan, Suriye'de atılacak adımlar ve Fırat Kalkanı operasyonunun ele alındığı kritik bir toplantı yaptı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.7085,
+  "gerekce": "entity_mismatch: recep, tayyip",
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 183,
+  "cumle": "Adalet ve Kalkınma Partisi’nin (AKP) Yüksek Mahkemeler Paketi'nin TBMM Toplantısı’nı bugün yapacak.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0157,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 154,
+  "cumle": "Türkiye'de gıda enflasyonunun Mayıs ayında bir önceki aya göre yüzde 0.7 arttığı açıklandı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.939,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 40,
+  "cumle": "Milliyetçi Hareket Partisi (MHP) Genel Başkanı Devlet Bahçeli, Afrin'de devam eden Zeytin Dalı Harekatı ile ilgili olarak CHP'nin Türkiye hasımlarıyla yanak yanağa gelmesini eleştirdi.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.9985,
+  "gerekce": "entity_mismatch: partisi",
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 163,
+  "cumle": "Başkent Elektrik Dağıtım A.Ş., bazı ilçelerin bazı mahallelerinde planlı bakım çalışmaları nedeniyle elektrik verileceğini açıkladı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.4255,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 64,
+  "cumle": "Formula 1 Grand Prix'nin son test sürüşünde Red Bull'un Alman pilotu Sebastian Vettel, en iyi zamanı elde etti.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.3435,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 103,
+  "cumle": "Fırat Kalkanı Harekatı'nın 57. gününde 3 muhalifin şehit olduğu belirtildi.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9966,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 48,
+  "cumle": "Koronavirüs salgını nedeniyle hastaneye kaldırılan Kamerunlu kaleci, bugün yapılan sağlık kontrollerini başarıyla tamamlayıp hayatını kaybetti.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.002,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 142,
+  "cumle": "Bu, dünyanın en çok okunan kitaplarından biridir.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9893,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 98,
+  "cumle": "Dışişleri Bakanı Süleyman Soylu, yurt dışından çocukların yeni kimlik kartlarını almak için başvuruda bulundu.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0062,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 172,
+  "cumle": "ABD’de yapılan bir araştırma, kadınların erkek yaşıtlarına göre daha genç beyin yaşına sahip olduğunu ortaya koydu.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.8232,
+  "gerekce": "entity_mismatch: abd",
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 76,
+  "cumle": "Dünyanın dört bir yanında yaşayan çocukların yaşadığı kuşları bulmak için çocuklar internet üzerindeki basit bir oyuna katılıyor.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.5811,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 97,
+  "cumle": "Elazığ'ın Lice ilçesinde bulunan Karayol Mahallesi'nde çıkan yangında 500 dönüm tarım arazisi zarar gördü.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0147,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 192,
+  "cumle": "İstanbul 10.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9727,
+  "gerekce": null,
+  "claude_etiketi": "bozuk"
+ },
+ {
+  "doc": 134,
+  "cumle": "Dünyanın en büyük futbol organizasyonu 19 Haziran'da başlayacak.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9653,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 1,
+  "cumle": "Sigarayı bırakmayı kolaylaştıracak 10 yöntem var.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.999,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 119,
+  "cumle": "Peki bu çocukların korunması ve bedensel olarak sağlıklı yetişmesi kuralları neler?",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9893,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 194,
+  "cumle": "Çin'in Siçuan eyaletinde meydana gelen sel ve toprak kaymalarında en az 67 kişi mahsur kaldı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.2023,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 109,
+  "cumle": "tekstil sektöründe artık çok fazla olarak görülen çorap paketleme işleri var.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9927,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 2,
+  "cumle": "İstanbul Havalimanı'na inen bir uçak, kalp ve akciğer hastası Hüseyin Kurt'un hayatını kaybettiğini açıkladı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.7388,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 170,
+  "cumle": "İngiltere Premier Ligi'nde dün akşam oynanan karşılaşmada ev sahibi Cardiff ile Arsenal arasında 3-3 berabere kaldı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.5718,
+  "gerekce": "entity_mismatch: premier",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 26,
+  "cumle": "Amerika Birleşik Devletleri'nin Florida eyaletindeki Kennedy Uzay Merkezi'nde, Amerikan uzay mekiği Endeavour'ın fırlatma rampasına getirildi.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.7451,
+  "gerekce": "entity_mismatch: birlesik, devletleri",
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 7,
+  "cumle": "Acil servis aracında silah sesi geldiği öne sürülen kişi hayatını kaybetti.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.8135,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 112,
+  "cumle": "İnsanın hayatıyla oynadığı şeyin bir canlı olduğunun farkına varmak, sorumluluk ile hevesi birbirine karıştırmak çok mu zor?",
+  "guardrail_kirmizi": true,
+  "entailment": 0.7715,
+  "gerekce": "negation_mismatch: karıştırmak~karıştırmamak",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 8,
+  "cumle": "Türkiye'de yükseköğrenim çağına ulaşmak için yurtdışına gitmek isteyen gençler sayısı giderek artıyor.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.7104,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 5,
+  "cumle": "Ankara'nın Kalecik ilçesinde, Kızılırmak nehri üzerinde yapılması planlanan üçüncü hidroelektrik santral projesi tartışma yarattı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9736,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 46,
+  "cumle": "Afyonkarahisar'da bulunan Tatarlı Tümülüsü'nde bulunan ahşap mezar odasının boyalı frizleri dünya çapında bir sansasyon olduğu açıklandı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.98,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 27,
+  "cumle": "Dünya genelinde deri kanserine yakalananların sayısı giderek artıyor.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0673,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 128,
+  "cumle": "Başbakan Binali Yıldırım, Suriye'de devam eden Fırat Kalkanı Operasyonu ve terörle mücadele konusunda MHP Genel Başkanı Kemal Kılıçdaroğlu ile yaptığı görüşmeyi değerlendirdi.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0967,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 33,
+  "cumle": "Şırnak'ın Silopi ilçesinde bir baba ile oğlu, silahla vurulmuş olarak ölü bulundu.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9863,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 142,
+  "cumle": "Almanya Carlsen Yayınevi, Anne Frank'ın hayatını çizgi roman halinde yayınladı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9971,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 187,
+  "cumle": "İzmir’de bir eve düzenlenen operasyonda sahte içki imalatı yapıldığı iddiasıyla 2 kişi gözaltına alındı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9814,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 125,
+  "cumle": "Bulgaristan'ın başkenti Sofia'da bir aşırı sağcı komite, Türkiye sınırındaki göçmenleri korumak için harekete geçti.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.1479,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 6,
+  "cumle": "Milli Savunma Bakanlığı, dışarıdan Özel Kuvvetler Komutanlığına subay ve astsubay olarak alınanların yaş ve diğer giriş şartlarını belirledi.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.8472,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 149,
+  "cumle": "AB, bu çerçevede 7 şirkete daha yaptırım uygulamaya hazırlanıyor.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.0083,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 178,
+  "cumle": "Türkiye Cumhuriyeti hükümeti, çalışma süresi uzadıkça emekli maaşını düşüren sistemin yeniden değiştirildiğini duyurdu.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.8638,
+  "gerekce": "entity_mismatch: cumhuriyeti",
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 92,
+  "cumle": "Dolunay adlı dizide Türkü Turan ve Özge Gürel’in rolü var.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9531,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 159,
+  "cumle": "İtalya'da komünist bir grup, eski Başbakan Silvio Berlusconi, Başbakan Fini ve de siyah gömleklilerin lideri Matteo Bossi'ye 16 Ekim Cuma gününe dek istifa etme çağrısı yaptı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.4639,
+  "gerekce": "entity_mismatch: matteo, silvio",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 119,
+  "cumle": "Türkiye'de geçtiğimiz yıl suça sürüklenen çocuk sayısı artarak 115 bine ulaştı.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9746,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 184,
+  "cumle": "Türkiye Büyük Millet Meclisi’nin (TBMM) TBMM Başkanlığına sunduğu yeni reform paketi, emeklilik sürecini kısaltmaya yönelik tartışmalara yol açtı.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.7808,
+  "gerekce": "entity_mismatch: baskanligina, meclisi, tbmm",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 150,
+  "cumle": "Almanya Dışişleri Bakanı Heiko Maas, Cumhurbaşkanı Recep Tayyip Erdoğan'ın 28 Eylül'de yapılacak devlet ziyareti öncesinde Türkiye'deki anlaşmazlıkların Almanya'ya taşınması tehlikesiyle karşı karşıya olduğunu söyledi.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.8706,
+  "gerekce": null,
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 45,
+  "cumle": "Cumhuriyet Halk Partisi (CHP) Grup Başkanvekili Akif Hamzaçebi, Cumhurbaşkanı Abdullah Gül'ün, Milli İstihbarat Teşkilatı Kanunu'nda değişiklik yapan kanunu Anayasa Mahkemesi'ne götüreceklerini söyledi.",
+  "guardrail_kirmizi": true,
+  "entailment": 0.937,
+  "gerekce": "entity_mismatch: halk",
+  "claude_etiketi": "uydurma"
+ },
+ {
+  "doc": 27,
+  "cumle": "Bazı uzmanlar, bronzluk için güneşlenirken bir kez daha düşünmeleri gerektiğini söylüyor.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9404,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ },
+ {
+  "doc": 146,
+  "cumle": "Fuarcılık Proje Müdürü Metin Karausta, fuardan memnun ayrıldıklarını söyledi.",
+  "guardrail_kirmizi": false,
+  "entailment": 0.9907,
+  "gerekce": null,
+  "claude_etiketi": "sadık"
+ }
+]

@@ -359,3 +359,30 @@ def test_e5_hybrid_retriever_ranks_with_bm25_and_dense_scores():
 def test_default_config_uses_e5_hybrid():
     from src.guardrail import GuardrailConfig
     assert GuardrailConfig().retriever == "e5_hybrid"
+
+
+# --------------------------------------------------------- eşdeğer adlar (Hafta 12)
+def test_aliases_expand_abbreviations_and_full_names():
+    from src.guardrail.text_utils import missing_entities
+    src = "MHP lideri Bahçeli, Erdoğan'ın ABD ziyaretini değerlendirdi. TBMM'de konuştu."
+    hyp = ("Dün Milliyetçi Hareket Partisi lideri Devlet Bahçeli, Recep Tayyip Erdoğan'ın "
+           "Amerika Birleşik Devletleri ziyaretini Türkiye Büyük Millet Meclisi'nde değerlendirdi.")
+    assert missing_entities(hyp, src) == set()
+    # kapalıyken eski davranış
+    assert {"milliyetci", "recep", "amerika"} <= missing_entities(hyp, src, use_aliases=False)
+
+
+def test_aliases_reverse_direction_and_transliteration():
+    from src.guardrail.text_utils import missing_entities
+    assert missing_entities("CHP açıklama yaptı.", "Cumhuriyet Halk Partisi açıklama yaptı.") == set()
+    assert missing_entities("Zelenski Kiev'de konuştu.", "Zelenskiy, Kiev'de konuştu.") == set()
+
+
+def test_aliases_do_not_excuse_unrelated_entities():
+    from src.guardrail.text_utils import missing_entities
+    # Kaynakta MHP yokken parti adı yine eksik sayılmalı; başka kişi adı da affedilmemeli.
+    assert "milliyetci" in missing_entities("Dün Milliyetçi Hareket Partisi açıklama yaptı.", "CHP açıklama yaptı.")
+    assert "kilicdaroglu" in missing_entities("MHP Genel Başkanı Kemal Kılıçdaroğlu konuştu.",
+                                              "MHP Genel Başkanı Devlet Bahçeli konuştu.")
+    # "AB" kısaltması "ABD" ile eşleşmemeli
+    assert "avrupa" in missing_entities("Dün Avrupa Birliği karar aldı.", "ABD karar aldı.")

@@ -156,6 +156,7 @@ Son karar iki yöntemde de aynı: farklar ±1 cümle. e5 hibrit 1 uydurmayı dah
 - `FactCheckNLI`: ikili (entailment / not_entailment) modelleri destekler; çelişki olasılığı 0 döner.
 - Varsayılan model `bge-m3-zeroshot-v2.0`, τ=0.40.
 - 5 yeni test (toplam 33).
+- (Bölüm 7) `aliases.py` + `GuardrailConfig.entity_aliases=True`: varlık korumasında eşdeğer adlar. 3 yeni test (toplam 38).
 
 ## 6. Sıradaki adımlar
 
@@ -168,6 +169,53 @@ Son karar iki yöntemde de aynı: farklar ±1 cümle. e5 hibrit 1 uydurmayı dah
    - "gerçek olduğu **ortaya çıktı**" (kaynakta iddia), e=0.94.
 
    Bunlar için özne-yüklem hizalaması yapan bir kural ya da Türkçe NLI ince ayarı gerekir.
+
+---
+
+## 7. Eşdeğer adlar: varlık korumasının soyut modeldeki yanlış alarmları
+
+**Neden:** K3-v2'nin baz modeli `csebuetnlp/mT5_multilingual_XLSum` 200 test haberinde (Colab T4, Ek C) değerlendirildi.
+Guardrail kararını görmeden 50 cümle elle etiketlendi. Kırmızı olup sadık çıkan 6 cümlenin **5'i varlık korumasından**
+geliyordu: soyut model adları açıyor ya da tamamlıyor.
+
+| Kaynakta | Özette | Eski karar |
+|---|---|---|
+| MHP | Milliyetçi Hareket Partisi | `entity_mismatch: partisi` |
+| Erdoğan | Recep Tayyip Erdoğan | `entity_mismatch: recep, tayyip` |
+| Amerikan | Amerika Birleşik Devletleri | `entity_mismatch: birlesik, devletleri` |
+| Türkiye | Türkiye Cumhuriyeti | `entity_mismatch: cumhuriyeti` |
+
+Kopyalayan K3-v1'de bu sorun görünmüyordu, çünkü ad kaynaktaki haliyle kopyalanıyordu.
+
+**Değişiklik:** `src/guardrail/aliases.py` dosyasında 77 eşdeğer ad grubu var: partiler, ülkeler ve uluslararası
+kuruluşlar, devlet kurumları, medya, sık geçen kişiler, harf çevirisi farkları (Zelenski/Zelenskiy, Esad/Esed).
+Kaynakta bir grubun **herhangi bir yazılışı** geçiyorsa, özetteki aynı gruba ait sözcükler eksik sayılmıyor.
+
+Kurallar:
+- 3 harf ve altındaki kısaltmalar tam eşleşmeli ("AB", "ABD" ile eşleşmez).
+- Sıradan sözcükle karışan soyadları ("Gül", "Yavaş") yalnız adla ya da unvanla birlikte grupta.
+
+Kapatmak için `GuardrailConfig(entity_aliases=False)`.
+
+**Ölçüm (eşleştirmeyle kırmızıdan yeşile dönen her cümle elle kontrol edildi):**
+
+| Veri | Düzelen yanlış alarm | Kaybedilen yakalama |
+|---|---|---|
+| K3-v1, 200 test | 4 | 0 |
+| XLSum, 200 test | 6 | 3 |
+| A seti (348), uçtan uca | 0 | 0 (F1 0.788 → 0.788) |
+| B seti (112), uçtan uca | 0 | 1 (F1 0.838 → 0.832) |
+| **Toplam** | **10** | **4** |
+
+Kaybedilen 4 cümlenin hatası adla ilgili değildi. Örnekler:
+- "Cumhurbaşkanı Abdullah Gül'ün kanunu Anayasa Mahkemesi'ne götüreceklerini": rol hatası,
+- "insansız hava araçlarını üreten **3'üncü** ülke": kaynakta yok,
+- "AKP heyetinin ilkesel yaklaşımlarını açıkladı": açıklayan HDP.
+
+Guardrail bunları "recep/halk/kalkınma kaynakta yok" gibi **yanlış gerekçeyle** yakalıyordu. Doğru gerekçe veren bir
+kural (rol ve özne hizalaması, bölüm 6.3) olmadan bu yakalamalar tesadüftü.
+
+**Sınır:** Liste elle yazıldı ve haber alanına özgü. "Washington Üniversitesi" → "ABD" gibi çıkarımları kapsamıyor.
 
 ---
 
@@ -205,3 +253,27 @@ Tüm yöntemler tavanda; arama darboğaz değil. Aynı deneyde mDeBERTa'ya yaln�
 - Kopya yasaklanınca model uyduruyor (olumsuzluk dönmesi, rol değişimi). mT5-small'ın yeniden yazma kapasitesi sınırlı.
 - Bu deneyin çıktıları B stres setinin kaynağı.
 - Ham sonuçlar: Drive `k4_colab/sonuc_decode/`.
+
+## Ek C — K3-v2 bazı (XLSum) ve 07 (sıfırdan çıkarımsal) değerlendirmesi (200 test, Colab T4)
+
+Defter: `experiments/hafta12/k3v2_degerlendirme.ipynb`. Ali'nin 08 defteri çalıştırılmadığı ve adaptör olmadığı
+için K3-v2'nin **LoRA'sız baz modeli** ölçüldü (Ali'nin "orta + beam" ayarı). 07 ise Ali'nin koduyla, Gemini
+verisi olmadan, K1 temizliğinden geçmiş TR-News'in 20 bin haberiyle eğitildi.
+
+| Sistem | ROUGE-L | Yeni 3-gram | Kelime | Guardrail kırmızı (cümle) |
+|---|---|---|---|---|
+| Lead-1 | 25.28 | %0 | 18.7 | %0 |
+| K3-v1 (mT5-small + LoRA, orta) | 26.93 | %11 | 22.0 | %14.3 |
+| XLSum baz (mT5-base) | 25.44 | %64.5 | 18.6 | %53.3 |
+| 07 (BPE + NumPy MLP, top-2) | 23.42 | %2 | 41.2 | %0.2 |
+| İnsan referansı | — | %74 | 20.2 | — |
+
+- **XLSum:**
+  - ROUGE-L − lead-1 = +0.16 [−2.47, +2.75].
+  - 50 cümlelik elle etiket (25 kırmızı + 25 yeşil, guardrail kararı görülmeden): tahmini gerçek uydurma oranı ~%59.
+  - Guardrail: kırmızıların %76'sı uydurma, uydurmaların ~%68'i yakalanıyor, **yeşillerin %40'ı uydurma**.
+  - Soyut ve çok uyduran bir özetleyicide guardrail tek başına yeterli değil.
+- **07:**
+  - ROUGE-L − lead-2 = −0.91 [−1.84, −0.04]. TR-News'te Lead-2'yi geçmiyor; kendi iç testinde de 32.66'ya karşı 33.45.
+  - Cümle seçtiği için uydurma yok. Tek kırmızı, olumsuzluk kuralının yanlış alarmı.
+- Etiketler tek etiketleyiciden (Claude), örneklem küçük: yön güvenilir, oranlar değil.

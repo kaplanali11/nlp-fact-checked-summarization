@@ -101,11 +101,43 @@ def _required_prefix(e: str) -> int:
 _CURRENCY = {"tl", "ytl", "try", "lira", "usd", "eur", "euro", "dolar"}
 
 
-def missing_entities(hypothesis: str, source: str) -> Set[str]:
-    """Özetteki, kaynakta karşılığı olmayan özel isim adayları."""
+def _tok_in(t: str, bases) -> bool:
+    # 3 harf ve altı (kısaltmalar: AB, BM, TC) tam eşleşmeli: "ab" ile "abd" eşleşmesin.
+    need = len(t) if len(t) <= 3 else _required_prefix(t)
+    return any(_lcp(s, t) >= need and (len(t) > 3 or s == t) for s in bases)
+
+
+def _alias_groups():
+    from .aliases import ALIAS_GROUPS
+    return [[tuple(_ent_base(w) for w in _TOK.findall(p)) for p in g] for g in ALIAS_GROUPS]
+
+
+_ALIASES = None
+
+
+def alias_excused(source_bases: Set[str]) -> Set[str]:
+    """Kaynakta herhangi bir yazılışı geçen eşdeğer-ad gruplarının tüm sözcükleri."""
+    global _ALIASES
+    if _ALIASES is None:
+        _ALIASES = _alias_groups()
+    out: Set[str] = set()
+    for group in _ALIASES:
+        if any(all(_tok_in(t, source_bases) for t in phrase) for phrase in group):
+            out.update(t for phrase in group for t in phrase)
+    return out
+
+
+def missing_entities(hypothesis: str, source: str, use_aliases: bool = True) -> Set[str]:
+    """Özetteki, kaynakta karşılığı olmayan özel isim adayları.
+
+    use_aliases: kaynakta "MHP" geçiyorsa özetteki "Milliyetçi Hareket Partisi" gibi
+    eşdeğer yazılışlar eksik sayılmaz (bkz. aliases.py).
+    """
     src = {_ent_base(t) for t in _TOK.findall(source or "")}
+    excused = alias_excused(src) if use_aliases else set()
     return {e for e in extract_entities(hypothesis) if e not in _CURRENCY
-            and not any(_lcp(s, e) >= _required_prefix(e) for s in src)}
+            and not any(_lcp(s, e) >= _required_prefix(e) for s in src)
+            and not any(_lcp(x, e) >= _required_prefix(e) for x in excused)}
 
 
 # --------------------------------------------------------- olumsuzluk koruması

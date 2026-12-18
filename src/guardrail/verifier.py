@@ -114,7 +114,7 @@ class GuardrailVerifier:
                 reason = "numeric_mismatch: " + ", ".join(sorted(missing))
 
         if cfg.check_entities and verdict == Verdict.ENTAILMENT:
-            ents = missing_entities(hyp, source)
+            ents = missing_entities(hyp, source, use_aliases=cfg.entity_aliases)
             if ents:
                 verdict = Verdict.NEUTRAL
                 confidence = 1.0
