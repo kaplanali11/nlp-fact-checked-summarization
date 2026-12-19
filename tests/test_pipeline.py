@@ -139,7 +139,8 @@ def test_lazy_order_and_variant_arguments(tiny_mt5):
 
 def test_limit_and_k1_hook(tiny_mt5):
     tiny_mt5.max_input_length = 6
-    r, = p.run_pipeline(SOURCE, "v1", verify=False)
+    # Even a custom chunker must respect the actual tokenizer limit.
+    r, = p.run_pipeline(SOURCE, "v1", verify=False, chunker=lambda text, *_: [text])
     assert not r["ok"] and "chunker" in r["error"]
     tiny_mt5.model.generate.assert_not_called()
     raw = [SimpleNamespace(text="İzmir'de kütüphane açıldı."), "Binlerce kitap var. Salonlar ücretsiz."]
@@ -181,3 +182,91 @@ def test_cli_keeps_loading_messages_out_of_json(monkeypatch, capsys):
     assert p.main() == 0
     io = capsys.readouterr()
     assert "Loading verifier" in io.err and json.loads(io.out)["ok"]
+
+
+def test_clean_input_before_summary_and_verification():
+    guard = checker()
+    dirty = "<p>İzmir'de   kütüphane açıldı.</p>  https://example.org\n a@example.org"
+    clean = "İzmir'de kütüphane açıldı."
+    row, = p.run_pipeline(dirty, "textrank", verifier=guard, reference=dirty)
+    guard.verify.assert_called_once_with(clean, clean)
+    assert row["ok"] and row["summary"] == clean and row["chunking"] is None
+    assert row["metrics"]["ROUGE-1"] == 1.0
+
+
+def test_scratch_receives_clean_text_and_title(monkeypatch):
+    model = Mock()
+    model.summarize.return_value = SOURCE
+    monkeypatch.setattr(p, "_check_files", lambda name: name)
+    monkeypatch.setattr(p, "_load_model", lambda *args: model)
+    row, = p.run_pipeline(f"<b>{SOURCE}</b>", "from_scratch", title="<h1>Haber</h1>", verify=False)
+    model.summarize.assert_called_once_with(SOURCE, title="Haber", top_k=2)
+    assert row["ok"] and row["chunking"] is None
+
+
+@pytest.mark.parametrize("raw", ["<p> </p>", "https://example.org", "a@example.org"])
+def test_reject_empty_after_cleaning(raw):
+    with pytest.raises(ValueError, match="Temizleme"):
+        p.run_pipeline(raw, "v2")
+
+
+def test_invalid_chunk_mode():
+    with pytest.raises(ValueError, match="chunk_mode"):
+        p.run_pipeline(SOURCE, chunk_mode="bad")
+
+
+@pytest.fixture
+def long_news(tiny_mt5):
+    from src.utils.chunker import DummyTokenizer
+
+    class Tokenizer(DummyTokenizer):
+        def __call__(self, text, **kwargs):
+            if kwargs.get("return_tensors"):
+                return SimpleNamespace(to=lambda device: {"input_ids": [text]})
+            return super().__call__(text, **kwargs)
+
+        def batch_decode(self, ids, **kwargs):
+            return ids
+
+    tiny_mt5.tokenizer = Tokenizer()
+    tiny_mt5.max_input_length = 16
+    return ("Bugün hava çok güzel ve deniz sakin kaldı. "
+            "Yarın sert bir rüzgar ve yağmur bekleniyor.")
+
+
+@pytest.mark.parametrize("model", ["v1", "v2", "v2_best4"])
+def test_default_k1_lead_checks_entire_article(tiny_mt5, long_news, model):
+    guard = checker()
+    tiny_mt5.model.generate.return_value = ["Bugün hava güzel."]
+    row, = p.run_pipeline("<p>" + long_news + "</p>", model, verifier=guard)
+    assert row["ok"], row["error"]
+    info = row["chunking"]
+    assert info["mode"] == "lead" and info["lead_only"] and info["part_count"] == 1
+    assert info["token_counts"][0] <= info["max_tokens"] == 16
+    guard.verify.assert_called_once_with(long_news, "Bugün hava güzel.")
+    generated_from = tiny_mt5.model.generate.call_args.kwargs["input_ids"][0][0]
+    assert generated_from == long_news.split(". ")[0] + "."
+
+
+@pytest.mark.parametrize("model", ["v1", "v2", "v2_best4"])
+def test_k1_all_parts_and_final_report(tiny_mt5, long_news, model):
+    guard = checker()
+    tiny_mt5.model.generate.side_effect = [["Hava güzel"], ["Yağmur bekleniyor."]]
+    row, = p.run_pipeline(long_news, model, verifier=guard, chunk_mode="all")
+    assert row["ok"], row["error"]
+    info = row["chunking"]
+    assert info["mode"] == "all" and not info["lead_only"] and info["part_count"] == 2
+    assert max(info["token_counts"]) <= 16
+    parts = [c.kwargs["input_ids"][0][0] for c in tiny_mt5.model.generate.call_args_list]
+    assert " ".join(parts) == long_news
+    assert row["report"]["n_sentences"] == 2
+    guard.verify.assert_called_with(long_news, "Hava güzel. Yağmur bekleniyor.")
+
+
+def test_exact_boundary_and_oversized_sentence(long_news, tiny_mt5):
+    short = " ".join(["Haber"] * 15)
+    pieces, info = p._parts(short, tiny_mt5, None, "lead")
+    assert pieces == [short] and info["token_counts"] == [16] and not info["lead_only"]
+    long = " ".join(["Haber"] * 48)
+    pieces, info = p._parts(long, tiny_mt5, None, "all")
+    assert " ".join(pieces) == long and max(info["token_counts"]) <= 16

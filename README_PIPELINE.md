@@ -44,6 +44,8 @@ for row in iter_pipeline(haber, models=secim, length="orta"):
     if not row["ok"]:
         print(row["model"], row["error"])
         continue
+    if row["chunking"] and row["chunking"]["lead_only"]:
+        print("Özet yalnızca haberin ilk bölümünden üretildi.")
     print(row["model"], row["summary"], row["elapsed_s"])
     report = row["report"]
     if report:
@@ -58,23 +60,33 @@ K4 varsayılan olarak E5 + BM25 ile kanıt arar ve `MoritzLaurer/bge-m3-zeroshot
 
 `reference` verilirse `metrics` içinde tek özet için ROUGE-1/2/L ve BLEU (0–1) hesaplanır. Aksi halde `metrics=None`. Toplu karşılaştırmada K2'nin `compare_models.py` aracını kullanın. `candidates` tek parçalı Best-of-4 çağrısında benzersiz adayları taşır. Bu listede K3'ün `nli_faithfulness` alanı 0–100 ölçeğindedir.
 
-## K1 için uzun metin bağlantısı
+## K1 entegrasyonu
 
-Bu dalda K1'in temizleme ve parçalama akışı otomatik çalışmaz. mT5 giriş sınırı özel tokenlar dahil 1024'tür. Sınır aşılırsa o model hata döndürür. K1'in `src/utils/chunker.py` modülü eklendiğinde aşağıdaki bağlantıyı kullanabilirsiniz.
+`src.pipeline` artık K1'in `clean_text` fonksiyonunu çağırır. HTML etiketleri, bağlantılar, e-posta adresleri ve gereksiz boşluklar temizlenir. Temizlemeden sonra metin boşsa kullanıcıdan haber metni istenir. Tek cümlelik haberler geçerlidir. Başlık ve varsa referans özet de temizlenir. Eğitim verisi indirilmez.
+
+TextRank ve From Scratch temizlenmiş haberin tamamını alır. V1, V2 ve V2 Best-of-4 için K1'in `SentenceChunker` sınıfı ilgili modelin tokenizer'ı ile çalışır. Giriş bütçesi özel tokenlar dahil 1024'tür. Normalde cümle bütünlüğü korunur. Tek başına bütçeyi aşan cümle gerekirse bölünür.
+
+| Seçim | Davranış |
+| --- | --- |
+| `lead` (varsayılan) | K1'in haberler için önerdiği ayar. Metin sığarsa tümü, sığmazsa yalnızca baştaki ilk parça özetlenir. |
+| `all` | Tüm parçalar örtüşme olmadan sırayla özetlenir. Birebir tekrar eden parça özetleri çıkarılır. Uzunluk hedefi her parçaya uygulanır. |
+
+K4 nihai özeti her iki modda da temizlenmiş **tam haber** üzerinden kendi kanıt arama yöntemiyle denetler. Best-of-4 tek parçada adayları tam haberle denetler. Çok parçalı kullanımda önce her parçada yerel seçim yapılır, sonra birleştirilmiş özet haberin tamamıyla tekrar denetlenir. Çok parçalı sonuçlarda `candidates` boş kalır.
+
+K5 için `row["chunking"]` mT5 çıktılarında `mode`, `part_count`, `token_counts`, `max_tokens` ve `lead_only` içerir. Diğer modellerde değeri `None` olur. `lead_only` doğruysa arayüzde özetin haberin başından üretildiğini belirtin. `part_count` modele gönderilen parça sayısıdır. `chunker(text, tokenizer, limit)` parametresi verilirse özel fonksiyon önceliklidir.
 
 ```python
-from src.utils.chunker import SentenceChunker
 from src.pipeline import run_pipeline
-
-def k1_chunks(text, tokenizer, limit):
-    return SentenceChunker(tokenizer, max_tokens=limit, overlap_sentences=0).chunk_text(text)
-
-def summarize_long_article(clean_text):
-    return run_pipeline(clean_text, ["v1"], chunker=k1_chunks)
+rows = run_pipeline(haber, ["v1", "v2"], length="kisa", chunk_mode="all")
 ```
 
-Parçalar metin veya `.text` alanı olan nesne olabilir. Aynı parça özetleri tekilleştirilir. Birleştirilen özet, haberin tamamıyla kontrol edilir. Uzunluk hedefi parça başına uygulanır.
+Proje kökünde, UTF-8 haber dosyanızın yolunu vererek deneyin.
+
+```powershell
+python -m src.pipeline --file haber.txt --models v1 --length kisa --chunk-mode all
+python -m src.utils.chunker --self-test --model dummy
+```
 
 ## Sürüm kapsamı
 
-Taban `main@30a8f25`. K2 `feature/baseline-rouge@bdb4fcb` birleştirildi. K3 `feature/summarizer-t5@33a4c6c` ve K4 `feat/guardrail@6d2b10b` dallarından çalıştırma için gereken kaynak dosyalar alındı. Eğitim defterleri ve ağırlıklar bu aktarımın dışında. K4'ün kendi `src/guardrail/pipeline.py` dosyası korundu. K1'in `src/utils` dosyaları ve K5'in `app/` klasörü ana daldaki haliyle duruyor.
+Taban `main@30a8f25`. K2 `feature/baseline-rouge@bdb4fcb` birleştirildi. K3 `feature/summarizer-t5@33a4c6c` ve K4 `feat/guardrail@6d2b10b` dallarından çalıştırma için gereken kaynak dosyalar alındı. Eğitim defterleri ve ağırlıklar bu aktarımın dışında. K4'ün kendi `src/guardrail/pipeline.py` dosyası korundu. K1'in `feature/data-pipeline@95555a9` dalından Melih'in `src/utils/chunker.py` dosyası alındı. `src/utils/cleaning.py` zaten aynı sürümdeydi. İki dosya da orijinal halleriyle kullanılıyor. Eğitim için kullanılan veri yükleyici ve K5'in `app/` klasörü bu güncellemede değiştirilmedi.
