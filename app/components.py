@@ -26,16 +26,18 @@ def icon(name: str, size: int = 22) -> str:
     )
 
 
-# K4 etiketleri -> arayüz durumu
-STATUS = {
-    "entailment": ("green", "Destekleniyor"),
-    "contradiction": ("red", "Çelişiyor"),
-    "neutral": ("amber", "Belirsiz"),
+# K4 raporu (src/guardrail/schemas.py) -> arayüz durumu.
+# Renk her zaman K4'ün "ui_color" alanından gelir; metin "verdict" alanından.
+VERDICT_TEXT = {
+    "entailment": "Destekleniyor",
+    "neutral": "Desteklenmiyor",
+    "contradiction": "Çelişiyor",
 }
 
 
-def status_of(label: str):
-    return STATUS.get(str(label).lower(), ("amber", "Belirsiz"))
+def verdict_view(item: dict):
+    color = "green" if item.get("ui_color") == "green" else "red"
+    return color, VERDICT_TEXT.get(item.get("verdict"), str(item.get("verdict", "")))
 
 
 def page_head(ico: str, title: str, subtitle: str) -> str:
@@ -48,7 +50,7 @@ def page_head(ico: str, title: str, subtitle: str) -> str:
 
 def stat_cards(items: list, cols: int = 4) -> str:
     """items: [(renk, ikon, etiket, değer), ...]"""
-    cls = "hn-stats three" if cols == 3 else "hn-stats"
+    cls = {3: "hn-stats three", 2: "hn-stats three two"}.get(cols, "hn-stats")
     cards = "".join(
         f'<div class="hn-stat {color}"><div class="ico">{icon(ico, 24)}</div>'
         f'<div style="min-width:0"><div class="lbl">{escape(label)}</div><div class="val">{escape(str(value))}</div></div></div>'
@@ -61,8 +63,9 @@ def card_title(ico: str, title: str) -> str:
     return f'<div class="hn-card-title">{icon(ico, 22)}<span>{escape(title)}</span></div>'
 
 
-def badge(label: str, confidence=None, row: bool = False) -> str:
-    color, text = status_of(label)
+def badge(item: dict, row: bool = False, show_conf: bool = True) -> str:
+    color, text = verdict_view(item)
+    confidence = item.get("confidence") if show_conf else None
     conf = ""
     if confidence is not None:
         conf = f'<span class="hn-conf">Güven: %{float(confidence) * 100:.1f}</span>'
@@ -70,12 +73,16 @@ def badge(label: str, confidence=None, row: bool = False) -> str:
             f'<span class="dot"></span>{text}</span>{conf}</span>')
 
 
+def plain_badge(color: str, text: str) -> str:
+    return f'<span class="hn-badge {color}"><span class="dot"></span>{escape(text)}</span>'
+
+
 def ratio_badge(value: float) -> str:
     color = "green" if value >= 70 else ("amber" if value >= 40 else "red")
     return f'<span class="hn-badge {color}">%{value:.1f}</span>'
 
 
-def table(headers: list, rows: list, num_cols=(), badge_cols=(), nowrap_cols=(), compact=False, highlight_rows=()) -> str:
+def table(headers: list, rows: list, num_cols=(), badge_cols=(), nowrap_cols=(), compact=False, highlight_rows=(), trunc_cols=()) -> str:
     """rows içindeki hücreler HTML olarak kabul edilir; düz metinleri çağıran escape etmelidir."""
     th = "".join(
         f'<th class="{"num" if i in num_cols else ("w-badge" if i in badge_cols else "")}">{escape(h)}</th>'
@@ -86,6 +93,10 @@ def table(headers: list, rows: list, num_cols=(), badge_cols=(), nowrap_cols=(),
         tds = ""
         for i, cell in enumerate(r):
             cls = "num" if i in num_cols else ("w-badge" if i in badge_cols else ("nw" if i in nowrap_cols else ""))
+            if i in trunc_cols:
+                cls = "trunc"
+                cell = f'<span title="{cell}">{cell}</span>'
+
             tds += f'<td class="{cls}">{cell}</td>'
         body += f'<tr class="{"hl" if ri in highlight_rows else ""}">{tds}</tr>'
     wrap = "hn-table-wrap hn-compact" if compact else "hn-table-wrap"

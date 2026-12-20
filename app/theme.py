@@ -329,5 +329,62 @@ table.hn-table td.num, table.hn-table th.num {{ width:1%; }}
     display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
 .hn-step b {{ display:block; color:{c['text']}; margin-bottom:3px; }}
 .hn-step span {{ color:{c['muted']}; line-height:1.55; font-size:14.5px; }}
+
+.hn-note {{ border-radius:10px; padding:10px 14px; font-size:14px; line-height:1.55; border-left:4px solid; margin: 0; }}
+.hn-note.red   {{ background:{c['red_soft']};   border-color:{c['red']};   color:{c['text']}; }}
+.hn-note.amber {{ background:{c['amber_soft']}; border-color:{c['amber']}; color:{c['text']}; }}
+.hn-note.blue  {{ background:{c['primary_soft']}; border-color:{c['primary']}; color:{c['text']}; }}
+.hn-note .mono, .mono {{ font-family: ui-monospace, monospace; font-size: 12.5px; word-break: break-word; }}
+.hn-small {{ font-size: 12.5px; color:{c['muted']}; word-break: break-word; }}
+.hn-evidence {{ margin-top:8px; font-size:13.5px; color:{c['muted']}; line-height:1.55;
+    border-top:1px dashed {c['border']}; padding-top:7px; }}
+.hn-evidence b {{ color:{c['text']}; }}
+.hn-ev-reason {{ margin-top:4px; font-size:12.5px; color:{c['amber_text']}; }}
+.hn-probs {{ margin-top:4px; font-size:12px; color:{c['muted']}; font-family: ui-monospace, monospace; }}
+
+/* Çoklu seçim, metin kutusu, segment kontrolü, durum kutusu */
+[data-testid="stMultiSelect"] [role="group"], [data-testid="stMultiSelect"] > div > div:has(input) {{
+    background: {c['surface_alt']} !important; border-color: {c['border']} !important; border-radius: 10px !important;
+}}
+[data-testid="stMultiSelect"] input {{ color: {c['text']} !important; background: transparent !important; }}
+[data-testid="stTextInputRootElement"] input {{ background: transparent !important; color: {c['text']} !important; }}
+[data-testid="stButtonGroup"] button {{ border-radius: 8px !important; min-height: 38px; }}
+[data-testid="stExpander"] [data-testid="stExpanderDetails"] [data-testid="stMarkdownContainer"] p {{ color: {c['text']}; }}
+
+[data-testid="stMultiSelect"] [data-tag] {{
+    background: {c['primary_soft']} !important; border: 1px solid {c['primary']} !important; border-radius: 8px !important;
+}}
+[data-testid="stMultiSelect"] [data-tag] span {{ color: {c['primary']} !important; font-weight: 600; }}
+[data-testid="stMultiSelect"] [data-tag] button svg {{ fill: {c['primary']} !important; color: {c['primary']} !important; }}
+[data-testid="stMultiSelect"] button svg {{ fill: {c['muted']}; }}
+[data-testid="stMultiSelectDropdown"] {{
+    background: {c['surface']} !important; border: 1px solid {c['border']} !important;
+    border-radius: 10px !important; box-shadow: 0 10px 30px rgba(0,0,0,.18) !important;
+}}
+[data-testid="stMultiSelectDropdown"] [role="listbox"], [data-testid="stMultiSelectDropdown"] [role="option"] {{
+    background: {c['surface']} !important; color: {c['text']} !important;
+}}
+[data-testid="stMultiSelectDropdown"] [role="option"] * {{ color: {c['text']} !important; }}
+[data-testid="stMultiSelectDropdown"] [role="option"][data-focused="true"],
+[data-testid="stMultiSelectDropdown"] [role="option"][data-hovered="true"] {{ background: {c['primary_soft']} !important; }}
+[data-testid="stButtonGroup"] button {{
+    background: {c['surface']} !important; border: 1px solid {c['border']} !important;
+}}
+[data-testid="stButtonGroup"] button p {{ color: {c['text']} !important; font-weight: 500; }}
+[data-testid="stButtonGroup"] button[data-selected="true"] {{
+    background: {c['primary_soft']} !important; border-color: {c['primary']} !important;
+}}
+[data-testid="stButtonGroup"] button[data-selected="true"] p {{ color: {c['primary']} !important; font-weight: 700; }}
+
+.hn-stats.three.two {{ grid-template-columns: repeat(2, minmax(0,1fr)); }}
+[data-testid="stTooltipIcon"] svg {{ fill: none !important; stroke: {c['muted']} !important; color: {c['muted']} !important; }}
+[data-testid="stTooltipIcon"] button {{ background: transparent !important; }}
+[data-testid="stStatusWidget"], [data-testid="stExpander"] details summary svg {{ color: {c['muted']}; }}
+
+table.hn-table td.trunc {{ max-width: 0; width: 45%; }}
+table.hn-table td.trunc span {{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+[class*="st-key-card_a2"] [data-testid="stTabs"] [role="tablist"] {{ flex-wrap: wrap; }}
+[class*="st-key-card_a2"] [data-testid="stTab"] {{ flex: 1 1 auto; }}
+[class*="st-key-card_a2"] [data-testid="stTabs"] button[aria-label*="croll"], [data-testid="stTabs"] [data-testid="stTabScrollButton"] {{ display:none !important; }}
 </style>
 """
