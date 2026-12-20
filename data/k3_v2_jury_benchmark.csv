@@ -1,7 +1,0 @@
-﻿Sistem,Yeni 3-gram (% Soyutlama),Lead-1 Kopya (%),K4 NLI Sadakat (%),Sayı Sadakati (%),ROUGE-1,ROUGE-2,ROUGE-L,BLEU-4,Ort. Kelime
-1) Lead-1 Baseline (İlk Cümle),0.0,91.7,100.0,100.0,31.79,19.23,29.26,15.39,20.2
-2) Lead-2 Baseline (İlk 2 Cümle),0.0,53.3,100.0,100.0,29.46,17.64,26.0,10.7,39.4
-3) K3-v1 (mt5-small LoRA - Eski),9.1,52.5,87.9,96.7,33.16,20.1,29.9,15.8,21.6
-4) K3-v2 (mT5-base + FFN LoRA),28.0,39.2,85.0,96.7,33.44,18.49,30.22,14.98,20.6
-5) K3-v2 + K4 Best-of-4 [Canlı Demo],31.7,38.4,90.3,96.7,33.77,18.38,30.38,14.2,21.3
-6) İnsan Referans Özeti (Tavan),71.8,20.4,53.6,86.7,100.0,100.0,100.0,100.0,20.4
