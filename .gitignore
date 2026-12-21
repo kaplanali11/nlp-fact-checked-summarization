@@ -16,3 +16,12 @@ hf_cache/
 data/*.csv
 data/*.jsonl
 data/*.arrow
+
+# Local pipeline assets. Never commit weights, handoffs or environments.
+models/
+src/from_scratch/artifacts/*
+!src/from_scratch/artifacts/.gitkeep
+.venv/
+.pytest_cache/
+*.bundle
+*k3*handoff*.zip
