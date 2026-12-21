@@ -15,7 +15,53 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m src.pipeline --demo --models textrank v1 --length kisa
 ```
 
+Bu dosya hem `src.pipeline` hem de Streamlit arayüzü için gereken paketleri kurar.
+
 `--check` yerel K3 dosyalarının varlığını ve adaptörün baz model adını denetler. Model yüklemez. İnternet erişimini, K4'ü ve ağırlıkların içeriğini test etmez. Testler için büyük model indirmek gerekmez. İlk gerçek çalıştırmada Hugging Face üzerinden ilgili baz model ve doğrulama modelleri indirilir. Bellek sınırlıysa modelleri tek tek, ayrı süreçlerde çalıştırın.
+
+## Sıfırdan klonlayanlar için
+
+Model ağırlıkları Git'te tutulmaz (`models/` klasörü `.gitignore` içinde). Kodu klonlamak tek başına yeterli değildir. Yeniden eğitim gerekmez, ancak aşağıdaki dosyalar elle yerleştirilmelidir. Dosyaları ekipten (K3 paketleri) alın.
+
+1. Kodu alın ve paketleri kurun:
+
+   ```powershell
+   git clone https://github.com/kaplanali11/nlp-fact-checked-summarization
+   cd nlp-fact-checked-summarization
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements-pipeline.txt
+   ```
+
+2. Model dosyalarını yerleştirin:
+
+   | Model | Gerekli dosyalar | Kaynak | Hedef klasör |
+   | --- | --- | --- | --- |
+   | V1 | `adapter_config.json`, `adapter_model.safetensors` | K3 V1 paketi | `models/k3_v1_lora_adapter/` |
+   | V2 | `adapter_config.json`, `adapter_model.safetensors` | K3 V2 paketi (`k3_v2_mt5base_handoff.zip`) | `models/k3_v2_lora_adapter/` |
+   | From Scratch | `vocab.json`, `idf.json`, `model_mlp.npz` | K3 From Scratch çıktıları | `models/from_scratch/` |
+   | TextRank | — | gerekmez | — |
+
+   From Scratch dosyaları yoksa model bir kez eğitilebilir (CPU'da yaklaşık 10 dakika):
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m src.utils.cleaning --output-dir data
+   .\.venv\Scripts\python.exe -m src.from_scratch.train_from_scratch --k1-csv data/train_clean.csv --max-rows 20000 --vocab-size 5000 --hidden 32 --epochs 150 --out-dir models/from_scratch
+   ```
+
+3. Kontrol edin. `--check` her model için `ok` döndürmelidir. Eksik dosya varsa adını yazar.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m pytest -q
+   .\.venv\Scripts\python.exe -m src.pipeline --check
+   ```
+
+4. Arayüzü açın. Tarayıcıda `http://localhost:8501` açılır.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m streamlit run app/app.py
+   ```
+
+İlk çalıştırmada baz modeller ve doğrulama modelleri Hugging Face'ten indirilir (toplam yaklaşık 6–7 GB, bir kez). GPU önerilir. CPU'da V2 ve V2 Best-of-4 özet başına dakikalar sürebilir.
 
 ## Model seçimi ve dosyalar
 
@@ -89,4 +135,4 @@ python -m src.utils.chunker --self-test --model dummy
 
 ## Sürüm kapsamı
 
-Taban `main@30a8f25`. K2 `feature/baseline-rouge@bdb4fcb` birleştirildi. K3 `feature/summarizer-t5@33a4c6c` ve K4 `feat/guardrail@6d2b10b` dallarından çalıştırma için gereken kaynak dosyalar alındı. Eğitim defterleri ve ağırlıklar bu aktarımın dışında. K4'ün kendi `src/guardrail/pipeline.py` dosyası korundu. K1'in `feature/data-pipeline@95555a9` dalından Melih'in `src/utils/chunker.py` dosyası alındı. `src/utils/cleaning.py` zaten aynı sürümdeydi. İki dosya da orijinal halleriyle kullanılıyor. Eğitim için kullanılan veri yükleyici ve K5'in `app/` klasörü bu güncellemede değiştirilmedi.
+Taban `main@30a8f25`. K2 `feature/baseline-rouge@bdb4fcb` birleştirildi. K3 `feature/summarizer-t5@33a4c6c` ve K4 `feat/guardrail@6d2b10b` dallarından çalıştırma için gereken kaynak dosyalar alındı. K3'ün eğitim kodu (`src/summarization/train.py`, `src/from_scratch/`) ve defterleri `33a4c6c` ile aynıdır. Ağırlıklar Git dışında tutulur. K4'ün kendi `src/guardrail/pipeline.py` dosyası korundu. K1'in `feature/data-pipeline@95555a9` dalından Melih'in `src/utils/chunker.py` dosyası alındı. `src/utils/cleaning.py` zaten aynı sürümdeydi. İki dosya da orijinal halleriyle kullanılıyor. Eğitim için kullanılan veri yükleyici ve K5'in `app/` klasörü bu güncellemede değiştirilmedi.
