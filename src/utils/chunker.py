@@ -1,5 +1,5 @@
 """
-HAFTA 8 - K1: CÜMLE TABANLI PARÇALAMA (CHUNKING) MODÜLÜ  (birleştirilmiş sürüm)
+HAFTA 8 - K1: CÜMLE TABANLI PARÇALAMA (CHUNKING) MODÜLÜ
 
 Uzun Türkçe haber metinlerini, hedef modelin bağlam penceresini aşmayacak şekilde
 cümle sınırlarını koruyarak parçalara böler. Gerçek tokenizer ile kesin sayım yapar.
@@ -32,13 +32,13 @@ KULLANIM MODLARI
   (cleaning.py boşlukları zaten tek boşluğa indirdiği için orijinalin dilimidir).
 
 ÇALIŞTIRMA
-  python chunking_birlesik.py --self-test                   # birim testleri (model indirir)
-  python chunking_birlesik.py --self-test --model dummy     # yalnızca model gerektirmeyen testler
-  python chunking_birlesik.py --analyze --splits val test
-  python chunking_birlesik.py --analyze --splits train --sample 20000
-  python chunking_birlesik.py --lead-bias --bias-sample 10000
-  python chunking_birlesik.py --demo 5 --max-chunks 1
-  python chunking_birlesik.py --analyze --splits test --max-tokens 320 --pair-limit 512 --model <NLI modeli>
+  python -m src.utils.chunker --self-test                   # birim testleri (model indirir)
+  python -m src.utils.chunker --self-test --model dummy     # yalnızca model gerektirmeyen testler
+  python -m src.utils.chunker --analyze --splits val test
+  python -m src.utils.chunker --analyze --splits train --sample 20000
+  python -m src.utils.chunker --lead-bias --bias-sample 10000
+  python -m src.utils.chunker --demo 5 --max-chunks 1
+  python -m src.utils.chunker --analyze --splits test --max-tokens 320 --pair-limit 512 --model <NLI modeli>
 """
 
 from __future__ import annotations
@@ -893,6 +893,7 @@ def analyze_splits(args: argparse.Namespace) -> None:
         hard_split_chunks = 0
         redundant_chunks = 0
         total_chunks = 0
+        example_docs = 0
 
         for doc_idx, text in enumerate(texts):
             chunks = chunker.chunk_text(text)
@@ -915,8 +916,9 @@ def analyze_splits(args: argparse.Namespace) -> None:
             if doc_hard:
                 hard_split_docs += 1
 
-            # Rapor için ilk 5 parçalanmış örneği kaydet (sadece ilk split'ten)
-            if n_ch >= 2 and len(example_rows) < 5 and split == args.splits[0]:
+            # Rapor için ilk 5 parçalanmış dokümanı kaydet (sadece ilk split'ten)
+            if n_ch >= 2 and example_docs < 5 and split == args.splits[0]:
+                example_docs += 1
                 for c in chunks:
                     row = asdict(c)
                     row["split"] = split
@@ -958,8 +960,12 @@ def analyze_splits(args: argparse.Namespace) -> None:
         print("\n" + "-" * 84)
         print(f"SPLIT: {split} ({len(arr):,} doküman | {elapsed:.1f} sn | {row['docs_per_sec']} dok/sn)")
         print("-" * 84)
-        print(f"Tek parçada sığan doküman : {row['single_chunk_docs']:,} (%{100 - multi_pct:.2f})"
-              f"   [Hafta 7 kapsama @1024, train: %89,39]")
+        ref_note = (
+            "   [Hafta 7 kapsama @1024, train: %89,39]"
+            if args.max_tokens == 1024 and args.model == DEFAULT_MODEL
+            else ""
+        )
+        print(f"Tek parçada sığan doküman : {row['single_chunk_docs']:,} (%{100 - multi_pct:.2f}){ref_note}")
         print(f"Parçalanan doküman (>1)   : {row['multi_chunk_docs']:,} (%{multi_pct:.2f})")
         print(f"Parçalananlarda ort/p95/mx: {row['avg_chunks_multi']} / {row['p95_chunks_multi']} / {row['max_chunks']} parça")
         print(f"Parçalananlarda doluluk   : %{row['avg_fill_pct_multi']} (ort. token / {args.max_tokens})")
@@ -1101,7 +1107,7 @@ def analyze_lead_bias(args: argparse.Namespace) -> None:
     print("=" * 84)
     print(f"{'kalıp':<22}{'son':>8}{'baş':>8}")
     tail_rows = []
-    n_docs = max(len(df), 1)
+    n_docs = max(len(d), 1)
     for k, (t, h) in tail_hits.items():
         print(f"{k:<22}{t / n_docs * 100:>7.2f}%{h / n_docs * 100:>7.2f}%")
         tail_rows.append({"pattern": k, "tail_docs_pct": t / n_docs * 100, "head_docs_pct": h / n_docs * 100})
