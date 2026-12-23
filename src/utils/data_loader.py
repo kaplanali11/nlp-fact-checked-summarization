@@ -21,7 +21,7 @@ Tasarım kararları:
     T5 için "summarize: " kullanılır. Modelin kartından doğrulayın.
 
 Hızlı deneme (veri ve model gerekir):
-  python dataloader.py --model savasy/mt5-mlsum-turkish-summarization --limit 2000
+  python -m src.utils.data_loader --model savasy/mt5-mlsum-turkish-summarization --limit 2000
 """
 
 from __future__ import annotations
@@ -81,7 +81,7 @@ class Seq2SeqCollator:
     """Batch'i tokenize eder, dinamik padding uygular, label padding'ini -100 yapar."""
 
     tokenizer: object
-    max_input_length: int = 512
+    max_input_length: int = 1024
     max_target_length: int = 128
     pad_to_multiple_of: Optional[int] = 8
     label_pad_token_id: int = -100
@@ -157,6 +157,9 @@ class LengthGroupedBatchSampler(Sampler[List[int]]):
     def __iter__(self) -> Iterator[List[int]]:
         gen = torch.Generator()
         gen.manual_seed(self.seed + self.epoch)
+        # set_epoch() çağrılmadan çoklu epoch dönülse bile her epoch farklı karıştırılır;
+        # set_epoch(e) çağrıldığında ise istenen epoch tohumuna birebir dönülür.
+        self.epoch += 1
         indices = torch.randperm(len(self.lengths), generator=gen).tolist()
 
         mega = self.batch_size * self.mega_batch_mult
@@ -186,7 +189,7 @@ def build_dataloaders(
     data_dir: str = "data",
     batch_size: int = 8,
     eval_batch_size: Optional[int] = None,
-    max_input_length: int = 512,
+    max_input_length: int = 1024,
     max_target_length: int = 128,
     num_workers: int = 0,
     group_by_length: bool = True,
@@ -290,7 +293,7 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--data-dir", default="data")
     parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--max-input-length", type=int, default=512)
+    parser.add_argument("--max-input-length", type=int, default=1024)
     parser.add_argument("--max-target-length", type=int, default=128)
     parser.add_argument("--source-prefix", default="")
     parser.add_argument("--limit", type=int, default=None, help="Her split'ten ilk N satır (hızlı deneme)")

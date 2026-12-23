@@ -9,4 +9,5 @@ protobuf>=3.20
 accelerate>=1.0
 pandas>=2.0
 safetensors>=0.4
-streamlit>=1.28.0
+altair>=5
+streamlit>=1.45.0

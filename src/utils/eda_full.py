@@ -18,12 +18,12 @@ Kurulum:
   pip install numpy pandas nltk datasets transformers sentencepiece
 
 Çalıştırma:
-  python eda_full.py
+  python -m src.utils.eda_full
 
 İsteğe bağlı:
-  python eda_full.py --batch-size 128 --tokenizer-batch-size 8
-  python eda_full.py --skip-tokenizer
-  python eda_full.py --output-dir eda_sonuclari
+  python -m src.utils.eda_full --batch-size 128 --tokenizer-batch-size 8
+  python -m src.utils.eda_full --skip-tokenizer
+  python -m src.utils.eda_full --output-dir eda_sonuclari
 
 Notlar:
   - Varsayılan çalışma tüm kayıtları, tüm split'lerde işler.
@@ -612,12 +612,8 @@ def summarize_split(
         summary_row[f"source_words_p{percentile}"] = text_word_p[i]
         summary_row[f"summary_words_p{percentile}"] = summary_word_p[i]
         if tokenizer is not None and acc.text_token_lengths:
-            summary_row[f"source_subwords_p{percentile}"] = percentile_values(
-                acc.text_token_lengths
-            )[i]
-            summary_row[f"summary_subwords_p{percentile}"] = percentile_values(
-                acc.summary_token_lengths
-            )[i]
+            summary_row[f"source_subwords_p{percentile}"] = text_token_p[i]
+            summary_row[f"summary_subwords_p{percentile}"] = summary_token_p[i]
 
     print(f"\n[TAMAMLANDI] {dataset_name} / {split_name}: {valid:,} kayıt analiz edildi.")
     return summary_row, word_rows, bigram_rows
