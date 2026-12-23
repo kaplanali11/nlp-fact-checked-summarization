@@ -163,8 +163,9 @@ def run_analysis(status_box):
     text = ss.src_text
     selected = list(dict.fromkeys(ss.opt_models))
     rows = []
+    selected_length = ss.opt_length or "orta"
     gen = iter_pipeline(
-        text, models=selected, length=ss.opt_length, verify=ss.opt_verify,
+        text, models=selected, length=selected_length, verify=ss.opt_verify,
         reference=ss.ref_text.strip() or None, title=ss.title_text.strip(),
         strategy=ss.opt_strategy, chunk_mode=ss.opt_chunk,
     )
@@ -182,7 +183,7 @@ def run_analysis(status_box):
         "text": text,
         "title": ss.title_text.strip(),
         "reference": ss.ref_text.strip(),
-        "options": {"length": ss.opt_length, "strategy": ss.opt_strategy,
+        "options": {"length": selected_length, "strategy": ss.opt_strategy,
                     "chunk_mode": ss.opt_chunk, "verify": ss.opt_verify},
         "rows": rows,
     }
